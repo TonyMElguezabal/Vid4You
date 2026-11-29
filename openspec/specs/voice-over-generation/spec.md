@@ -144,7 +144,7 @@ When the voice provider's credential is absent from the local environment and th
 
 ### Requirement: A session has at most one voice-over
 
-The store SHALL enforce that a session has at most one voice-over. A repeated success confirmation SHALL NOT create a second MP3 or voice-over record and SHALL NOT launch any following phase again. No operation SHALL launch voice generation for a session in `voice-over-complete` or any later state.
+The store SHALL enforce that a session has at most one voice-over. A repeated success confirmation SHALL NOT create a second MP3 or voice-over record and SHALL NOT launch any following phase again. No operation SHALL launch voice generation for a session in `voice-over-complete` or any later state. The one exception is a narration take that the User confirmed for consecutive scenes (spec `scene-narration-redo`). It sends only the selected scenes' text, and it never creates a voice-over record, changes the stored MP3 or launches a following phase.
 
 #### Scenario: The same success confirmation arrives twice
 
@@ -163,9 +163,15 @@ The store SHALL enforce that a session has at most one voice-over. A repeated su
 - **THEN** no request is sent to the provider
 - **AND** the stored MP3 is unchanged
 
+#### Scenario: A confirmed narration take after completion
+
+- **WHEN** the User confirms a narration take of scenes 1 and 2 of a session in `final-video`
+- **THEN** one request with only their text is sent to the session's voice provider
+- **AND** the voice-over record and the stored MP3 are unchanged
+
 ### Requirement: The session exposes the voice-over outcome
 
-The session representation SHALL expose the voice-over's provider, duration, native-timestamp availability and completion time once it exists, and the failed phase, cause and retryability when the voice-over failed. It SHALL NOT expose a download of the MP3. Each voice-over state change SHALL be published to the live-update mechanism.
+The session representation SHALL expose the voice-over's provider, duration, native-timestamp availability and completion time once it exists, and the failed phase, cause and retryability when the voice-over failed. It SHALL NOT expose a download of the MP3: no download control, and no route that answers with `Content-Disposition: attachment`. The one exception is listen-to-voice-over's playback: the current narration MAY be served inline, read-only, to the Voice-over player (`GET /sessions/{sessionId}/narration/audio`). Each voice-over state change SHALL be published to the live-update mechanism.
 
 #### Scenario: The voice-over is complete
 
@@ -180,7 +186,12 @@ The session representation SHALL expose the voice-over's provider, duration, nat
 #### Scenario: A download of the MP3 is sought
 
 - **WHEN** the application's download options for a session are inspected
-- **THEN** no download of the voice-over MP3 is offered
+- **THEN** no download of the voice-over MP3 is offered, and the narration audio route answers inline, without `Content-Disposition: attachment`
+
+#### Scenario: No other route serves the narration
+
+- **WHEN** the application's routes are listed
+- **THEN** the only routes naming the voice-over or the narration are the voice-over retry, the narration takes and the narration audio route, and `/sessions/{sessionId}/voice-over`, `/voice-over.mp3` and `/audio` answer 404
 
 #### Scenario: The state changes while the session page is open
 
@@ -278,3 +289,4 @@ When there is at least one dip, the system SHALL level the audio once and measur
 - **WHEN** levelled audio is stored
 - **THEN** the native timestamps stored with it are the provider's, unmodified
 - **AND** the recorded duration is the stored MP3's measured duration
+

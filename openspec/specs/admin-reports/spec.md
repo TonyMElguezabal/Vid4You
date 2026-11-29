@@ -73,11 +73,31 @@ Once unlocked, `/admin` SHALL show a "Reports" section in the "Reports" tab with
 - **THEN** the note "excludes unpriced providers" appears once under the table, not in each row
 
 ### Requirement: Provider-usage report
-`GET /admin/reports/provider-usage` SHALL return one row per stage (voice, alignment, reasoning, image, video) and provider that has at least one counted attempt in the period, each with: the provider id and its display name, attempts, successes, transient failures, not-retryable failures, timed-out attempts, success rate (successes over attempts, in percent, one decimal), the median and the 95th-percentile request latency in milliseconds (nearest rank), and the billed units with their unit. A counted attempt is one that was sent and has a final outcome; a late success SHALL count as a success. Billed units SHALL count successful attempts only: voice characters (the script's length) for voice, audio seconds (the voice-over's duration) for alignment, one request for reasoning, one image for image, and the requested clip seconds for video. The Reports section SHALL show these rows in a table.
+`GET /admin/reports/provider-usage` SHALL return one row per stage (voice, alignment, reasoning, image, video) and provider that has at least one counted attempt in the period. Each row SHALL carry:
+- the provider id and its display name;
+- attempts, successes, transient failures, not-retryable failures and timed-out attempts;
+- the success rate: successes over attempts, in percent, one decimal;
+- the median and the 95th-percentile request latency in milliseconds (nearest rank);
+- the billed units with their unit.
+
+A counted attempt is one that was sent and has a final outcome; a late success SHALL count as a success. A narration take that was sent (spec `scene-narration-redo`) SHALL be a counted voice attempt of the provider it was sent to. It is a success when the provider returned audio, even if the take could not be fitted, and a failure, with its outcome, otherwise.
+
+Billed units SHALL count successful attempts only:
+- voice characters for voice: the script's length for a voice-over, and the characters re-read for a narration take;
+- audio seconds (the voice-over's duration) for alignment;
+- one request for reasoning;
+- one image for image;
+- the requested clip seconds for video.
+
+The Reports section SHALL show these rows in a table.
 
 #### Scenario: Usage per stage and provider
 - **WHEN** sessions in the last 30 days made voice, alignment, reasoning, image and clip attempts with known outcomes and latencies
 - **THEN** each stage and provider is one row with the counts, the success rate, the median and 95th-percentile latency and the billed units that those attempts give
+
+#### Scenario: A narration take counts as voice
+- **WHEN** a session's voice-over of 13,000 characters and one narration take of 283 characters both succeeded on the same voice provider in the period
+- **THEN** that provider's voice row has 2 attempts, 2 successes and 13,283 billed characters
 
 #### Scenario: Provider without attempts in the period is not listed
 - **WHEN** a provider profile exists, or had attempts before the period, but has no attempt sent in the period
