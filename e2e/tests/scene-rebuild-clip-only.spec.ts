@@ -27,9 +27,10 @@ test("a scene's clip is rebuilt and its image is kept", async ({ page }) => {
 
   const card = page.getByRole("listitem", { name: "Scene 1" });
   await card.getByRole("button", { name: "View scene 1 details" }).click();
-  const image = card.getByRole("img", { name: "Scene 1 image" });
-  const imageBefore = await image.getAttribute("src");
-  const clipBefore = await card.getByLabel("Scene 1 clip", { exact: true }).getAttribute("src");
+  // polish-scene-and-admin-ui — the opened scene shows one picture: the clip, whose poster is the stored image.
+  const player = card.getByLabel("Scene 1 clip", { exact: true });
+  const imageBefore = await player.getAttribute("poster");
+  const clipBefore = await player.getAttribute("src");
   await card.getByRole("button", { name: "Rebuild scene 1" }).click();
 
   const form = card.getByRole("form", { name: "Rebuild scene 1" });
@@ -49,7 +50,7 @@ test("a scene's clip is rebuilt and its image is kept", async ({ page }) => {
   await expect(clip).toHaveAttribute("src", /\?r=1$/, { timeout: 30_000 });
   expect(await clip.getAttribute("src")).not.toBe(clipBefore);
   await expect(card.getByText("Done")).toBeVisible();
-  const imageAfter = await image.getAttribute("src");
+  const imageAfter = await player.getAttribute("poster");
   expect(imageAfter?.replace(/\?r=\d+$/, "")).toBe(imageBefore?.replace(/\?r=\d+$/, ""));
 
   await expect(page.getByRole("button", { name: "Rebuild final video" })).toBeVisible();

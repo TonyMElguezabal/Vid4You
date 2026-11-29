@@ -63,7 +63,9 @@ describe("FailedStagesSection", () => {
     expect(voice).toHaveTextContent("the voice provider answered HTTP 503");
     const clip = within(region).getByRole("listitem", { name: "Video of Lighthouse, scene 2" });
     expect(clip).toHaveTextContent("scene 2");
-    expect(within(voice).getByRole("button", { name: "Move voice of Harbor to Stub B" })).toBeInTheDocument();
+    expect(within(voice).getByRole("button", { name: "Move voice of Harbor to Stub B" })).toHaveTextContent(/^Move$/);
+    // polish-scene-and-admin-ui — a compact row, not a bulleted list item.
+    expect(voice).toHaveClass("row");
     expect(within(clip).getByRole("button", { name: "Move video of Lighthouse, scene 2 to Stub B" })).toBeInTheDocument();
     expect(calls.every((call) => call.authorization === `Bearer ${PASSWORD}`)).toBe(true);
   });

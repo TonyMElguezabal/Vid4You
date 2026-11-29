@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { createProviderProfile, deleteProviderProfile, editProviderProfile, getProviderProfiles, testProviderConnection } from "../api/client";
 import { ActionMenu } from "./ActionMenu";
+import { Icon } from "./Icon";
 import type { AdapterTypeInfo, ConnectionTestResult, ParameterFieldInfo, ProfileProblem, ProfileView, ProviderStage } from "../types";
 
 const STAGES: ProviderStage[] = ["reasoning", "voice", "alignment", "image", "video"];
@@ -156,7 +157,7 @@ export function ProviderProfilesSection({ password, onDenied, onChanged, refresh
   const coversOf = (profile: ProfileView) => typeOf(profile)?.connectionCheck.covers ?? "";
 
   return (
-    <section aria-label="Providers" className="field">
+    <section aria-label="Providers" className="admin-section">
       <h2>Providers</h2>
       <p>Each provider has its own parameters and API key. An API key is stored encrypted on this computer and is never shown again.</p>
       {profiles === undefined && !error && <p className="session-loading">Loading providers…</p>}
@@ -173,50 +174,76 @@ export function ProviderProfilesSection({ password, onDenied, onChanged, refresh
             <div role="group" aria-label={`${STAGE_LABELS[stage]} providers`} key={stage} className="stage-card">
               <div className="stage-card-head">
                 <h3>{STAGE_LABELS[stage]}</h3>
-                <button type="button" onClick={() => setForm({ kind: "add", stage })}>{`Add ${STAGE_LABELS[stage].toLowerCase()} provider`}</button>
+                <button type="button" aria-label={`Add ${STAGE_LABELS[stage].toLowerCase()} provider`} onClick={() => setForm({ kind: "add", stage })}>
+                  <Icon name="plus" />
+                  Add
+                </button>
               </div>
-              <ul className="provider-list">
+              {/* polish-scene-and-admin-ui, design Decision 13 — short visible labels; the accessible names are unchanged. */}
+              <ul className="row-list">
                 {stageProfiles.map((profile) => (
-                  <li key={profile.id} aria-label={`${profile.label} provider`} className="provider-row">
-                    <div className="provider-main">
+                  <li key={profile.id} aria-label={`${profile.label} provider`} className="row">
+                    <div className="row-main">
                       <strong>{profile.label}</strong>
+                      {profile.active && <span className="badge">Active</span>}
                       {typeOf(profile)?.label !== profile.label && <span className="badge badge-muted">{typeOf(profile)?.label ?? profile.adapterType}</span>}
                       <span className="field-hint">{keyText(profile)}</span>
-                      {profile.active && <span className="badge">Active</span>}
                     </div>
                     <div className="row-actions">
-                      <button type="button" onClick={() => setForm({ kind: "edit", profile })}>{`Edit ${profile.label}`}</button>
+                      <button type="button" aria-label={`Edit ${profile.label}`} onClick={() => setForm({ kind: "edit", profile })}>
+                        Edit
+                      </button>
                       {confirming === profile.id ? (
                         <>
-                          <button type="button" onClick={() => void handleDelete(profile)}>{`Confirm delete ${profile.label}`}</button>
-                          <button type="button" onClick={() => setConfirming(undefined)}>Cancel</button>
+                          <button type="button" aria-label={`Confirm delete ${profile.label}`} onClick={() => void handleDelete(profile)}>
+                            Confirm delete
+                          </button>
+                          <button type="button" className="quiet" onClick={() => setConfirming(undefined)}>
+                            Cancel
+                          </button>
                         </>
                       ) : (
                         <ActionMenu label={`More actions for ${profile.label}`}>
                           {profile.adapterType === "configured-video" && (
-                            <button type="button" onClick={() => setForm({ kind: "add", stage, from: profile })}>{`Duplicate ${profile.label}`}</button>
+                            <button type="button" aria-label={`Duplicate ${profile.label}`} onClick={() => setForm({ kind: "add", stage, from: profile })}>
+                              Duplicate
+                            </button>
                           )}
                           {profile.keyStatus !== "missing" && (
                             <button
                               type="button"
+                              aria-label={`Test connection ${profile.label}`}
                               disabled={testing === profile.id || (form?.kind === "edit" && form.profile.id === profile.id)}
                               onClick={() => (chargedCheck(profile) ? setChargeFor(profile.id) : void handleTest(profile, false))}
-                            >{`Test connection ${profile.label}`}</button>
+                            >
+                              Test connection
+                            </button>
                           )}
-                          <button type="button" onClick={() => setConfirming(profile.id)}>{`Delete ${profile.label}`}</button>
+                          <button type="button" aria-label={`Delete ${profile.label}`} onClick={() => setConfirming(profile.id)}>
+                            Delete
+                          </button>
                         </ActionMenu>
                       )}
                     </div>
-                    {!profile.usable && profile.problems.map((problem) => <div className="provider-extra field-hint" key={problem.field + problem.message}>{problem.message}</div>)}
+                    {!profile.usable && profile.problems.map((problem) => <div className="row-extra field-hint" key={problem.field + problem.message}>{problem.message}</div>)}
                     {chargeFor === profile.id && (
-                      <div role="status" className="provider-extra">
-                        <p>{`This check is charged by ${vendorOf(profile)}. ${coversOf(profile)}`}</p>
-                        <button type="button" onClick={() => void handleTest(profile, true)}>{`Send charged test of ${profile.label}`}</button>{" "}
-                        <button type="button" onClick={() => setChargeFor(undefined)}>{`Cancel test of ${profile.label}`}</button>
+                      <div role="status" className="row-extra callout callout-warn">
+                        <Icon name="failed" />
+                        <div className="callout-body">
+                          <p>{`This check is charged by ${vendorOf(profile)}. ${coversOf(profile)}`}</p>
+                          <div className="form-actions">
+                            <button type="button" aria-label={`Send charged test of ${profile.label}`} onClick={() => void handleTest(profile, true)}>
+                              Send charged test
+                            </button>
+                            <button type="button" className="quiet" aria-label={`Cancel test of ${profile.label}`} onClick={() => setChargeFor(undefined)}>
+                              Cancel
+                            </button>
+                          </div>
+                        </div>
                       </div>
                     )}
                     {testResults[profile.id] && (
-                      <p role="status" className="provider-extra">
+                      <p role="status" className="row-extra callout callout-info">
                         <span>{resultText(testResults[profile.id]!, vendorOf(profile))}</span> <span>{testResults[profile.id]!.covers}</span>
                       </p>
                     )}
@@ -372,8 +399,8 @@ function ProfileForm({ form, stage, types, password, onDenied, onCancel, onSaved
       <div className="form-actions">
         <button type="submit" className="primary" disabled={saving}>
           Save
-        </button>{" "}
-        <button type="button" onClick={onCancel}>
+        </button>
+        <button type="button" className="quiet" onClick={onCancel}>
           Cancel
         </button>
       </div>

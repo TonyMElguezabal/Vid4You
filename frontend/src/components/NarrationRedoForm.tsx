@@ -107,7 +107,7 @@ export function NarrationRedoForm({ offer }: { offer: NarrationRedoOffer }) {
         <button type="submit" className="primary" disabled={pending || !quote}>
           Read {range} again
         </button>
-        <button type="button" disabled={pending} onClick={() => setOpen(false)}>
+        <button type="button" className="quiet" disabled={pending} onClick={() => setOpen(false)}>
           Cancel
         </button>
       </div>

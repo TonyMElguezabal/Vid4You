@@ -85,7 +85,7 @@ export function PauseDial({ sceneIndex, pause, onSetPause }: Props) {
           }}
         />
         <span className="pause-unit">s</span>
-        <button type="button" disabled={pending || Math.abs(pause.seconds - pause.originalSeconds) < EPSILON} onClick={() => void save(pause.originalSeconds)}>
+        <button type="button" className="quiet" disabled={pending || Math.abs(pause.seconds - pause.originalSeconds) < EPSILON} onClick={() => void save(pause.originalSeconds)}>
           Reset scene {sceneIndex} pause
         </button>
       </div>

@@ -8,7 +8,7 @@ The session page and `/admin` grew one story at a time, and they now look unfini
 - On a scene card, the player sits over the picture as one small control bar. The scene number stays in the status line, as `watch-scene-clips` requires.
 - An opened scene shows one picture, the image, which plays the clip in place. It never shows the image and the clip's cover image together.
 - At most one scene is open: opening a scene closes the one that was open, and the opened card scrolls into view.
-- Opened scene: the requested duration is shown in seconds and the speed factor to two decimals. Retry, Rebuild scene (with its existing "Clip only, keep the current image" choice) and Redo narration sit together in one bar under the details. The pause field keeps its intended width, with the unit inside it.
+- Opened scene: the requested duration is shown in seconds and the speed factor to two decimals. Retry, Rebuild scene (with its existing "Clip only, keep the current image" choice) and Redo narration sit together in one bar under the details. The pause field keeps its intended width.
 - Buttons get three weights (main, normal, quiet). Native dropdowns keep their behaviour and get a drawn arrow with room on the right.
 - `/admin`: each section has a heading row; the active providers line up in columns, with the source as plain text; provider rows and failed-stage rows show short visible labels ("Edit", "Move") and keep their full accessible names; the charged-test prompt and test results are notices.
 - Every accessible name in `docs/frontend-standards.md` stays the same, except that the Play/Pause pair is now one element whose name changes.

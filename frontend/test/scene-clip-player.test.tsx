@@ -100,7 +100,7 @@ describe("The scene card shows a stored clip (JOS-281)", () => {
 
     expect(screen.getAllByLabelText("Scene 2 clip")).toHaveLength(1);
     expect(button("Play", 2)).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "Scene 2 image" })).toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: "Scene 2 image" })).not.toBeInTheDocument(); // polish-scene-and-admin-ui: one picture
   });
 
   it("adds the player when a live update brings the clip, without a reload", () => {

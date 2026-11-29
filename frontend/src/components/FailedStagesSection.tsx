@@ -73,7 +73,7 @@ export function FailedStagesSection({ password, onDenied, refreshKey = 0, onChan
   }
 
   return (
-    <section aria-label="Failed stages" className="field">
+    <section aria-label="Failed stages" className="admin-section">
       <h2>Failed stages</h2>
       <p>A failed stage still bound to a provider other than the active one can be moved to the active provider. The move sends nothing: retry the stage from its session page.</p>
       {rows === undefined && !error && <p className="session-loading">Loading failed stages…</p>}
@@ -89,16 +89,28 @@ export function FailedStagesSection({ password, onDenied, refreshKey = 0, onChan
       )}
       {rows?.length === 0 && <p>No failed stage is on a provider other than the active one.</p>}
       {rows && rows.length > 0 && (
-        <ul>
+        // polish-scene-and-admin-ui, design Decision 13 — compact rows like the provider rows; a short visible "Move".
+        <ul className="row-list">
           {rows.map((row) => {
             const key = `${row.sessionId}:${row.stage}:${row.sceneId ?? ""}`;
             return (
-              <li key={key} aria-label={`${STAGE_LABELS[row.stage]} of ${subject(row)}`}>
-                <strong>{STAGE_LABELS[row.stage]}</strong> of {subject(row)}: bound to {row.boundProviderLabel}, active provider {row.activeProviderLabel}
-                <div>{row.cause}</div>
-                <button type="button" disabled={busy === key} onClick={() => void handleMove(row)}>
-                  {`Move ${STAGE_LABELS[row.stage].toLowerCase()} of ${subject(row)} to ${row.activeProviderLabel}`}
-                </button>
+              <li key={key} aria-label={`${STAGE_LABELS[row.stage]} of ${subject(row)}`} className="row">
+                <div className="row-main">
+                  <span>
+                    <strong>{STAGE_LABELS[row.stage]}</strong> of {subject(row)}: bound to {row.boundProviderLabel}, active provider {row.activeProviderLabel}
+                  </span>
+                  <span className="field-hint">{row.cause}</span>
+                </div>
+                <div className="row-actions">
+                  <button
+                    type="button"
+                    aria-label={`Move ${STAGE_LABELS[row.stage].toLowerCase()} of ${subject(row)} to ${row.activeProviderLabel}`}
+                    disabled={busy === key}
+                    onClick={() => void handleMove(row)}
+                  >
+                    Move
+                  </button>
+                </div>
               </li>
             );
           })}

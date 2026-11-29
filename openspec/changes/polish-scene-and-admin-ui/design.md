@@ -32,7 +32,7 @@ The approved mockup is https://claude.ai/artifact/Vc8e7bHSRasASiJz3Lw4AB.
 - Moving the scene number. It stays in the status line (`watch-scene-clips`, "Every scene card shows its scene number").
 - A seek bar, volume, full screen or "play all".
 - New colours, fonts or a component library.
-- Renaming the scene fields. The opened card keeps the PRD's field names (`PROMPT`, `IMAGE`, `VIDEO`) in normal case ("Prompt", "Image", "Video"). The mockup's "Narration" label is not adopted.
+- Renaming the scene fields. The opened card keeps the PRD's field names exactly (`PROMPT`, `IMAGE`, `VIDEO`); the specs and tests name them so. The mockup's "Narration" label is not adopted.
 - Restyling the Reports tab, beyond the shared section heading and the dropdown arrow.
 
 ## Decisions
@@ -52,7 +52,7 @@ The approved mockup is https://claude.ai/artifact/Vc8e7bHSRasASiJz3Lw4AB.
    - Neither needs a new prop: the class the caller already passes decides.
    - The pill's background becomes opaque under `prefers-reduced-transparency: reduce`.
 
-4. **`SceneList` owns which scene is open.** It holds `openSceneId: string | null` and passes `expanded` and `onToggleExpanded` to each `SceneRow`, which stops keeping its own `expanded` state.
+4. **`SceneList` owns which scene is open.** It holds `openSceneId: string | null` and passes `expanded` and `onToggleExpanded` to each `SceneRow`. A `SceneRow` given no `expanded` prop keeps its own state, as today, so a row rendered on its own (76 existing tests) still opens and closes.
    - Opening a scene replaces the id, which closes the previous one. Hide details sets it to `null`.
    - Live updates re-render the rows but do not touch the id, so they never open or close anything.
    - Rows stay mounted, so a row's own state (the rebuild form and its drafts) is kept across a close. Content inside the details (the pause field, the narration redo form) unmounts, exactly as with Hide details today.
@@ -69,7 +69,7 @@ The approved mockup is https://claude.ai/artifact/Vc8e7bHSRasASiJz3Lw4AB.
 
 8. **Values are formatted where they are shown.**
    - The requested duration is `{n} s`, and the speed factor is `×{speedFactor.toFixed(2)}`.
-   - Both go in `.summary-tiles`, the existing tile style from the reports, moved from the `/admin` block of `app.css` to the shared section.
+   - They stay in the details list, under "Requested duration" and "Speed factor". Tiles were dropped: the raw numbers were the problem, not their layout.
    - Warnings stay next to the value they qualify.
    - No helper module: two template strings in one component.
 
@@ -77,9 +77,9 @@ The approved mockup is https://claude.ai/artifact/Vc8e7bHSRasASiJz3Lw4AB.
    - The bar is a right-aligned wrapping flex row, and an open form takes a full line (`flex-basis: 100%`).
    - So `NarrationRedoForm`, which swaps its own button for its form, needs no change.
    - A refusal sentence stays under the bar.
-   - The stage diagnostics groups stay as they are, under a small "Providers" heading.
+   - The stage diagnostics groups stay as they are. A "Providers" heading over them was dropped: it would add a heading to the page outline for little gain.
 
-10. **The pause field fix is a selector of equal weight declared later:** `.pause-dial .pause-dial-row input` (0,2,1). The unit "s" moves inside the field as an `aria-hidden` suffix, because the field's name and unit are already given by its label and the range note. Reset becomes quiet.
+10. **The pause field fix is a selector of equal weight declared later:** `.pause-dial .pause-dial-row input` (0,2,1). The unit "s" stays beside the field: inside it, it would collide with the number field's spinner arrows. Reset becomes quiet.
 
 11. **Three button weights.** The `primary` and default styles exist. `quiet` is new: accent text, no fill, border or shadow until hovered.
     - Quiet is used for Details / Hide details, Reset, Cancel and the downloads.
@@ -91,8 +91,8 @@ The approved mockup is https://claude.ai/artifact/Vc8e7bHSRasASiJz3Lw4AB.
     - A CSS variable can hold a `url()`. This keeps colours in `tokens.css`, which no test parses.
 
 13. **`/admin` sections share one layout.**
-    - `className="field"` becomes `admin-section`, with a `section-head` (heading and description). Buttons keep their own width, because the section no longer stretches its children.
-    - Active providers become one `active-grid` (stage, select, source text).
+    - `className="field"` becomes `admin-section`. Each section already starts with its `h2` and description, so no wrapper is added: the section spaces its parts and mutes the description, and a button that is a direct child keeps its own width.
+    - Active providers keep their per-row grid, which already lines the selects up; the source becomes muted text instead of a badge.
     - `.provider-list` and `.provider-row` become `.row-list` and `.row`. Failed stages use them too, replacing the bulleted `<ul>`.
     - Visible labels shorten ("Edit", "Add", "Move", "Duplicate", "Test connection", "Delete", "Send charged test"). The current full strings move to `aria-label`, and each visible label stays a part of its name, so voice control still finds it.
     - The charged-test prompt and the test result become `.callout`s.

@@ -61,7 +61,7 @@ export function VideoRequestStatus({ sceneIndex, request }: Props) {
           </>
         )}
       </dl>
-      <button type="button" className="toggle" aria-expanded={showJson} onClick={() => setShowJson((open) => !open)}>
+      <button type="button" className="quiet" aria-expanded={showJson} onClick={() => setShowJson((open) => !open)}>
         {showJson ? `Hide the request sent for scene ${sceneIndex}` : `Show the request sent for scene ${sceneIndex}`}
       </button>
       {showJson && (
