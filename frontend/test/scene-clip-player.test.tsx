@@ -280,3 +280,46 @@ describe("the scene number on the card", () => {
     expect(within(screen.getByRole("listitem", { name: "Scene 4" })).getByText("Scene 4")).toBeInTheDocument();
   });
 });
+
+// open-scene-from-card — the whole scene card opens and closes its details; its controls and forms keep their meaning.
+describe("Clicking the scene card opens and closes its details", () => {
+  const toggle = (index: number) => screen.getByRole("button", { name: new RegExp(`scene ${index} details`) });
+
+  it("opens the details from anywhere on the collapsed card, and closes them from anywhere on the open card", async () => {
+    const user = userEvent.setup();
+    render(<SceneRow scene={withClip(2, { prompt: "A lighthouse at dawn" })} {...props} />);
+
+    await user.click(clip(2));
+    expect(toggle(2)).toHaveAttribute("aria-expanded", "true");
+
+    await user.click(screen.getByText("A lighthouse at dawn"));
+    expect(toggle(2)).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("plays the clip without opening the details when Play is clicked on the card", async () => {
+    render(<SceneRow scene={withClip(2)} {...props} />);
+
+    await userEvent.setup().click(button("Play", 2));
+
+    expect(playSpy).toHaveBeenCalledTimes(1);
+    expect(toggle(2)).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("keeps the details open while the User works in a form inside them", async () => {
+    const user = userEvent.setup();
+    render(<SceneRow scene={withClip(2)} {...props} onRebuild={noop} />);
+    await user.click(toggle(2));
+    await user.click(screen.getByRole("button", { name: "Rebuild scene 2" }));
+
+    await user.click(screen.getByRole("form", { name: "Rebuild scene 2" }));
+    await user.click(screen.getByLabelText("IMAGE instruction for scene 2"));
+
+    expect(toggle(2)).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("shows no visible Details link on the card", () => {
+    render(<SceneRow scene={withClip(2)} {...props} />);
+
+    expect(toggle(2)).toHaveClass("visually-hidden");
+  });
+});

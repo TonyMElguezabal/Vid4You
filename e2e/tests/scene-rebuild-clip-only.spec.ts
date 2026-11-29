@@ -26,7 +26,8 @@ test("a scene's clip is rebuilt and its image is kept", async ({ page }) => {
   await expect(page.getByRole("link", { name: /Download final video/ })).toBeVisible({ timeout: 60_000 });
 
   const card = page.getByRole("listitem", { name: "Scene 1" });
-  await card.getByRole("button", { name: "View scene 1 details" }).click();
+  // open-scene-from-card — the User opens the details by clicking the card; its toggle is visually hidden.
+  await card.locator(".scene-body").click({ position: { x: 20, y: 20 } });
   // polish-scene-and-admin-ui — the opened scene shows one picture: the clip, whose poster is the stored image.
   const player = card.getByLabel("Scene 1 clip", { exact: true });
   const imageBefore = await player.getAttribute("poster");

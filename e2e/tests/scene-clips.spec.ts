@@ -97,7 +97,8 @@ test("a stored clip plays on its scene card with Play, Pause and Stop", async ({
   await pause.click();
 
   // The opened scene shows one picture: the clip, whose poster is the image.
-  await page.getByRole("button", { name: "View scene 1 details" }).click();
+  // open-scene-from-card — the User opens the details by clicking the card; its toggle is visually hidden.
+  await page.getByRole("listitem", { name: "Scene 1" }).locator(".scene-body").click({ position: { x: 20, y: 20 } });
   const card = page.getByRole("listitem", { name: "Scene 1" });
   await expect(card.getByLabel("Scene 1 clip", { exact: true })).toHaveCount(1);
   await expect(card.getByRole("img", { name: "Scene 1 image" })).toHaveCount(0);

@@ -2302,14 +2302,25 @@ describe("At most one scene's details are open (polish-scene-and-admin-ui)", () 
     }
   });
 
-  it("keeps the toggle's names and shows a shorter text", async () => {
+  it("keeps the toggle's names and does not show it: the card is the click target (open-scene-from-card)", async () => {
     render(<SceneList {...props} scenes={scenes} />);
     const toggle = screen.getByRole("button", { name: "View scene 5 details" });
-    expect(toggle).toHaveTextContent(/^Details$/);
+    expect(toggle).toHaveClass("visually-hidden");
+    expect(toggle).toHaveTextContent("");
 
     await userEvent.setup().click(toggle);
 
-    expect(screen.getByRole("button", { name: "Hide scene 5 details" })).toHaveTextContent(/^Hide details$/);
+    expect(screen.getByRole("button", { name: "Hide scene 5 details" })).toHaveClass("visually-hidden");
+  });
+
+  it("opening another scene from its card closes the open one (open-scene-from-card)", async () => {
+    const user = userEvent.setup();
+    render(<SceneList {...props} scenes={scenes} />);
+    await user.click(screen.getByRole("button", { name: "View scene 2 details" }));
+
+    await user.click(within(screen.getByRole("listitem", { name: "Scene 5" })).getByText("Scene 5"));
+
+    expect(openToggles().map((button) => button.getAttribute("aria-label"))).toEqual(["Hide scene 5 details"]);
   });
 });
 

@@ -267,7 +267,7 @@ The number SHALL be the scene's 1-based `index`, the one the scene progress summ
 
 The scene list SHALL keep at most one scene's details open. Opening a scene's details SHALL close the details of the scene that was open. `Hide scene {index} details` SHALL close them and open none. When a scene's details open, its card SHALL be scrolled into view as far as needed to show it. A live update SHALL NOT open or close any scene's details. Closing a scene's details by opening another SHALL have the same effect on that scene as `Hide scene {index} details`.
 
-The toggle keeps its accessible names, `View scene {index} details` and `Hide scene {index} details`; its visible text MAY be shorter ("Details", "Hide details").
+The toggle keeps its accessible names, `View scene {index} details` and `Hide scene {index} details`, for the keyboard and screen readers, and SHALL NOT be visible; its keyboard focus SHALL be shown around the whole card. A click anywhere on a scene's card SHALL open its details when they are closed and close them when they are open, except a click on one of the card's controls (the clip's Play, Pause and Stop, the scene's actions and links) or inside a form, which SHALL keep its own meaning and leave the details as they are, so an unsent draft is never closed away.
 
 #### Scenario: Opening a second scene
 
@@ -280,6 +280,30 @@ The toggle keeps its accessible names, `View scene {index} details` and `Hide sc
 - **GIVEN** scene 5's details are open
 - **WHEN** the User presses `Hide scene 5 details`
 - **THEN** no scene's details are open
+
+#### Scenario: Opening a scene from its card
+
+- **GIVEN** scene 2's details are closed
+- **WHEN** the User clicks anywhere on scene 2's card other than a control
+- **THEN** scene 2's details are open
+
+#### Scenario: Closing a scene from its card
+
+- **GIVEN** scene 2's details are open
+- **WHEN** the User clicks anywhere on scene 2's card other than a control or a form
+- **THEN** scene 2's details are closed
+
+#### Scenario: A control on the card keeps its meaning
+
+- **GIVEN** scene 2's details are closed and its card shows a stored clip
+- **WHEN** the User presses `Play scene 2 clip`
+- **THEN** the clip plays and scene 2's details stay closed
+
+#### Scenario: Working in a form keeps the details open
+
+- **GIVEN** scene 2's details are open with the rebuild form
+- **WHEN** the User clicks inside the form
+- **THEN** scene 2's details stay open
 
 #### Scenario: A live update leaves the open scene alone
 

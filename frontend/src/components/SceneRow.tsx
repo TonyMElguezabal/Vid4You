@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { SceneEventPayload, SessionState } from "../types";
 import { sceneStatusClass } from "../styles/status";
 import { sceneActions } from "../sceneActions";
@@ -57,7 +57,7 @@ interface Props {
  * stored image and clip, and a failed scene's affected stage.
  *
  * redesign-visual-design (JOS-198), Decision 5 — a card: a decorative thumbnail, the plain-language label in a
- * pill, and the unchanged details toggle. Expanded, the card spans the row and shows the named image in place of
+ * pill; the whole card toggles its details (open-scene-from-card). Expanded, the card spans the row and shows the named image in place of
  * the thumbnail, so a scene never has two images.
  */
 export function SceneRow({ scene, paused, onRetry, onCorrect, onSetPause, onRebuild, sessionState, narrationRedo, expanded: expandedProp, onToggleExpanded }: Props) {
@@ -144,8 +144,16 @@ export function SceneRow({ scene, paused, onRetry, onCorrect, onSetPause, onRebu
     <SceneClipPlayer key={videoUrl} sceneIndex={scene.index} src={resolveResultUrl(videoUrl)} poster={imageUrl ? resolveResultUrl(imageUrl) : undefined} />
   ) : null;
 
+  /** open-scene-from-card — a click anywhere on the card toggles its details, except on a control (the clip's buttons,
+   * the actions, the links) or inside a form, so an unsent draft is never closed away. The visually hidden toggle
+   * keeps the keyboard and screen-reader path. */
+  function toggleFromCard(event: MouseEvent<HTMLLIElement>) {
+    if ((event.target as Element).closest("button, a, input, textarea, select, label, form")) return;
+    toggleExpanded();
+  }
+
   return (
-    <li ref={rowRef} aria-label={`Scene ${scene.index}`} className={`scene-row pop ${statusClass}${expanded ? " open" : ""}`}>
+    <li ref={rowRef} aria-label={`Scene ${scene.index}`} className={`scene-row pop ${statusClass}${expanded ? " open" : ""}`} onClick={toggleFromCard}>
       {/* watch-scene-clips (JOS-281), Decision 4 — a stored clip takes the thumbnail's place on the card, and the top of the
        * media column once expanded, so the scene never shows two players. */}
       {!expanded && clipPlayer}
@@ -173,14 +181,11 @@ export function SceneRow({ scene, paused, onRetry, onCorrect, onSetPause, onRebu
         )}
         <button
           type="button"
-          className="quiet"
+          className="visually-hidden"
           aria-label={`${expanded ? "Hide" : "View"} scene ${scene.index} details`}
           onClick={toggleExpanded}
           aria-expanded={expanded}
-        >
-          <Icon name="chevron" />
-          {expanded ? "Hide details" : "Details"}
-        </button>
+        />
       </div>
 
       {expanded && (

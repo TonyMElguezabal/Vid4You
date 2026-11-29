@@ -25,7 +25,8 @@ async function startSession(page: Page): Promise<void> {
 
 async function requestTake(page: Page): Promise<void> {
   const redo = page.getByRole("button", { name: "Redo scene 1 narration" });
-  if (!(await redo.isVisible())) await page.getByRole("button", { name: "View scene 1 details" }).click();
+  // open-scene-from-card — the User opens the details by clicking the card; its toggle is visually hidden.
+  if (!(await redo.isVisible())) await page.getByRole("listitem", { name: "Scene 1" }).locator(".scene-body").click({ position: { x: 20, y: 20 } });
   await redo.click();
   const form = page.getByRole("form", { name: "Redo scene 1 narration" });
   await expect(form.getByText(SCRIPT)).toBeVisible();
