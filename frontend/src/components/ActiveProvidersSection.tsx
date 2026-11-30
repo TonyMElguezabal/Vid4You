@@ -67,7 +67,7 @@ export function ActiveProvidersSection({ password, onDenied, refreshKey = 0, onC
   }
 
   return (
-    <section aria-label="Active providers" className="field">
+    <section aria-label="Active providers" className="admin-section">
       <h2>Active providers</h2>
       <p>A change applies to work that has not started its stage yet. Work already running keeps its provider.</p>
       {views === undefined && !error && <p className="session-loading">Loading providers…</p>}
@@ -94,7 +94,7 @@ export function ActiveProvidersSection({ password, onDenied, refreshKey = 0, onC
                 </option>
               ))}
             </select>
-            <span className="badge badge-muted">{view.source === "admin" ? "set on /admin" : "from settings files"}</span>
+            <span className="field-hint">{view.source === "admin" ? "set on /admin" : "from settings files"}</span>
             {view.orphanedChoice && <span role="status" className="field-hint">{`The choice "${view.orphanedChoice}" is no longer shipped; the settings default is used.`}</span>}
           </div>
         );

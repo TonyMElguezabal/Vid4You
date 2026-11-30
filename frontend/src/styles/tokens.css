@@ -36,6 +36,13 @@
   --color-edge: #d6d6dc;
   --color-cast: rgba(0, 0, 0, 0.1);
   --color-bar: rgba(245, 245, 247, 0.72);
+  /* polish-scene-and-admin-ui — the player bar over a clip, the same in both themes (it sits on the picture). */
+  --color-scrim: rgba(0, 0, 0, 0.6);
+  --color-scrim-solid: #1d1d1f;
+  --color-on-scrim: #ffffff;
+  /* polish-scene-and-admin-ui, design Decision 12 — a select's drawn arrow: the app's chevron turned down, in the
+   * muted text colour (#5c5c64 here, #a5a5ae in the dark palette). A url() cannot read a variable, so it is spelled out. */
+  --color-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6L8 10.5 12.5 6' fill='none' stroke='%235c5c64' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --extrude-sm: inset 0 1px 0 var(--color-highlight), 0 2px 0 var(--color-edge), 0 4px 8px var(--color-cast);
   --extrude: inset 0 1px 0 var(--color-highlight), 0 4px 0 var(--color-edge), 0 8px 18px var(--color-cast);
   --extrude-lift: inset 0 1px 0 var(--color-highlight), 0 7px 0 var(--color-edge), 0 16px 30px var(--color-cast);
@@ -73,6 +80,7 @@
     --color-surface-sunken: #2a2a2f;
     --color-text: #f5f5f7;
     --color-muted: #a5a5ae;
+    --color-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6L8 10.5 12.5 6' fill='none' stroke='%23a5a5ae' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     --color-border: rgba(255, 255, 255, 0.12);
 
     --color-accent: #4da3ff;

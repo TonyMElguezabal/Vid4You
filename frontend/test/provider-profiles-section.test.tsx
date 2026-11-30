@@ -389,3 +389,21 @@ describe("ProviderProfilesSection compact rows", () => {
     expect(add.parentElement).toHaveClass("stage-card-head");
   });
 });
+
+// polish-scene-and-admin-ui, spec admin-page-layout — short visible labels, unchanged accessible names (design Decision 13).
+describe("ProviderProfilesSection labels", () => {
+  it("shows Edit, Add and the menu items as short labels, keeping their full names, with Active right after the name", async () => {
+    stubBackend();
+    render(<ProviderProfilesSection password={PASSWORD} onDenied={() => undefined} onChanged={() => undefined} />);
+    const imageGroup = within(await screen.findByRole("group", { name: "Image providers" }));
+    const falItem = within(imageGroup.getByRole("listitem", { name: "Fal.ai provider" }));
+
+    expect(imageGroup.getByRole("button", { name: "Add image provider" })).toHaveTextContent(/^Add$/);
+    expect(falItem.getByRole("button", { name: "Edit Fal.ai" })).toHaveTextContent(/^Edit$/);
+    expect(falItem.getByText("Fal.ai", { selector: "strong" }).nextElementSibling).toHaveTextContent(/^Active$/);
+
+    await userEvent.click(falItem.getByLabelText("More actions for Fal.ai"));
+    expect(falItem.getByRole("button", { name: "Test connection Fal.ai" })).toHaveTextContent(/^Test connection$/);
+    expect(falItem.getByRole("button", { name: "Delete Fal.ai" })).toHaveTextContent(/^Delete$/);
+  });
+});

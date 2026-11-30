@@ -133,6 +133,10 @@ describe("a charged check", () => {
     const calls = stubBackend({ charged: true });
     await userEvent.click(await open());
     expect(screen.getByText(/charged by Fal\.ai/i)).toBeInTheDocument();
+    // polish-scene-and-admin-ui — a notice in the row, with short visible labels and the names unchanged.
+    expect(screen.getByText(/charged by Fal\.ai/i).closest(".callout")).not.toBeNull();
+    expect(screen.getByRole("button", { name: "Send charged test of Fal.ai" })).toHaveTextContent(/^Send charged test$/);
+    expect(screen.getByRole("button", { name: "Cancel test of Fal.ai" })).toHaveTextContent(/^Cancel$/);
     expect(testCalls(calls)).toHaveLength(0);
     await userEvent.click(screen.getByRole("button", { name: "Send charged test of Fal.ai" }));
     await screen.findByText(/Connected/);

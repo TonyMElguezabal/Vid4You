@@ -127,7 +127,7 @@ export function ReportsSection({ password, onDenied }: Props) {
   ];
 
   return (
-    <section aria-label="Reports" className="field">
+    <section aria-label="Reports" className="admin-section">
       <h2>Reports</h2>
       <ReportPeriodSelector onChange={changePeriod} />
       <div role="group" aria-label="Summary">

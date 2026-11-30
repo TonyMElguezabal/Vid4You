@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { NarrationView, SceneEventPayload, SessionState } from "../types";
 import type { NarrationRedoOffer } from "./NarrationRedoForm";
 import type { NarrationTakeHandlers } from "./NarrationTakePanel";
@@ -47,6 +48,8 @@ function narrationRedoOffers(ordered: SceneEventPayload[], narration: NarrationV
 export function SceneList({ scenes, paused, onRetry, onCorrect, onSetPause, onRebuild, sessionState, narration, narrationTakes }: Props) {
   const ordered = [...scenes].sort((a, b) => a.index - b.index);
   const redoOffers = narrationRedoOffers(ordered, narration, narrationTakes, sessionState);
+  // polish-scene-and-admin-ui, design Decision 4 — opening a scene closes the one that was open.
+  const [openSceneId, setOpenSceneId] = useState<string | null>(null);
 
   return (
     <section aria-label="Scenes">
@@ -57,7 +60,7 @@ export function SceneList({ scenes, paused, onRetry, onCorrect, onSetPause, onRe
       ) : (
         <ul className="scene-list">
           {ordered.map((scene) => (
-            <SceneRow key={scene.sceneId} scene={scene} paused={paused} onRetry={onRetry} onCorrect={onCorrect} onSetPause={onSetPause} onRebuild={onRebuild} sessionState={sessionState} narrationRedo={redoOffers.get(scene.sceneId)} />
+            <SceneRow key={scene.sceneId} scene={scene} paused={paused} onRetry={onRetry} onCorrect={onCorrect} onSetPause={onSetPause} onRebuild={onRebuild} sessionState={sessionState} narrationRedo={redoOffers.get(scene.sceneId)} expanded={openSceneId === scene.sceneId} onToggleExpanded={() => setOpenSceneId((open) => (open === scene.sceneId ? null : scene.sceneId))} />
           ))}
         </ul>
       )}

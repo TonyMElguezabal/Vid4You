@@ -129,7 +129,7 @@ export function VisualStyleSection({ password, onDenied }: AdminToolsContext) {
     );
 
   return (
-    <section aria-label="Visual style" className="field">
+    <section aria-label="Visual style" className="admin-section">
       <h2>Visual style</h2>
       <p>One visual style for every new project. Projects already started keep the style they began with.</p>
 

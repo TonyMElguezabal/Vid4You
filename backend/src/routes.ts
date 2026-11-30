@@ -32,6 +32,7 @@ import {
   getRun,
   getSceneForRun,
   getNarrationTake,
+  currentNarration,
   insertRegisteredScenes,
   commitSceneResult,
   markImageComplete,
@@ -135,7 +136,20 @@ const providerCallbackParamsSchema = z.object({ requestId: z.string().uuid() });
 // and so changes nothing, the same guarantee `.strict()` would give, without breaking that shared convention.
 // rebuild-scene (JOS-235) — an omitted instruction keeps the stored one; a present one must not be empty.
 const instructionSchema = z.string().transform((value) => value.trim()).pipe(z.string().min(1));
-const rebuildSceneBodySchema = z.object({ imageInstruction: instructionSchema.optional(), videoInstruction: instructionSchema.optional() });
+// rebuild-scene-clip-only, design Decision 1 — `scope: "clip"` keeps the image, so an IMAGE edit with it is refused, not lost.
+const rebuildSceneBodySchema = z
+  .object({
+    imageInstruction: instructionSchema.optional(),
+    videoInstruction: instructionSchema.optional(),
+    scope: z
+      .enum(["image-and-clip", "clip"])
+      .default("image-and-clip")
+      .describe("`image-and-clip` (the default) generates the image and then the clip again. `clip` keeps the stored image and generates only the clip; it needs a complete scene."),
+  })
+  .refine((body) => !(body.scope === "clip" && body.imageInstruction !== undefined), {
+    message: "imageInstruction cannot be given with scope clip",
+    path: ["imageInstruction"],
+  });
 const correctBodySchema = z.object({ instruction: z.string().transform((value) => value.trim()).pipe(z.string().min(1)) });
 
 // see-provider-and-attempts (JOS-166) Decision 4 — the closed list of what a stage diagnostic may carry. `.strict()` makes
@@ -325,9 +339,19 @@ const sessionResponseSchema = z.object({
     })
     .optional()
     .describe("adjust-scene-pause (JOS-190): present once the session has a final video. Derived on every read, never stored."),
+  assemblyProgress: z
+    .object({
+      step: z.enum(["preparing-clips", "encoding"]).describe("preparing-clips: each clip is normalized in turn. encoding: the final video is encoded with the narration and subtitles."),
+      clipsDone: z.number().int().min(0),
+      clipsTotal: z.number().int().min(0),
+      percent: z.number().int().min(0).max(99).describe("Frames encoded over both steps out of twice the video's frames. Never decreases within an attempt."),
+    })
+    .optional()
+    .describe("final-video-build-progress: present only while an assembly attempt of this session runs in this process (first build, retry or rebuild). Kept in memory, never stored."),
   narration: z
     .object({
       version: z.number().int().min(1).describe("1 for the original voice-over; one more for each kept narration take."),
+      audioUrl: z.string().describe("listen-to-voice-over: the current narration, inline, with byte ranges. Its `v` query is the version, so a kept take gives a new URL."),
       take: z
         .object({
           takeId: z.string(),
@@ -418,10 +442,14 @@ function storedSceneFile(sessionId: string, sceneId: string, storedPathOf: (scen
   const scene = getSceneForRun(sessionId, sceneId);
   const storedPath = scene ? storedPathOf(scene) : null;
   const run = storedPath ? getRun(sessionId) : undefined;
-  if (!storedPath || !run) return null;
+  return storedPath && run ? storedRunFile(run.projectFolder, storedPath) : null;
+}
+
+/** The full path of a stored file of a session, or null when it resolves outside the project folder or is missing. */
+function storedRunFile(projectFolder: string, storedPath: string): string | null {
   let fullPath: string;
   try {
-    fullPath = resolveArtefactPath(run.projectFolder, storedPath);
+    fullPath = resolveArtefactPath(projectFolder, storedPath);
   } catch {
     return null;
   }
@@ -1009,6 +1037,40 @@ export const routes: FastifyPluginAsync = async (app) => {
         return { ok: false, reason: "take has no preview" };
       }
       return sendFileWithRanges(reply, resolveArtefactPath(run.projectFolder, take.previewPath), "audio/mp4", request.headers.range);
+    },
+  );
+
+  // listen-to-voice-over, design Decision 1 — the session's current narration, inline, for the Voice-over player.
+  typed.get(
+    "/sessions/:sessionId/narration/audio",
+    {
+      config: {
+        swaggerTransform: (input: Parameters<typeof jsonSchemaTransform>[0]) => {
+          const out = binaryFileSwaggerTransform("audio/mpeg", "The current narration, inline, with Accept-Ranges: bytes: the voice-over (audio/mpeg), or a kept take's narration (audio/flac)")(input);
+          const response = out.schema.response;
+          response["206"] = { description: "The requested byte range, with Content-Range", content: { "audio/mpeg": { schema: { type: "string", format: "binary" } } } };
+          response["416"] = { description: "The range starts at or past the end of the file; Content-Range: bytes */size" };
+          return out;
+        },
+      },
+      schema: {
+        description:
+          "listen-to-voice-over: the session's current narration for the Voice-over player, from the moment the voice-over is stored. " +
+          "The original voice-over is audio/mpeg; after a kept narration take, the latest version is audio/flac. Byte ranges as the scene clip. " +
+          "A `v` query (the version in narration.audioUrl) is ignored: the current version is always served.",
+        params: sessionParamsSchema,
+        response: { 200: z.any(), 206: z.any(), 404: conflictSchema, 416: z.any() },
+      },
+    },
+    async (request, reply) => {
+      const run = getRun(request.params.sessionId);
+      const narration = run ? currentNarration(run.id) : undefined;
+      const fullPath = run && narration ? storedRunFile(run.projectFolder, narration.audioPath) : null;
+      if (!narration || !fullPath) {
+        reply.code(404);
+        return { ok: false, reason: "session has no stored voice-over" };
+      }
+      return sendFileWithRanges(reply, fullPath, narration.spliced ? "audio/flac" : "audio/mpeg", request.headers.range);
     },
   );
 

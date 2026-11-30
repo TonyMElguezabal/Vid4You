@@ -7,6 +7,7 @@ import { FinalVideoDownload } from "./FinalVideoDownload";
 import { NarrationTakePanel, type NarrationTakeHandlers } from "./NarrationTakePanel";
 import { PhaseSection } from "./PhaseSection";
 import { PhaseStepper } from "./PhaseStepper";
+import { VoiceOverPlayer } from "./VoiceOverPlayer";
 import { Icon } from "./Icon";
 import { resolveResultUrl } from "../api/client";
 
@@ -132,6 +133,10 @@ export function SessionPage({
         <PhaseStepper phases={session.phases} />
         {session.phases.map((progress) => (
           <PhaseSection key={progress.phase} progress={progress} onRetry={() => onRetryPhase(progress.phase)}>
+            {/* listen-to-voice-over, design Decision 4 — from the moment the voice-over is stored; a new version remounts it. */}
+            {progress.phase === "voice-over" && session.narration?.audioUrl && (
+              <VoiceOverPlayer key={session.narration.audioUrl} src={resolveResultUrl(session.narration.audioUrl)} />
+            )}
             {progress.phase === "scenes" && (
               <SceneList scenes={scenes} paused={session.paused} onRetry={onRetry} onCorrect={onCorrect} onSetPause={onSetPause} onRebuild={onRebuildScene} sessionState={session.state} narration={session.narration} narrationTakes={narrationTakes} />
             )}
@@ -140,10 +145,12 @@ export function SessionPage({
               <FinalVideoDownload
                 url={session.finalVideoUrl ? resolveResultUrl(session.finalVideoUrl) : undefined}
                 finalVideo={session.finalVideo}
-                // A session that already has a final video and is generating one again is rebuilding (JOS-190, Decision 7).
-                rebuilding={session.state === "final-video-generating" && Boolean(session.finalVideoUrl)}
+                // final-video-build-progress — the first build, a retry or a rebuild; with a final video it is a rebuild (JOS-190, Decision 7).
+                building={session.state === "final-video-generating"}
+                progress={session.assemblyProgress}
                 // rebuild-scene (JOS-235), Decision 9 — offered only while every scene is complete; the backend refuses it otherwise.
                 onRebuild={scenes.length > 0 && scenes.every((scene) => scene.state === "chunk-complete") ? onRebuildFinalVideo : undefined}
+                takeOpen={session.narration?.take?.state === "generating" || session.narration?.take?.state === "ready"}
               />
             )}
           </PhaseSection>

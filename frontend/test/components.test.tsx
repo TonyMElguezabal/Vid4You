@@ -496,14 +496,15 @@ describe("Download gating", () => {
 // duration and speed factor shown in scene details (PRD §3/§7.2/AC23),
 // which SceneRow.tsx's own comment had deferred to this story.
 describe("Speed-adjustment factor in scene details (JOS-148)", () => {
-  it("shows the requested duration and speed factor when present", async () => {
+  // polish-scene-and-admin-ui, design Decision 8 — in seconds, and to two decimals after a multiplication sign.
+  it("shows the requested duration in seconds and the speed factor to two decimals", async () => {
     const user = userEvent.setup();
-    const scene = makeScene({ sceneId: "sf1", index: 1, state: "chunk-complete", requestedDurationSeconds: 15, speedFactor: 1.16 });
+    const scene = makeScene({ sceneId: "sf1", index: 1, state: "chunk-complete", requestedDurationSeconds: 15, speedFactor: 1.1599999999999999 });
     render(<SceneRow scene={scene} onRetry={async () => {}} onCorrect={async () => {}} />);
     await user.click(screen.getByRole("button", { name: "View scene 1 details" }));
 
-    expect(screen.getByText("15")).toBeInTheDocument();
-    expect(screen.getByText("1.16")).toBeInTheDocument();
+    expect(screen.getByText("Requested duration").nextElementSibling?.textContent).toBe("15 s");
+    expect(screen.getByText("Speed factor").nextElementSibling?.textContent).toBe("×1.16");
   });
 
   it("shows the speed-factor warning distinguishably from a duration warning", async () => {
@@ -549,12 +550,18 @@ describe("Accessible naming convention (Decision 5)", () => {
     expect(screen.getByRole("button", { name: "View scene 7 details" })).toBeInTheDocument();
   });
 
-  it("names a scene's clip player and its three buttons after the scene (JOS-281)", () => {
+  it("names a scene's clip player and its buttons after the scene (JOS-281; polish-scene-and-admin-ui)", async () => {
+    vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(function (this: HTMLMediaElement) {
+      this.dispatchEvent(new Event("play"));
+      return Promise.resolve();
+    });
     const scene = makeScene({ sceneId: "n1", index: 7, state: "chunk-complete", result: { videoUrl: "/sessions/s1/scenes/n1/clip" } });
     render(<SceneRow scene={scene} onRetry={async () => {}} onCorrect={async () => {}} />);
 
     expect(screen.getByRole("group", { name: "Scene 7 clip player" })).toBeInTheDocument();
-    for (const action of ["Play", "Pause", "Stop"]) expect(screen.getByRole("button", { name: `${action} scene 7 clip` })).toBeInTheDocument();
+    await userEvent.setup().click(screen.getByRole("button", { name: "Play scene 7 clip" }));
+    for (const action of ["Pause", "Stop"]) expect(screen.getByRole("button", { name: `${action} scene 7 clip` })).toBeInTheDocument();
+    vi.restoreAllMocks();
   });
 
   it("names Redo narration, its form, its last-scene choice, and the take review after their scenes (JOS-282)", async () => {
@@ -570,7 +577,7 @@ describe("Accessible naming convention (Decision 5)", () => {
     expect(await screen.findByRole("button", { name: "Read scene 7 again" })).toBeInTheDocument();
 
     const handlers = { quote, create: async () => {}, keep: async () => {}, discard: async () => {} };
-    render(<NarrationTakePanel narration={{ version: 1, take: { takeId: "t", state: "ready", firstSceneIndex: 7, lastSceneIndex: 8, previewUrl: "/p" } }} handlers={handlers} />);
+    render(<NarrationTakePanel narration={{ version: 1, audioUrl: "/a", take: { takeId: "t", state: "ready", firstSceneIndex: 7, lastSceneIndex: 8, previewUrl: "/p" } }} handlers={handlers} />);
     expect(screen.getByRole("region", { name: "New narration" })).toBeInTheDocument();
     expect(screen.getByLabelText("New narration of scenes 7 to 8")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Keep new narration" })).toBeInTheDocument();
@@ -2074,11 +2081,11 @@ describe("The Final video section's rebuild (JOS-190)", () => {
     expect(onRebuild).toHaveBeenCalledTimes(1);
   });
 
-  it("keeps the download and says the new version is being built while a rebuild runs", () => {
-    render(<FinalVideoDownload url="/x" finalVideo={{ version: 1, pendingPauseEdits: true, staleScenes: false }} rebuilding onRebuild={async () => ({})} />);
+  it("disables the download and says when it comes back while a rebuild runs", () => {
+    render(<FinalVideoDownload url="/x" finalVideo={{ version: 1, pendingPauseEdits: true, staleScenes: false }} building onRebuild={async () => ({})} />);
 
-    expect(screen.getByRole("link", { name: "Download final video" })).toBeInTheDocument();
-    expect(screen.getByText(/new version is being built/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Download final video" })).toBeDisabled();
+    expect(screen.getByText("The download is available again when the new version is ready.")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Rebuild final video" })).not.toBeInTheDocument();
   });
 
@@ -2157,8 +2164,9 @@ describe("The Final video section's rebuild (JOS-190)", () => {
     );
 
     const section = within(screen.getByRole("region", { name: "Final video phase" }));
-    expect(section.getByText(/new version is being built/i)).toBeInTheDocument();
-    expect(section.getByRole("link", { name: "Download final video" })).toBeInTheDocument();
+    expect(section.getByText("The download is available again when the new version is ready.")).toBeInTheDocument();
+    expect(section.getByRole("button", { name: "Download final video" })).toBeDisabled();
+    expect(section.getByRole("progressbar", { name: "Final video progress" })).toBeInTheDocument();
   });
 });
 
@@ -2237,5 +2245,142 @@ describe("The Voice-over section offers a retry (JOS-155)", () => {
 
     expect(await voiceOverSection().findByText(sentence)).toBeInTheDocument();
     expect(voiceOverSection().getByRole("button", { name: "Retry voice-over" })).toBeEnabled();
+  });
+});
+
+// polish-scene-and-admin-ui — at most one scene's details are open (spec scene-detail-view; design Decisions 4-5).
+describe("At most one scene's details are open (polish-scene-and-admin-ui)", () => {
+  const props = { onRetry: async () => {}, onCorrect: async () => {} };
+  const scene2 = makeScene({ sceneId: "s2", index: 2, state: "chunk-complete" });
+  const scene5 = makeScene({ sceneId: "s5", index: 5, state: "chunk-complete" });
+  const scenes = [scene2, scene5];
+  const openToggles = () => screen.queryAllByRole("button", { expanded: true });
+
+  it("closes the open scene when another one is opened", async () => {
+    const user = userEvent.setup();
+    render(<SceneList {...props} scenes={scenes} />);
+
+    await user.click(screen.getByRole("button", { name: "View scene 2 details" }));
+    await user.click(screen.getByRole("button", { name: "View scene 5 details" }));
+
+    expect(openToggles().map((button) => button.getAttribute("aria-label"))).toEqual(["Hide scene 5 details"]);
+    expect(screen.getByRole("button", { name: "View scene 2 details" })).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("opens none when the open scene is hidden", async () => {
+    const user = userEvent.setup();
+    render(<SceneList {...props} scenes={scenes} />);
+    await user.click(screen.getByRole("button", { name: "View scene 5 details" }));
+
+    await user.click(screen.getByRole("button", { name: "Hide scene 5 details" }));
+
+    expect(openToggles()).toHaveLength(0);
+  });
+
+  it("leaves the open scene open when a live update changes another scene", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<SceneList {...props} scenes={scenes} />);
+    await user.click(screen.getByRole("button", { name: "View scene 5 details" }));
+
+    rerender(<SceneList {...props} scenes={[{ ...scene2, state: "failed", errorCause: "Timed out." }, scene5]} />);
+
+    expect(screen.getByRole("button", { name: "Hide scene 5 details" })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("button", { name: "View scene 2 details" })).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("brings the opened card into view, only as far as needed", async () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    try {
+      render(<SceneList {...props} scenes={scenes} />);
+      await userEvent.setup().click(screen.getByRole("button", { name: "View scene 5 details" }));
+
+      expect(scrollIntoView).toHaveBeenCalledWith({ block: "nearest" });
+      expect(scrollIntoView.mock.contexts.at(-1)).toBe(screen.getByRole("listitem", { name: "Scene 5" }));
+    } finally {
+      delete (Element.prototype as Partial<Element>).scrollIntoView;
+    }
+  });
+
+  it("keeps the toggle's names and does not show it: the card is the click target (open-scene-from-card)", async () => {
+    render(<SceneList {...props} scenes={scenes} />);
+    const toggle = screen.getByRole("button", { name: "View scene 5 details" });
+    expect(toggle).toHaveClass("visually-hidden");
+    expect(toggle).toHaveTextContent("");
+
+    await userEvent.setup().click(toggle);
+
+    expect(screen.getByRole("button", { name: "Hide scene 5 details" })).toHaveClass("visually-hidden");
+  });
+
+  it("opening another scene from its card closes the open one (open-scene-from-card)", async () => {
+    const user = userEvent.setup();
+    render(<SceneList {...props} scenes={scenes} />);
+    await user.click(screen.getByRole("button", { name: "View scene 2 details" }));
+
+    await user.click(within(screen.getByRole("listitem", { name: "Scene 5" })).getByText("Scene 5"));
+
+    expect(openToggles().map((button) => button.getAttribute("aria-label"))).toEqual(["Hide scene 5 details"]);
+  });
+});
+
+// polish-scene-and-admin-ui — the opened scene shows one picture, and its actions sit in one bar (design Decisions 7, 9).
+describe("The opened scene (polish-scene-and-admin-ui)", () => {
+  const props = { onRetry: async () => {}, onCorrect: async () => {} };
+  const imageUrl = "/sessions/s1/scenes/o1/image";
+  const clipUrl = "/sessions/s1/scenes/o1/clip";
+
+  it("shows only the clip player, with the image as its poster, when the scene has a clip", async () => {
+    render(<SceneRow scene={makeScene({ sceneId: "o1", index: 2, state: "chunk-complete", result: { imageUrl, videoUrl: clipUrl } })} {...props} />);
+    await userEvent.setup().click(screen.getByRole("button", { name: "View scene 2 details" }));
+
+    expect(screen.getAllByLabelText("Scene 2 clip")).toHaveLength(1);
+    expect(screen.getByLabelText("Scene 2 clip")).toHaveAttribute("poster", `${API_BASE}${imageUrl}`);
+    expect(screen.queryByRole("img", { name: "Scene 2 image" })).not.toBeInTheDocument();
+  });
+
+  it("shows the image, and no video, when the scene has only an image", async () => {
+    render(<SceneRow scene={makeScene({ sceneId: "o1", index: 2, state: "video-generating", result: { imageUrl } })} {...props} />);
+    await userEvent.setup().click(screen.getByRole("button", { name: "View scene 2 details" }));
+
+    expect(screen.getByRole("img", { name: "Scene 2 image" })).toHaveAttribute("src", `${API_BASE}${imageUrl}`);
+    expect(screen.queryByLabelText("Scene 2 clip")).not.toBeInTheDocument();
+  });
+
+  it("puts Rebuild scene, its Clip only choice, and Redo narration in one action bar", async () => {
+    const user = userEvent.setup();
+    const scene = makeScene({ sceneId: "o1", index: 2, state: "chunk-complete", narrationRedoable: true, result: { imageUrl, videoUrl: clipUrl } });
+    const quote = async () => ({ text: "Two.", characters: 4, estimatedCost: null, pauseEditsReset: [], limit: 2500 });
+    render(<SceneRow scene={scene} {...props} onRebuild={async () => {}} sessionState="final-video" narrationRedo={{ throughScenes: [{ sceneId: "o1", index: 2 }], quote, create: async () => {} }} />);
+    await user.click(screen.getByRole("button", { name: "View scene 2 details" }));
+
+    const bar = screen.getByRole("button", { name: "Rebuild scene 2" }).closest(".action-bar");
+    expect(bar).not.toBeNull();
+    expect(screen.getByRole("button", { name: "Redo scene 2 narration" }).closest(".action-bar")).toBe(bar);
+
+    await user.click(screen.getByRole("button", { name: "Rebuild scene 2" }));
+    expect(within(bar as HTMLElement).getByRole("radio", { name: "Clip only, keep the current image" })).toBeInTheDocument();
+  });
+
+  // design Decision 11 — downloads and Cancel are quiet; the downloads keep their names and show a short text.
+  it("shows quiet downloads named after the scene, and a quiet Cancel in the Rebuild form", async () => {
+    const user = userEvent.setup();
+    const downloads = { imageUrl: "/sessions/s1/scenes/o1/image/download", clipUrl: "/sessions/s1/scenes/o1/clip/download" };
+    render(<SceneRow scene={makeScene({ sceneId: "o1", index: 2, state: "chunk-complete", result: { imageUrl }, downloads })} {...props} onRebuild={async () => {}} sessionState="final-video" />);
+    await user.click(screen.getByRole("button", { name: "View scene 2 details" }));
+
+    expect(screen.getByRole("link", { name: "Download scene 2 image" })).toHaveTextContent(/^Image$/);
+    expect(screen.getByRole("link", { name: "Download scene 2 video" })).toHaveTextContent(/^Video$/);
+    expect(screen.getByRole("link", { name: "Download scene 2 image" })).toHaveClass("quiet");
+
+    await user.click(screen.getByRole("button", { name: "Rebuild scene 2" }));
+    expect(within(screen.getByRole("form", { name: "Rebuild scene 2" })).getByRole("button", { name: "Cancel" })).toHaveClass("quiet");
+  });
+
+  it("puts Retry in the action bar of a failed scene", async () => {
+    render(<SceneRow scene={makeScene({ sceneId: "o1", index: 2, state: "failed", affectedStage: "image", errorCause: "Refused." })} {...props} />);
+    await userEvent.setup().click(screen.getByRole("button", { name: "View scene 2 details" }));
+
+    expect(screen.getByRole("button", { name: "Retry scene 2" }).closest(".action-bar")).not.toBeNull();
   });
 });

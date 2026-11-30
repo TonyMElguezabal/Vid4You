@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { SceneEventPayload, SessionState } from "../types";
 import { sceneStatusClass } from "../styles/status";
 import { sceneActions } from "../sceneActions";
@@ -13,8 +13,12 @@ import { SceneClipPlayer } from "./SceneClipPlayer";
 import { VideoRequestStatus } from "./VideoRequestStatus";
 import { StatusPill } from "./StatusPill";
 
-/** rebuild-scene (JOS-235) — rebuilds a scene's image and clip; only the instructions the User changed are passed. Rejects with the refusal reason. */
-export type SceneRebuildHandler = (sceneId: string, instructions: { imageInstruction?: string; videoInstruction?: string }) => Promise<unknown>;
+/** rebuild-scene (JOS-235) — rebuilds a scene's image and clip; only the instructions the User changed are passed. Rejects with the refusal reason.
+ * rebuild-scene-clip-only — `scope: "clip"` keeps the image and rebuilds only the clip. */
+export type SceneRebuildHandler = (
+  sceneId: string,
+  request: { imageInstruction?: string; videoInstruction?: string; scope?: "clip" },
+) => Promise<unknown>;
 
 interface Props {
   scene: SceneEventPayload;
@@ -33,6 +37,9 @@ interface Props {
   sessionState?: SessionState;
   /** redo-scene-narration (JOS-282) — present only when this scene's narration may be read again now. */
   narrationRedo?: NarrationRedoOffer;
+  /** polish-scene-and-admin-ui, design Decision 4 — set by SceneList, which keeps one scene open. Absent: the row keeps its own state. */
+  expanded?: boolean;
+  onToggleExpanded?: () => void;
 }
 
 /**
@@ -50,11 +57,19 @@ interface Props {
  * stored image and clip, and a failed scene's affected stage.
  *
  * redesign-visual-design (JOS-198), Decision 5 — a card: a decorative thumbnail, the plain-language label in a
- * pill, and the unchanged details toggle. Expanded, the card spans the row and shows the named image in place of
+ * pill; the whole card toggles its details (open-scene-from-card). Expanded, the card spans the row and shows the named image in place of
  * the thumbnail, so a scene never has two images.
  */
-export function SceneRow({ scene, paused, onRetry, onCorrect, onSetPause, onRebuild, sessionState, narrationRedo }: Props) {
-  const [expanded, setExpanded] = useState(false);
+export function SceneRow({ scene, paused, onRetry, onCorrect, onSetPause, onRebuild, sessionState, narrationRedo, expanded: expandedProp, onToggleExpanded }: Props) {
+  const [ownExpanded, setOwnExpanded] = useState(false);
+  const expanded = expandedProp ?? ownExpanded;
+  const toggleExpanded = onToggleExpanded ?? (() => setOwnExpanded((open) => !open));
+  const rowRef = useRef<HTMLLIElement>(null);
+
+  // design Decision 5 — closing a scene above this one can move it out of view; "nearest" scrolls only if needed.
+  useEffect(() => {
+    if (expanded) rowRef.current?.scrollIntoView?.({ block: "nearest" });
+  }, [expanded]);
   const correctionStage = scene.affectedStage === "video" ? "video" : "image";
   const currentInstruction = correctionStage === "video"
     ? scene.videoInstruction ?? ""
@@ -67,6 +82,7 @@ export function SceneRow({ scene, paused, onRetry, onCorrect, onSetPause, onRebu
   const storedVideoInstruction = scene.videoInstruction ?? "";
   const [imageDraft, setImageDraft] = useState(storedImageInstruction);
   const [videoDraft, setVideoDraft] = useState(storedVideoInstruction);
+  const [clipOnly, setClipOnly] = useState(false);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- resets the draft when the scene or its affected stage changes
@@ -101,17 +117,25 @@ export function SceneRow({ scene, paused, onRetry, onCorrect, onSetPause, onRebu
   function openRebuildForm() {
     setImageDraft(storedImageInstruction);
     setVideoDraft(storedVideoInstruction);
+    setClipOnly(false);
     setRefusal(null);
     setRebuildOpen(true);
   }
 
+  // rebuild-scene-clip-only, design Decision 5 — only a complete scene with a clip can keep its image.
+  const canRebuildClipOnly = scene.state === "chunk-complete" && Boolean(scene.result?.videoUrl);
+  const rebuildingClipOnly = clipOnly && canRebuildClipOnly;
+
   // Only what the User changed is sent; a changed instruction must not be empty (the backend refuses it too).
+  // With Clip only the IMAGE field is hidden, so its edit is kept in the draft but not sent.
   const rebuildChanges = {
-    ...(imageDraft.trim() !== storedImageInstruction.trim() ? { imageInstruction: imageDraft.trim() } : {}),
+    ...(rebuildingClipOnly ? { scope: "clip" as const } : {}),
+    ...(!rebuildingClipOnly && imageDraft.trim() !== storedImageInstruction.trim() ? { imageInstruction: imageDraft.trim() } : {}),
     ...(videoDraft.trim() !== storedVideoInstruction.trim() ? { videoInstruction: videoDraft.trim() } : {}),
   };
   const rebuildHasEmptyChange = Object.values(rebuildChanges).some((value) => value === "");
 
+  const hasActions = actions.retry || actions.correctImage || actions.correctVideo || canRebuild || Boolean(narrationRedo);
   const imageUrl = scene.result?.imageUrl;
   const hasMedia = Boolean(scene.result?.imageUrl || scene.result?.videoUrl || scene.downloads?.imageUrl || scene.downloads?.clipUrl);
   const statusClass = sceneStatusClass(scene.state, scene.held);
@@ -120,21 +144,30 @@ export function SceneRow({ scene, paused, onRetry, onCorrect, onSetPause, onRebu
     <SceneClipPlayer key={videoUrl} sceneIndex={scene.index} src={resolveResultUrl(videoUrl)} poster={imageUrl ? resolveResultUrl(imageUrl) : undefined} />
   ) : null;
 
+  /** open-scene-from-card — a click anywhere on the card toggles its details, except on a control (the clip's buttons,
+   * the actions, the links) or inside a form, so an unsent draft is never closed away. The visually hidden toggle
+   * keeps the keyboard and screen-reader path. */
+  function toggleFromCard(event: MouseEvent<HTMLLIElement>) {
+    if ((event.target as Element).closest("button, a, input, textarea, select, label, form")) return;
+    toggleExpanded();
+  }
+
   return (
-    <li aria-label={`Scene ${scene.index}`} className={`scene-row pop ${statusClass}${expanded ? " open" : ""}`}>
+    <li ref={rowRef} aria-label={`Scene ${scene.index}`} className={`scene-row pop ${statusClass}${expanded ? " open" : ""}`} onClick={toggleFromCard}>
       {/* watch-scene-clips (JOS-281), Decision 4 — a stored clip takes the thumbnail's place on the card, and the top of the
        * media column once expanded, so the scene never shows two players. */}
       {!expanded && clipPlayer}
       {!expanded && !clipPlayer && (
         <div className={`scene-thumb${!imageUrl && scene.state === "image-generating" ? " shimmer" : ""}`}>
           {imageUrl ? <img src={resolveResultUrl(imageUrl)} alt="" /> : <Icon name={isFailed ? "failed" : "queued"} />}
-          <span className="scene-index" aria-hidden="true">
-            {scene.index}
-          </span>
         </div>
       )}
       <div className="scene-body">
         <div className="scene-line">
+          {/* watch-scene-clips, "Every scene card shows its scene number" — not on the thumbnail, which a clip replaces. */}
+          <span className="scene-index" aria-hidden="true">
+            Scene {scene.index}
+          </span>
           <StatusPill statusClass={statusClass} label={SCENE_STATE_LABEL[scene.state]} />
           {scene.narrationRedone && <span className="scene-badge">Narration redone</span>}
           {scene.requestedDurationSeconds !== undefined && <span className="scene-duration">{scene.requestedDurationSeconds} s</span>}
@@ -146,35 +179,36 @@ export function SceneRow({ scene, paused, onRetry, onCorrect, onSetPause, onRebu
             {scene.errorCause}
           </span>
         )}
-        <button type="button" className="toggle" onClick={() => setExpanded((v) => !v)} aria-expanded={expanded}>
-          <Icon name="chevron" />
-          {expanded ? `Hide scene ${scene.index} details` : `View scene ${scene.index} details`}
-        </button>
+        <button
+          type="button"
+          className="visually-hidden"
+          aria-label={`${expanded ? "Hide" : "View"} scene ${scene.index} details`}
+          onClick={toggleExpanded}
+          aria-expanded={expanded}
+        />
       </div>
 
       {expanded && (
         <div className="scene-details">
           {hasMedia && (
             <div className="scene-media">
-              {scene.result?.imageUrl && (
-                <img className="scene-image" src={resolveResultUrl(scene.result.imageUrl)} alt={`Scene ${scene.index} image`} />
-              )}
-              {clipPlayer}
+              {/* polish-scene-and-admin-ui, design Decision 7 — one picture: the clip (its poster is the image), or the image. */}
+              {clipPlayer ?? (imageUrl ? <img className="scene-image" src={resolveResultUrl(imageUrl)} alt={`Scene ${scene.index} image`} /> : null)}
               {/* download-scene-results (JOS-163), design Decision 3 — a link renders
                * for exactly the entries the session read offers, never derived from
                * `state`: the image can be downloadable while the clip still isn't. */}
               {(scene.downloads?.imageUrl || scene.downloads?.clipUrl) && (
                 <p className="download-links">
                   {scene.downloads.imageUrl && (
-                    <a className="button" href={resolveResultUrl(scene.downloads.imageUrl)}>
+                    <a className="button quiet" href={resolveResultUrl(scene.downloads.imageUrl)} aria-label={`Download scene ${scene.index} image`}>
                       <Icon name="download" />
-                      Download scene {scene.index} image
+                      Image
                     </a>
                   )}
                   {scene.downloads.clipUrl && (
-                    <a className="button" href={resolveResultUrl(scene.downloads.clipUrl)}>
+                    <a className="button quiet" href={resolveResultUrl(scene.downloads.clipUrl)} aria-label={`Download scene ${scene.index} video`}>
                       <Icon name="download" />
-                      Download scene {scene.index} video
+                      Video
                     </a>
                   )}
                 </p>
@@ -199,13 +233,13 @@ export function SceneRow({ scene, paused, onRetry, onCorrect, onSetPause, onRebu
               {scene.requestedDurationSeconds !== undefined && (
                 <>
                   <dt>Requested duration</dt>
-                  <dd>{scene.requestedDurationSeconds}</dd>
+                  <dd>{scene.requestedDurationSeconds} s</dd>
                 </>
               )}
               {scene.speedFactor !== undefined && (
                 <>
                   <dt>Speed factor</dt>
-                  <dd>{scene.speedFactor}</dd>
+                  <dd>×{scene.speedFactor.toFixed(2)}</dd>
                 </>
               )}
             </dl>
@@ -238,74 +272,102 @@ export function SceneRow({ scene, paused, onRetry, onCorrect, onSetPause, onRebu
             )}
             {/* show-video-request-status (JOS-200) — the request sent for a clip that is still generating. */}
             {scene.videoRequest && <VideoRequestStatus sceneIndex={scene.index} request={scene.videoRequest} />}
-
-            {actions.retry && (
-              <button type="button" disabled={pending} onClick={() => void runAction(() => onRetry(scene.sceneId))}>
-                <Icon name="retry" />
-                Retry scene {scene.index}
-              </button>
-            )}
-            {(actions.correctImage || actions.correctVideo) && (
-              <form
-                aria-label={`Correct scene ${scene.index} ${correctionStage} instruction`}
-                className="correction-form"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  void runAction(() => onCorrect(scene.sceneId, draftInstruction));
-                }}
-              >
-                <label htmlFor={`correction-${scene.sceneId}`}>Corrected {correctionStage} instruction for scene {scene.index}</label>
-                <textarea
-                  id={`correction-${scene.sceneId}`}
-                  value={draftInstruction}
-                  onChange={(e) => setDraftInstruction(e.target.value)}
-                />
-                <button type="submit" className="primary" disabled={pending}>
-                  Save correction and retry
-                </button>
-              </form>
-            )}
-            {/* rebuild-scene (JOS-235), Decision 9 — derived from state, never rendered-and-disabled; an inline form, not a browser dialog. */}
-            {canRebuild && !rebuildOpen && (
-              <button type="button" onClick={openRebuildForm}>
-                <Icon name="retry" />
-                Rebuild scene {scene.index}
-              </button>
-            )}
-            {canRebuild && rebuildOpen && (
-              <form
-                aria-label={`Rebuild scene ${scene.index}`}
-                className="correction-form"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  void runAction(() => onRebuild!(scene.sceneId, rebuildChanges)).then((accepted) => {
-                    if (accepted) setRebuildOpen(false);
-                  });
-                }}
-              >
-                <p>
-                  The image and the clip are generated again by the providers, which costs one request each. The rest of the session is kept and
-                  the final video is then rebuilt.
-                </p>
-                <label htmlFor={`rebuild-image-${scene.sceneId}`}>IMAGE instruction for scene {scene.index}</label>
-                <textarea id={`rebuild-image-${scene.sceneId}`} value={imageDraft} onChange={(e) => setImageDraft(e.target.value)} />
-                <label htmlFor={`rebuild-video-${scene.sceneId}`}>VIDEO instruction for scene {scene.index}</label>
-                <textarea id={`rebuild-video-${scene.sceneId}`} value={videoDraft} onChange={(e) => setVideoDraft(e.target.value)} />
-                <div className="rebuild-actions">
-                  <button type="submit" className="primary" disabled={pending || rebuildHasEmptyChange}>
-                    Rebuild image and clip
-                  </button>
-                  <button type="button" disabled={pending} onClick={() => setRebuildOpen(false)}>
-                    Cancel
-                  </button>
-                </div>
-              </form>
-            )}
-            {narrationRedo && <NarrationRedoForm key={narrationRedo.throughScenes.map((entry) => entry.sceneId).join()} offer={narrationRedo} />}
-            {/* retry-or-correct-image (JOS-157), design Decision 7 — a 404/409 refusal shown as its sentence;
-             * the scene's new state, on a success, arrives through the live update, not from here. */}
-            {refusal && <p role="status">{refusal}</p>}
           </div>
+          {/* polish-scene-and-admin-ui, design Decision 9 — the scene's actions and their forms, together under the details. */}
+          {hasActions && (
+            <div className="action-bar">
+              {actions.retry && (
+                <button type="button" disabled={pending} onClick={() => void runAction(() => onRetry(scene.sceneId))}>
+                  <Icon name="retry" />
+                  Retry scene {scene.index}
+                </button>
+              )}
+              {(actions.correctImage || actions.correctVideo) && (
+                <form
+                  aria-label={`Correct scene ${scene.index} ${correctionStage} instruction`}
+                  className="correction-form"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void runAction(() => onCorrect(scene.sceneId, draftInstruction));
+                  }}
+                >
+                  <label htmlFor={`correction-${scene.sceneId}`}>Corrected {correctionStage} instruction for scene {scene.index}</label>
+                  <textarea
+                    id={`correction-${scene.sceneId}`}
+                    value={draftInstruction}
+                    onChange={(e) => setDraftInstruction(e.target.value)}
+                  />
+                  <button type="submit" className="primary" disabled={pending}>
+                    Save correction and retry
+                  </button>
+                </form>
+              )}
+              {/* rebuild-scene (JOS-235), Decision 9 — derived from state, never rendered-and-disabled; an inline form, not a browser dialog. */}
+              {canRebuild && !rebuildOpen && (
+                <button type="button" onClick={openRebuildForm}>
+                  <Icon name="retry" />
+                  Rebuild scene {scene.index}
+                </button>
+              )}
+              {canRebuild && rebuildOpen && (
+                <form
+                  aria-label={`Rebuild scene ${scene.index}`}
+                  className="correction-form"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void runAction(() => onRebuild!(scene.sceneId, rebuildChanges)).then((accepted) => {
+                      if (accepted) setRebuildOpen(false);
+                    });
+                  }}
+                >
+                  {canRebuildClipOnly && (
+                    <fieldset className="segmented">
+                      <legend>What to rebuild for scene {scene.index}</legend>
+                      <label>
+                        <input type="radio" name={`rebuild-scope-${scene.sceneId}`} checked={!clipOnly} onChange={() => setClipOnly(false)} />
+                        Image and clip
+                      </label>
+                      <label>
+                        <input type="radio" name={`rebuild-scope-${scene.sceneId}`} checked={clipOnly} onChange={() => setClipOnly(true)} />
+                        Clip only, keep the current image
+                      </label>
+                    </fieldset>
+                  )}
+                  {rebuildingClipOnly ? (
+                    <p>
+                      Only the clip is generated again from the current image by the video provider, which costs one request. The rest of the session
+                      is kept. When you have checked the scenes, rebuild the final video.
+                    </p>
+                  ) : (
+                    <p>
+                      The image and the clip are generated again by the providers, which costs one request each. The rest of the session is kept. When
+                      you have checked the scenes, rebuild the final video.
+                    </p>
+                  )}
+                  {!rebuildingClipOnly && (
+                    <>
+                      <label htmlFor={`rebuild-image-${scene.sceneId}`}>IMAGE instruction for scene {scene.index}</label>
+                      <textarea id={`rebuild-image-${scene.sceneId}`} value={imageDraft} onChange={(e) => setImageDraft(e.target.value)} />
+                    </>
+                  )}
+                  <label htmlFor={`rebuild-video-${scene.sceneId}`}>VIDEO instruction for scene {scene.index}</label>
+                  <textarea id={`rebuild-video-${scene.sceneId}`} value={videoDraft} onChange={(e) => setVideoDraft(e.target.value)} />
+                  <div className="rebuild-actions">
+                    <button type="submit" className="primary" disabled={pending || rebuildHasEmptyChange}>
+                      {rebuildingClipOnly ? "Rebuild clip" : "Rebuild image and clip"}
+                    </button>
+                    <button type="button" className="quiet" disabled={pending} onClick={() => setRebuildOpen(false)}>
+                      Cancel
+                    </button>
+                  </div>
+                </form>
+              )}
+              {narrationRedo && <NarrationRedoForm key={narrationRedo.throughScenes.map((entry) => entry.sceneId).join()} offer={narrationRedo} />}
+              {/* retry-or-correct-image (JOS-157), design Decision 7 — a 404/409 refusal shown as its sentence;
+               * the scene's new state, on a success, arrives through the live update, not from here. */}
+            </div>
+          )}
+          {refusal && <p role="status">{refusal}</p>}
         </div>
       )}
     </li>

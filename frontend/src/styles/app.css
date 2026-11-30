@@ -141,7 +141,10 @@ button.large,
   font-size: var(--font-size-md);
 }
 
-button.toggle {
+/* polish-scene-and-admin-ui, design Decision 11 — the quiet weight: accent text, no fill, border or shadow until
+ * hovered. For actions that show, hide, reset, cancel or download; never a form's submit. */
+button.quiet,
+.button.quiet {
   align-self: flex-start;
   min-height: 2rem;
   padding: 0 var(--space-2);
@@ -151,21 +154,39 @@ button.toggle {
   box-shadow: none;
 }
 
-button.toggle:hover:not(:disabled) {
+button.quiet:hover:not(:disabled),
+.button.quiet:hover {
   background: color-mix(in srgb, var(--color-accent) 10%, transparent);
 }
 
-button.toggle:active:not(:disabled) {
+button.quiet:active:not(:disabled),
+.button.quiet:active {
   transform: scale(0.97);
   box-shadow: none;
 }
 
-button.toggle .icon {
+button.quiet[aria-expanded] .icon {
   transition: transform 200ms var(--ease-spring);
 }
 
-button.toggle[aria-expanded="true"] .icon {
+button.quiet[aria-expanded="true"] .icon {
   transform: rotate(90deg);
+}
+
+/* polish-scene-and-admin-ui, design Decision 11 — a button that shows only an icon: 32 px, with a transparent ring
+ * that makes its hit area 40 px. Its name is its aria-label and its tooltip its title. */
+.icon-button {
+  position: relative;
+  width: 2rem;
+  min-height: 2rem;
+  padding: 0;
+  border-radius: 999px;
+}
+
+.icon-button::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
 }
 
 /* ---------- Icons ---------- */
@@ -500,6 +521,18 @@ select {
   transition:
     border-color 150ms,
     box-shadow 150ms;
+}
+
+/* polish-scene-and-admin-ui, design Decision 12 — a native select with a drawn arrow, inset from the right edge;
+ * the padding keeps the text from running under it. */
+select {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: var(--color-select-arrow);
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  text-overflow: ellipsis;
 }
 
 input:focus,
@@ -881,6 +914,29 @@ progress::-moz-progress-bar {
   box-shadow: var(--extrude-lift);
 }
 
+.scene-row {
+  cursor: pointer;
+}
+
+.scene-row form {
+  cursor: auto;
+}
+
+/* open-scene-from-card — the toggle is visually hidden; its keyboard focus rings the whole card. */
+.scene-row:has(> .scene-body > .visually-hidden:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .scene-row.open {
   grid-column: 1 / -1;
   box-shadow: var(--extrude-lift);
@@ -923,9 +979,7 @@ progress::-moz-progress-bar {
 }
 
 .scene-index {
-  position: absolute;
-  top: 0.5rem;
-  left: 0.5rem;
+  flex: none;
   padding: 0 0.45rem;
   border-radius: 6px;
   background: var(--color-surface);
@@ -945,9 +999,13 @@ progress::-moz-progress-bar {
 
 .scene-line {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-2);
+}
+
+.scene-line .scene-duration {
+  margin-left: auto;
 }
 
 .scene-duration {
@@ -989,6 +1047,28 @@ progress::-moz-progress-bar {
   animation-delay: 140ms;
 }
 
+/* polish-scene-and-admin-ui, design Decision 9 — the opened scene's actions, across the card, right-aligned; an open
+ * form takes a whole line. A refusal sentence follows the bar. */
+.action-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.action-bar > form {
+  flex-basis: 100%;
+}
+
+.scene-details > [role="status"] {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
 .scene-info dl {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
@@ -1026,9 +1106,9 @@ progress::-moz-progress-bar {
   aspect-ratio: 16 / 9;
 }
 
-/* watch-scene-clips (JOS-281) — the clip player: in the thumbnail's place on a collapsed card, at the top of the
- * media column once expanded. */
-.scene-clip-player {
+/* watch-scene-clips (JOS-281), listen-to-voice-over — a media player (a scene clip or the voice-over). The clip player
+ * sits in the thumbnail's place on a collapsed card, and at the top of the media column once expanded. */
+.media-player {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -1038,26 +1118,64 @@ progress::-moz-progress-bar {
   border-radius: 0;
 }
 
-.scene-clip-controls {
+/* polish-scene-and-admin-ui, design Decision 3 — the Play/Pause and Stop icon buttons. */
+.transport {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--space-1);
 }
 
-.scene-row > .scene-clip-player .scene-clip-controls,
-.scene-row > .scene-clip-player [role="status"] {
-  padding: 0 var(--space-3);
-}
-
-.scene-clip-controls button {
-  padding: 0.3rem 0.65rem;
-  font-size: var(--font-size-sm);
-}
-
-.scene-clip-player [role="status"] {
+.media-player [role="status"] {
   margin: 0;
   font-size: var(--font-size-sm);
   color: var(--color-status-failed);
+}
+
+/* On a clip, the bar and the failure sentence sit over the picture, so the card keeps the picture's height. */
+.scene-clip-player {
+  position: relative;
+}
+
+.scene-clip-player .transport,
+.scene-clip-player [role="status"] {
+  position: absolute;
+  left: var(--space-2);
+  padding: var(--space-1);
+  border-radius: 999px;
+  background: var(--color-scrim);
+  color: var(--color-on-scrim);
+}
+
+.scene-clip-player .transport {
+  bottom: var(--space-2);
+}
+
+.scene-clip-player [role="status"] {
+  top: var(--space-2);
+  right: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--color-on-scrim);
+}
+
+.scene-clip-player .icon-button {
+  border-color: transparent;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+
+.scene-clip-player .icon-button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-on-scrim) 20%, transparent);
+}
+
+.scene-clip-player .icon-button:active:not(:disabled) {
+  transform: scale(0.94);
+  box-shadow: none;
+}
+
+/* listen-to-voice-over — the voice-over player under the Voice-over section's stages. */
+.voice-over-player {
+  margin-top: var(--space-3);
 }
 
 .correction-form {
@@ -1104,6 +1222,55 @@ progress::-moz-progress-bar {
   color: var(--color-muted);
 }
 
+/* final-video-build-progress — the build's progress bar, in the existing tokens for both themes. */
+.final-video-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.final-video-progress progress {
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: var(--color-surface-sunken);
+  color: var(--color-accent);
+  overflow: hidden;
+}
+
+.final-video-progress progress::-webkit-progress-bar {
+  background: var(--color-surface-sunken);
+}
+
+.final-video-progress progress::-webkit-progress-value {
+  background: var(--color-accent);
+  transition: width 300ms ease-out;
+}
+
+.final-video-progress progress::-moz-progress-bar {
+  background: var(--color-accent);
+}
+
+.final-video-progress-line {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+}
+
+.final-video-progress-percent {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .final-video-progress progress::-webkit-progress-value {
+    transition: none;
+  }
+}
+
 /* adjust-scene-pause (JOS-190) — the dial for the silence after a scene, inside an expanded scene card. */
 .pause-dial {
   display: flex;
@@ -1124,7 +1291,9 @@ progress::-moz-progress-bar {
   gap: var(--space-2);
 }
 
-.pause-dial-row input {
+/* polish-scene-and-admin-ui, design Decision 10 — two classes, so this outweighs the general text-field rule
+ * (input:not([type="radio"]):not([type="checkbox"]), which made the field 100 % wide). */
+.pause-dial .pause-dial-row input {
   width: 6.5rem;
   font-variant-numeric: tabular-nums;
 }
@@ -1255,6 +1424,11 @@ progress::-moz-progress-bar {
     background: var(--color-bg);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+  }
+
+  .scene-clip-player .transport,
+  .scene-clip-player [role="status"] {
+    background: var(--color-scrim-solid);
   }
 }
 
@@ -1510,15 +1684,34 @@ progress::-moz-progress-bar {
   margin-bottom: var(--space-2);
 }
 
+/* polish-scene-and-admin-ui, design Decision 13 — an Administrator section: its heading, a muted description, and
+ * content spaced as a section rather than as one form field; buttons keep their own width. */
+.admin-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.admin-section > h2 {
+  margin: 0;
+}
+
+.admin-section > h2 + p {
+  max-width: 65ch;
+  margin: calc(-1 * var(--space-2)) 0 0;
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+}
+
+.admin-section > button {
+  align-self: flex-start;
+}
+
 .active-row {
   display: grid;
   grid-template-columns: minmax(7rem, 9rem) minmax(10rem, 22rem) auto;
   gap: var(--space-1) var(--space-4);
   align-items: center;
-}
-
-.active-row .badge {
-  justify-self: start;
 }
 
 .active-row label {
@@ -1576,7 +1769,9 @@ progress::-moz-progress-bar {
   margin: 0;
 }
 
-.provider-list {
+/* polish-scene-and-admin-ui, design Decision 13 — compact rows with their actions at the right end (provider profiles,
+ * failed stages). */
+.row-list {
   display: flex;
   flex-direction: column;
   margin: 0;
@@ -1584,7 +1779,7 @@ progress::-moz-progress-bar {
   list-style: none;
 }
 
-.provider-row {
+.row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1593,11 +1788,11 @@ progress::-moz-progress-bar {
   border-top: 1px solid var(--color-border);
 }
 
-.provider-row:first-child {
+.row:first-child {
   border-top: 0;
 }
 
-.provider-row .provider-main {
+.row .row-main {
   display: flex;
   flex: 1 1 14rem;
   flex-wrap: wrap;
@@ -1606,7 +1801,7 @@ progress::-moz-progress-bar {
   min-width: 0;
 }
 
-.provider-row .provider-extra {
+.row .row-extra {
   flex: 1 1 100%;
 }
 
