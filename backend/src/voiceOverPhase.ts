@@ -69,6 +69,8 @@ export interface VoiceOverLogEntry {
   scriptLength?: number;
   scriptSha256?: string;
   reason?: string;
+  /** long-script-voice-over — the provider's own error code; logged only, never part of the session. */
+  providerCode?: string;
   stageInstanceKey?: string;
   cycle?: number;
   sequenceInCycle?: number;
@@ -308,7 +310,7 @@ registerTimeoutHandler("voice-over", (attempt, recorded, { now, limitSeconds }) 
 async function handleLateResult(attempt: StageAttempt, result: VoiceSynthesisResult, now: () => Date): Promise<VoiceOverOutcome> {
   const runId = attempt.runId;
   const lateAt = now();
-  const log = (outcome: string, reason?: string) =>
+  const log = (outcome: string, reason?: string, providerCode?: string) =>
     logger.info(
       {
         event: "voice-over.attempt.late-result",
@@ -319,6 +321,7 @@ async function handleLateResult(attempt: StageAttempt, result: VoiceSynthesisRes
         ...(attempt.sentAt ? { sentAt: attempt.sentAt } : {}),
         latencyMs: lateAt.getTime() - Date.parse(attempt.sentAt ?? attempt.queuedAt),
         ...(reason ? { reason } : {}),
+        ...(providerCode ? { providerCode } : {}),
         ...attemptFields(attempt, lateAt),
       },
       "a result arrived for a voice-over attempt that had timed out",
@@ -326,7 +329,7 @@ async function handleLateResult(attempt: StageAttempt, result: VoiceSynthesisRes
 
   if (result.kind !== "success") {
     recordLateFailure(attempt.id, result.reason);
-    log("late-failure", result.reason);
+    log("late-failure", result.reason, result.providerCode);
     return { ok: false, reason: "failed" };
   }
   // Decision 6 — once a manual retry opened a new cycle, the new cycle owns the outcome.
@@ -377,6 +380,7 @@ export async function sendVoiceAttempt(
   logger.info({ event: "voice-over.attempt.started", sessionId: runId, stage: "voice-over", provider: providerId, attemptNumber: attempt.attemptNumber, ...attemptFields(attempt, startedAt), ...fingerprint });
   broadcast(runId);
 
+  let providerCode: string | undefined;
   const finishFailure = (
     outcome: "transient" | "not-retryable",
     detail: string,
@@ -405,6 +409,7 @@ export async function sendVoiceAttempt(
       outcome,
       latencyMs: occurredAt.getTime() - startedAt.getTime(),
       reason: detail,
+      ...(providerCode ? { providerCode } : {}),
       ...(providerRequestId ? { providerRequestId } : {}),
       ...attemptFields(attempt, startedAt),
       ...fingerprint,
@@ -440,6 +445,7 @@ export async function sendVoiceAttempt(
   if (getStageAttempt(attempt.id)?.outcome === "timed-out") return handleLateResult(attempt, result, now);
 
   if (result.kind !== "success") {
+    providerCode = result.providerCode;
     return result.kind === "failed_transient"
       ? finishFailure("transient", result.reason, undefined, undefined, result.unresponsive)
       : finishFailure("not-retryable", result.reason);

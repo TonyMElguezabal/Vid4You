@@ -15,8 +15,6 @@ import {
   setScenePauseEdit,
 } from "../src/db.ts";
 import {
-  contextAfter,
-  contextBefore,
   createNarrationTake,
   discardNarrationTake,
   keepNarrationTake,
@@ -28,6 +26,7 @@ import {
   setNarrationTakeLogger,
   type NarrationTakeAudioTools,
 } from "../src/narrationTake.ts";
+import { contextAfter, contextBefore } from "../src/voiceParts.ts";
 import { rebuildFinalVideo } from "../src/finalVideoRebuild.ts";
 import { getProfile, insertProfile } from "../src/providerProfiles.ts";
 import { countedAttemptsOfRuns } from "../src/providerUsageReport.ts";
@@ -435,6 +434,23 @@ describe("the context, the causes and the logs (task 3.5)", () => {
     expect(getNarrationTake(runId, created.takeId)?.failure).toBe(
       "Scene 1's new reading is too short by 0.3 s at its normal speed: even 5% slower, its pause would be longer than 4.3 s.",
     );
+  });
+
+  it("logs the provider's error code of a refused take, and keeps it out of the take (long-script-voice-over)", async () => {
+    const lines: Array<Record<string, unknown>> = [];
+    setNarrationTakeLogger({ info: (fields) => lines.push(fields), warn: (fields) => lines.push(fields) });
+    const { runId, first } = await session();
+    setVoiceProviderRegistry({
+      defaultIdentifier: VOICE,
+      adapters: { [VOICE]: { synthesize: async () => ({ kind: "failed_not_retryable", reason: "the voice provider answered HTTP 400", providerCode: "something_new" }) } },
+    });
+    const created = createNarrationTake(runId, first, first);
+    if (!created.ok) throw new Error("should be accepted");
+    await waitFor(settled(runId));
+    setNarrationTakeLogger({ info: () => {}, warn: () => {} });
+
+    expect(getNarrationTake(runId, created.takeId)?.failure).toBe("The voice provider answered HTTP 400.");
+    expect(lines.find((line) => line.event === "narration-take.finished")).toMatchObject({ providerCode: "something_new" });
   });
 
   it("fails with a readable cause when the new narration cannot be built, and logs ids, lengths and outcomes only", async () => {

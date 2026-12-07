@@ -99,6 +99,7 @@ The MVP has no product-level content policy: providers' own content filters deci
 ### 4.2 Fidelity and immutability
 
 - The narration must match the complete script provided by the user.
+- A script longer than the voice provider accepts in one request (10,000 characters) is narrated in consecutive parts that joined are the script, unaltered, and is stored as one voice-over.
 - The script is locked as soon as the User starts the project (from `submitted` onward), including while the session is paused and after a voice failure. Once the voice-over has been generated successfully, the audio cannot be regenerated within that session.
 - The decomposition cannot add, remove, duplicate, summarise or paraphrase narrative content.
 - The chunks' fragments, joined in order, must rebuild the original script. Only the whitespace between them may be normalised, without changing the content.

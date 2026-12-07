@@ -35,6 +35,7 @@ import { readStoredCharacters } from "./sessionPauses.ts";
 import type { CurrentNarration, NarrationTake, NarrationTakeProviderOutcome, NarrationView, Run, Scene } from "./types.ts";
 import { getVoiceProviderRegistry, type VoiceSynthesisResult } from "./voiceProvider.ts";
 import { voiceParametersFor } from "./voiceOverPhase.ts";
+import { contextAfter, contextBefore } from "./voiceParts.ts";
 
 // redo-scene-narration (JOS-282) — the User reads consecutive scenes' narration again, once, from the session's voice
 // provider; the new reading is fitted into those scenes' locked intervals, reviewed, and kept or discarded. A take is
@@ -42,8 +43,6 @@ import { voiceParametersFor } from "./voiceOverPhase.ts";
 
 /** Product owner default (design Decision 14): the most text one take may read again. */
 export const MAX_TAKE_CHARACTERS = 2500;
-/** Product owner default (design Decision 14): the script sent on each side as context, so the tone matches. */
-export const TAKE_CONTEXT_CHARACTERS = 1000;
 
 export type TakeSelectionRefusal = "unknown-scene" | "invalid-range" | "too-long" | "narration-not-located";
 export type TakeCreateRefusal = TakeSelectionRefusal | "take-in-progress" | "assembly-in-progress";
@@ -227,22 +226,6 @@ const assemblyInProgress = (run: Run): boolean =>
   run.rebuildRequestedAt !== null || getStageAttempts(run.id, "assembly").some((attempt) => attempt.outcome === "in-flight");
 
 
-/** The context on one side: at most 1,000 characters, cut at a whitespace so no word is split. */
-export function contextBefore(script: string, at: number): string {
-  const from = Math.max(0, at - TAKE_CONTEXT_CHARACTERS);
-  const slice = script.slice(from, at);
-  if (from === 0) return slice;
-  const cut = slice.search(/\s/u);
-  return cut < 0 ? "" : slice.slice(cut);
-}
-export function contextAfter(script: string, at: number): string {
-  const to = Math.min(script.length, at + TAKE_CONTEXT_CHARACTERS);
-  const slice = script.slice(at, to);
-  if (to === script.length) return slice;
-  const cut = Math.max(slice.lastIndexOf(" "), slice.lastIndexOf("\n"));
-  return cut < 0 ? "" : slice.slice(0, cut + 1);
-}
-
 /** Records the take, answers at once, and sends it in the background. No `await` before the insert decides. */
 export function createNarrationTake(sessionId: string, firstSceneId: string, lastSceneId: string, now: () => Date = () => new Date()): { ok: true; takeId: string } | { ok: false; reason: TakeCreateRefusal } {
   const selected = selectScenes(sessionId, firstSceneId, lastSceneId);
@@ -319,9 +302,9 @@ async function sendTake(take: NarrationTake, selection: Selection, now: () => Da
   markNarrationTakeSent(take.id, startedAt.toISOString());
   const log = (outcome: string, extra: Record<string, unknown> = {}): void =>
     logger.info({ event: "narration-take.finished", sessionId: take.runId, takeId: take.id, takeNumber: take.number, provider: take.providerId, textLength: take.textLength, outcome, latencyMs: now().getTime() - startedAt.getTime(), ...extra });
-  const fail = (cause: string, outcome: string): void => {
+  const fail = (cause: string, outcome: string, extra: Record<string, unknown> = {}): void => {
     failNarrationTake(take.id, cause, now().toISOString());
-    log(outcome);
+    log(outcome, extra);
   };
 
   const answer = await callProvider(take, selection);
@@ -333,7 +316,7 @@ async function sendTake(take: NarrationTake, selection: Selection, now: () => Da
   const { result } = answer;
   if (result.kind !== "success") {
     recordNarrationTakeProviderOutcome(take.id, OUTCOME_OF[result.kind], now().toISOString());
-    fail(capitalised(result.reason), OUTCOME_OF[result.kind]);
+    fail(capitalised(result.reason), OUTCOME_OF[result.kind], result.providerCode ? { providerCode: result.providerCode } : {});
     return;
   }
   recordNarrationTakeProviderOutcome(take.id, "success", now().toISOString(), result.providerRequestId);
