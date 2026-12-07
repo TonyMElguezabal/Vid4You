@@ -30,6 +30,8 @@ test("a scene's clip is rebuilt and its image is kept", async ({ page }) => {
   await card.locator(".scene-body").click({ position: { x: 20, y: 20 } });
   // polish-scene-and-admin-ui — the opened scene shows one picture: the clip, whose poster is the stored image.
   const player = card.getByLabel("Scene 1 clip", { exact: true });
+  // show-scene-version — a scene that was never rebuilt shows no version counter.
+  await expect(card.locator(".scene-version")).toHaveCount(0);
   const imageBefore = await player.getAttribute("poster");
   const clipBefore = await player.getAttribute("src");
   await card.getByRole("button", { name: "Rebuild scene 1" }).click();
@@ -45,6 +47,14 @@ test("a scene's clip is rebuilt and its image is kept", async ({ page }) => {
   const rebuildRequest = page.waitForRequest((request) => /\/scenes\/[^/]+\/rebuild$/.test(request.url()));
   await form.getByRole("button", { name: "Rebuild clip" }).click();
   expect((await rebuildRequest).postDataJSON()).toEqual({ scope: "clip" });
+
+  // show-scene-version — the live update shows "(2)" just below "Scene 1" once the rebuild is accepted, without a reload.
+  const counter = card.locator(".scene-version");
+  await expect(counter).toHaveText("(2)Version 2");
+  await expect(counter.getByText("Version 2")).toHaveClass("visually-hidden");
+  const numberBox = (await card.locator(".scene-index").boundingBox())!;
+  const counterBox = (await counter.boundingBox())!;
+  expect(counterBox.y).toBeGreaterThanOrEqual(numberBox.y + numberBox.height - 1);
 
   // The scene completes again with a new clip, and the image is the same stored file.
   const clip = card.getByLabel("Scene 1 clip", { exact: true });

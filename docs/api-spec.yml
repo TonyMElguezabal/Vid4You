@@ -18,6 +18,10 @@
 # file (same
 # command) whenever a route changes, rather than hand-editing it out of sync.
 #
+# show-scene-version - 2026-12-01: no new path. Each scene in the session read (and the `201` of `POST /sessions`)
+# gains the optional `version` (integer, minimum 2), checked against `app.swagger()`: the scene's number of accepted
+# rebuilds plus one, present only once it was rebuilt.
+#
 # rebuild-scene-clip-only - 2026-11-27: no new path. `POST /sessions/{sessionId}/scenes/{sceneId}/rebuild` gains the
 # optional `scope` (`image-and-clip`, the default, or `clip`), checked against `app.swagger()`. `scope: clip` keeps the
 # image and regenerates only the clip; with `imageInstruction` it answers 400.
@@ -956,6 +960,13 @@ paths:
                             video and this scene's pause can be derived. Derived
                             on every read; the stored interval is never
                             changed."
+                        version:
+                          type: integer
+                          minimum: 2
+                          description: "show-scene-version: the scene's version, its number of accepted
+                            rebuilds plus one. Present only once the scene was
+                            rebuilt; absent for a never-rebuilt scene (version
+                            1)."
                         narrationRedone:
                           type: boolean
                           description: "redo-scene-narration (JOS-282): true when a kept narration take
@@ -1670,6 +1681,13 @@ paths:
                             video and this scene's pause can be derived. Derived
                             on every read; the stored interval is never
                             changed."
+                        version:
+                          type: integer
+                          minimum: 2
+                          description: "show-scene-version: the scene's version, its number of accepted
+                            rebuilds plus one. Present only once the scene was
+                            rebuilt; absent for a never-rebuilt scene (version
+                            1)."
                         narrationRedone:
                           type: boolean
                           description: "redo-scene-narration (JOS-282): true when a kept narration take
@@ -2315,6 +2333,13 @@ paths:
                       scene. Present only once the session has a final video and
                       this scene's pause can be derived. Derived on every read;
                       the stored interval is never changed."
+                  version:
+                    type: integer
+                    minimum: 2
+                    description: "show-scene-version: the scene's version, its number of accepted
+                      rebuilds plus one. Present only once the scene was
+                      rebuilt; absent for a never-rebuilt scene (version
+                      1)."
                   narrationRedone:
                     type: boolean
                     description: "redo-scene-narration (JOS-282): true when a kept narration take

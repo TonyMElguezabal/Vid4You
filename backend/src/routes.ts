@@ -248,6 +248,12 @@ const sceneResponseSchema = z.object({
     .describe(
       "adjust-scene-pause (JOS-190): the dial for the silence after this scene. Present only once the session has a final video and this scene's pause can be derived. Derived on every read; the stored interval is never changed.",
     ),
+  version: z
+    .number()
+    .int()
+    .min(2)
+    .optional()
+    .describe("show-scene-version: the scene's version, its number of accepted rebuilds plus one. Present only once the scene was rebuilt; absent for a never-rebuilt scene (version 1)."),
   narrationRedone: z.boolean().optional().describe("redo-scene-narration (JOS-282): true when a kept narration take covers this scene; absent otherwise."),
   narrationRedoable: z
     .boolean()

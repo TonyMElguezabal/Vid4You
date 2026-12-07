@@ -153,6 +153,7 @@ Fixed here as a documented convention, not left to per-story judgement (`docs/ad
 | Element | Accessible name pattern | Example |
 |---|---|---|
 | A scene row | `Scene {index}` (`aria-label` on the `<li>`) | `Scene 7` |
+| A rebuilt scene's version (show-scene-version) | `Version {version}` (visually hidden text in `.scene-version`, under the scene number; the visible `({version})` is `aria-hidden`). Shown only when the scene carries `version`, so never for a scene that was never rebuilt | `Version 2` |
 | Expand/collapse a scene's details | `View scene {index} details` / `Hide scene {index} details` (an `aria-label`; the visible text is `Details` / `Hide details`, polish-scene-and-admin-ui). At most one scene's details are open: `SceneList` holds the open scene, so opening one closes the other | `View scene 7 details` |
 | A phase section | `{Phase} phase` (`aria-label` on the `<section>`; phases `Voice-over`, `Decomposition`, `Scenes`, `Final video`) | `Decomposition phase` |
 | The phase stepper (JOS-198) | `Pipeline progress` (`role="group"`, deliberately not a list: scene rows are the page's only list items besides stage lists) | `Pipeline progress` |
