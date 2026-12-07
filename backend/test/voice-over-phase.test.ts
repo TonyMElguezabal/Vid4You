@@ -32,6 +32,7 @@ import {
   type VoiceProvider,
 } from "../src/voiceProvider.ts";
 import { VOICE_PROVIDER } from "../src/config/providers.ts";
+import { checkTimestamps, parseNativeTimestamps } from "../src/narrationTimestamps.ts";
 import { ffmpegLevelTools, type LevelTools } from "../src/voiceLevel.ts";
 import { releaseAttempt } from "../src/retry/retryScheduler.ts";
 import { setRetryDelayConfig } from "../src/retry/stageAttemptRecorder.ts";
@@ -399,7 +400,9 @@ describe("A not-retryable rejection (5.8)", () => {
 
     await generateVoiceOver(runId);
 
-    expect(calls).toEqual([script]);
+    // long-script-voice-over: 25,000 characters go in parts; the first refusal ends the call, and nothing is altered.
+    expect(calls).toHaveLength(1);
+    expect(script.startsWith(calls[0]!)).toBe(true);
     expect(getRun(runId)?.failure?.cause).toContain("413");
     expect(getRun(runId)?.script).toBe(script);
   });
@@ -789,5 +792,64 @@ describe("A voice-over whose volume drifts is levelled before it is stored", () 
     const folder = getRun(runId)?.projectFolder ?? "";
     expect(readFileSync(resolveArtefactPath(folder, "voice-over.mp3")).equals(ORIGINAL)).toBe(true);
     expect(logs).toContainEqual(expect.objectContaining({ event: "voice-level-skipped", reason: "clipped" }));
+  });
+});
+
+describe("long-script-voice-over", () => {
+  const long = "The sun rose slowly over the quiet hills.\n\n".repeat(264); // 11,352 characters
+
+  /** A fake ElevenLabs behind the real adapter: one second of audio per request, timestamps spread over most of it. */
+  function useFake(refusal?: string): { requests: number } {
+    const seen = { requests: 0 };
+    useProvider(
+      createElevenLabsVoiceProvider({
+        loadKey: () => "key",
+        fetchFn: (async (_url: unknown, init: RequestInit) => {
+          seen.requests += 1;
+          if (refusal) return new Response(JSON.stringify({ detail: { status: refusal, message: "raw provider message" } }), { status: 400 });
+          const characters = [...(JSON.parse(init.body as string) as { text: string }).text];
+          const step = 0.9 / characters.length;
+          return new Response(
+            JSON.stringify({
+              audio_base64: Buffer.from(createSilentMp3(1)).toString("base64"),
+              alignment: { characters, character_start_times_seconds: characters.map((_, i) => i * step), character_end_times_seconds: characters.map((_, i) => (i + 1) * step) },
+            }),
+            { status: 200 },
+          );
+        }) as unknown as typeof fetch,
+      }),
+    );
+    return seen;
+  }
+
+  it("narrates a long script in parts as one voice-over and one attempt, with usable native timestamps", async () => {
+    const runId = register(long);
+    const seen = useFake();
+
+    await generateVoiceOver(runId);
+
+    expect(seen.requests).toBe(2);
+    expect(getStageAttempts(runId, "voice-over")).toHaveLength(1);
+    const voiceOver = getVoiceOver(runId)!;
+    expect(voiceOver.durationSeconds).toBeGreaterThan(1.9);
+    const raw = JSON.parse(readFileSync(resolveArtefactPath(getRun(runId)!.projectFolder, voiceOver.timestampsPath!), "utf8")) as unknown;
+    const parsed = parseNativeTimestamps(raw);
+    if (!parsed.ok) throw new Error(parsed.reason);
+    expect(checkTimestamps(parsed.characters, long, voiceOver.durationSeconds, "exact")).toEqual({ usable: true });
+  });
+
+  it("explains a recognised refusal on the session and logs the provider's code", async () => {
+    const runId = register();
+    useFake("max_character_limit_exceeded");
+
+    await generateVoiceOver(runId);
+
+    expect(getRun(runId)?.failure?.cause).toBe(
+      "The voice-over could not be generated: the voice provider answered HTTP 400: the script is longer than the voice provider accepts. The script is unchanged.",
+    );
+    expect(logs.find((log) => log.event === "voice-over.attempt.finished")?.providerCode).toBe("max_character_limit_exceeded");
+    const session = JSON.stringify(toSnapshot(runId));
+    expect(session).not.toContain("max_character_limit_exceeded");
+    expect(session).not.toContain("raw provider message");
   });
 });

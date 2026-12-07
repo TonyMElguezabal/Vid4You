@@ -193,7 +193,7 @@ describe("Failure reasons (design Decision 4)", () => {
     expect(JSON.stringify(result)).not.toContain("raw detail");
   });
 
-  it("reports a length refusal as an ordinary not-retryable 4xx with its cause, and sends nothing shortened", async () => {
+  it("reports a length refusal as an ordinary not-retryable 4xx with its cause, and sends nothing after it", async () => {
     const { fetchFn, calls } = fakeFetch(() => new Response("{}", { status: 413 }));
     const longScript = "word ".repeat(5000);
 
@@ -201,7 +201,8 @@ describe("Failure reasons (design Decision 4)", () => {
 
     expect(result.kind).toBe("failed_not_retryable");
     expect(calls).toHaveLength(1);
-    expect(JSON.parse(calls[0]?.init.body as string).text).toBe(longScript);
+    // long-script-voice-over: 25,000 characters go in parts; the first refusal ends the call.
+    expect(longScript.startsWith(JSON.parse(calls[0]?.init.body as string).text)).toBe(true);
   });
 });
 
