@@ -165,8 +165,17 @@ export function SceneRow({ scene, paused, onRetry, onCorrect, onSetPause, onRebu
       <div className="scene-body">
         <div className="scene-line">
           {/* watch-scene-clips, "Every scene card shows its scene number" — not on the thumbnail, which a clip replaces. */}
-          <span className="scene-index" aria-hidden="true">
-            Scene {scene.index}
+          {/* show-scene-version, design Decision 3 — a rebuilt scene's version sits under its number; read as "Version N". */}
+          <span className="scene-number">
+            <span className="scene-index" aria-hidden="true">
+              Scene {scene.index}
+            </span>
+            {scene.version !== undefined && (
+              <span className="scene-version">
+                <span aria-hidden="true">({scene.version})</span>
+                <span className="visually-hidden">Version {scene.version}</span>
+              </span>
+            )}
           </span>
           <StatusPill statusClass={statusClass} label={SCENE_STATE_LABEL[scene.state]} />
           {scene.narrationRedone && <span className="scene-badge">Narration redone</span>}
