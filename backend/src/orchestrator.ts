@@ -214,6 +214,8 @@ function sceneToPayload(scene: Scene, requestCounts: { image: number; video: num
     durationWarning: scene.durationWarning ?? undefined,
     speedFactor: scene.speedFactor ?? undefined,
     speedFactorWarning: scene.speedFactorWarning ?? undefined,
+    // show-scene-version, design Decision 1 — the scene's version once it was rebuilt; absent for a never-rebuilt scene.
+    version: scene.rebuildCount > 0 ? scene.rebuildCount + 1 : undefined,
     updatedAt: scene.updatedAt,
   };
 }

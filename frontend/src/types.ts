@@ -160,6 +160,8 @@ export interface SceneEventPayload {
   pause?: ScenePauseView;
   /** redo-scene-narration (JOS-282) — true when a kept narration take covers this scene. */
   narrationRedone?: boolean;
+  /** show-scene-version: the scene's version, its rebuild number plus one. Present only once the scene was rebuilt. */
+  version?: number;
   /** True when this scene's narration can be read again. */
   narrationRedoable?: boolean;
   updatedAt: string;
