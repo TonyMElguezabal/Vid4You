@@ -27,15 +27,15 @@ Creating a session SHALL copy the current `visualStylePrompt` onto the run as `v
 
 ### Requirement: The decomposition request carries the run's style as separate creative direction
 
-The reasoning request that writes the `IMAGE` and `VIDEO` instructions SHALL be built from the run's snapshot. With a non-empty snapshot, the messages SHALL be, in order: a `system` message holding the style inside a delimited block labelled as creative direction from the user; a `system` message holding the fixed contract followed by a rule that each image instruction works on its own (repeating the full description of recurring characters) and a rule that the contract wins on any conflict with the creative direction; and the unchanged `user` message. With an empty snapshot, the request SHALL be byte-identical to the one sent before this change.
+The reasoning request that writes the `IMAGE` and `VIDEO` instructions SHALL be built from the run's snapshot. With a non-empty snapshot, the messages SHALL be, in order: a `system` message holding the style inside a delimited block labelled as creative direction from the user; a `system` message holding the fixed contract followed by a rule that the contract wins on any conflict with the creative direction; and the unchanged `user` message. With an empty snapshot, the messages SHALL be the contract `system` message without that rule, then the `user` message. The contract SHALL ask for the cast (each recurring character once, with a fixed visual description and at most one main character), for characters to be referred to by name without repeating their descriptions, and for no real person to be depicted.
 
 The first decomposition, a manual retry of a failed decomposition, and restart recovery SHALL all use the run's snapshot, never the current setting.
 
-#### Scenario: Empty style leaves the request unchanged
+#### Scenario: Empty style sends only the contract
 
 - **GIVEN** a run whose snapshot is empty
 - **WHEN** the session is decomposed
-- **THEN** the request body is byte-identical to the one the previous version sent
+- **THEN** the request has the contract `system` message, with the cast rules and no creative-direction message, then the `user` message
 
 #### Scenario: Style block precedes the contract
 
@@ -57,7 +57,7 @@ The first decomposition, a manual retry of a failed decomposition, and restart r
 
 ### Requirement: The pipeline contract wins over the style text
 
-The count and shape checks on the reasoning provider's answer SHALL be unchanged. A style that asks to merge, skip or split sentences, or to answer in plain text, SHALL NOT change the checks: an answer without exactly one non-empty `{ image, video }` pair per fragment, in order, remains `invalid_output` and registers no chunk.
+The count and shape checks on the reasoning provider's answer SHALL apply whatever the style says. A style that asks to merge, skip or split sentences, or to answer in plain text, SHALL NOT change the checks: an answer without a valid cast list and exactly one non-empty `{ image, video }` pair per fragment, in order, is `invalid_output` and registers no chunk.
 
 #### Scenario: Style asking for merged scenes
 

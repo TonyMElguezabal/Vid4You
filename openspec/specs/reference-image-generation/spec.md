@@ -43,12 +43,17 @@ When a session has a reference image snapshot, every image generation request fo
 
 ### Requirement: Requests without a reference do not change
 
-When a session has no reference image snapshot, the image request SHALL be identical to the request sent before this change, including the model.
+When a session has no reference image snapshot, the image request SHALL use the text-to-image model and request shape, and SHALL carry no image. Its prompt SHALL be the scene's `IMAGE` instruction followed only by the character descriptions of `character-consistency`, and nothing about a reference.
 
 #### Scenario: No reference
 
-- **WHEN** a scene's image is requested for a session without a snapshot
-- **THEN** the request body and model equal those of the text-to-image request used before this change
+- **WHEN** a scene's image is requested for a session without a snapshot and without a cast
+- **THEN** the request body and model equal those of the text-to-image request, with the instruction as its prompt
+
+#### Scenario: No reference, with a cast
+
+- **WHEN** the instruction names a cast member in a session without a snapshot
+- **THEN** the prompt carries that description and says nothing about a reference image
 
 ### Requirement: A rejected reference fails only that scene, with a clear reason
 
