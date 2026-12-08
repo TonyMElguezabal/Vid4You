@@ -43,7 +43,7 @@ const FIXTURES: Record<AdapterTypeId, AdapterContractFixture> = {
       {
         name: "generate",
         call: (fetchFn) => createOpenAiVisualInstructionGenerator({ fetchFn, loadKey: KEY }).generate(["A harbor at dusk."], "en"),
-        validAnswer: () => json({ choices: [{ message: { content: JSON.stringify({ scenes: [{ image: "A quiet harbor", video: "A slow pan" }] }) } }] }),
+        validAnswer: () => json({ choices: [{ message: { content: JSON.stringify({ characters: [], scenes: [{ image: "A quiet harbor", video: "A slow pan" }] }) } }] }),
         successKind: "success",
         malformed: "invalid-output",
         marksUnresponsive: false, // JOS-260
