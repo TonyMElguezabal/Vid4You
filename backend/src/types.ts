@@ -1,3 +1,4 @@
+import type { CastMember } from "./promptComposition.ts";
 // Domain types for the walking skeleton. Deliberately narrow: one generic
 // provider-backed stage ("IMAGE") stands in for the PRD's five stages, since
 // the experiments prove mechanisms (retry, concurrency, resumption,
@@ -69,6 +70,8 @@ export interface Run {
   finalVideoStale: boolean;
   /** admin-visual-style-prompt (JOS-201), Decision 4 — the `/admin` style prompt copied at creation; decomposition, its retries and recovery read this, never the live setting. */
   visualStylePrompt: string;
+  /** character-consistency (JOS-283): the recurring characters decomposition listed; null for a session without one. */
+  characterCast: CastMember[] | null;
   /** use-reference-image-in-generation (JOS-202), Decision 3 — the `/admin` reference image copied into the project folder at creation (`path` is relative to it); every image request of the session carries it. */
   referenceImage: { path: string; contentType: string; sha256: string } | null;
 }

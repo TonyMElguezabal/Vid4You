@@ -7,6 +7,7 @@
 // `define-persistence` (JOS-181) independently evaluated embedded DB vs.
 // server DB vs. structured files and confirmed this on the merits —
 // this is no longer a disposable stand-in, it is the decision.
+import type { CastMember } from "./promptComposition.ts";
 import { createHash, randomUUID } from "node:crypto";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import { voiceProviderIdOfNative } from "./nativeTimestampsProvider.ts";
@@ -799,6 +800,14 @@ const MIGRATIONS: Array<{ version: number; description: string; up: (target: Dat
       target.exec(NARRATION_TAKES_NO_DELETE_TRIGGER_DDL);
     },
   },
+  {
+    version: 29,
+    description: "add runs.character_cast: the session's recurring characters and their descriptions (character-consistency, JOS-283)",
+    up: (target) => {
+      // No backfill: an earlier session has no cast, and its image requests stay as they were.
+      target.exec("ALTER TABLE runs ADD COLUMN character_cast TEXT");
+    },
+  },
 ];
 
 export function applyMigrationsTo(target: DatabaseSync, upToVersion: number = Number.POSITIVE_INFINITY): number[] {
@@ -1117,7 +1126,7 @@ export function createRun(id: string, title: string, script: string, language: s
   db.prepare(
     "INSERT INTO runs (id, title, created_at, paused, language, project_folder, script, visual_style_prompt, reference_image_path, reference_image_content_type, reference_image_sha256) VALUES (?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?)",
   ).run(id, title, createdAt, language, projectFolder, script, visualStylePrompt, referenceImage?.path ?? null, referenceImage?.contentType ?? null, referenceImage?.sha256 ?? null);
-  return { id, title, script, createdAt, paused: false, language, projectFolder, visualStylePrompt, referenceImage, voiceProviderId: null, decompositionProviderId: null, alignmentProviderId: null, failure: null, finalVideoPath: null, rebuildRequestedAt: null, finalVideoStale: false };
+  return { id, title, script, createdAt, paused: false, language, projectFolder, visualStylePrompt, referenceImage, characterCast: null, voiceProviderId: null, decompositionProviderId: null, alignmentProviderId: null, failure: null, finalVideoPath: null, rebuildRequestedAt: null, finalVideoStale: false };
 }
 
 export function setRunProjectFolder(runId: string, projectFolder: string): void {
@@ -1225,6 +1234,7 @@ interface RunRow {
   reference_image_path: string | null;
   reference_image_content_type: string | null;
   reference_image_sha256: string | null;
+  character_cast: string | null;
   failure: string | null;
   final_video_path: string | null;
   rebuild_requested_at: string | null;
@@ -1367,6 +1377,7 @@ function rowToRun(row: RunRow): Run {
     rebuildRequestedAt: row.rebuild_requested_at ?? null,
     finalVideoStale: Boolean(row.final_video_stale),
     visualStylePrompt: row.visual_style_prompt ?? "",
+    characterCast: row.character_cast ? (JSON.parse(row.character_cast) as CastMember[]) : null,
     referenceImage:
       row.reference_image_path && row.reference_image_content_type && row.reference_image_sha256
         ? { path: row.reference_image_path, contentType: row.reference_image_content_type, sha256: row.reference_image_sha256 }
@@ -1403,7 +1414,7 @@ export function countScenesForRun(runId: string): number {
  * unique (run_id, idx) index refuses a second registration even if two
  * callers race; the caller maps that to "already registered".
  */
-export function insertRegisteredScenes(runId: string, scenes: readonly RegisteredSceneInput[]): void {
+export function insertRegisteredScenes(runId: string, scenes: readonly RegisteredSceneInput[], cast: readonly CastMember[] = []): void {
   const updatedAt = nowIso();
   const insert = db.prepare(
     "INSERT INTO scenes (id, run_id, idx, status, attempts, instruction, prompt, image_instruction, video_instruction, narration_start_seconds, narration_end_seconds, requested_duration_seconds, duration_warning, speed_factor, speed_factor_warning, updated_at) VALUES (?, ?, ?, 'submitted', 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
@@ -1429,7 +1440,8 @@ export function insertRegisteredScenes(runId: string, scenes: readonly Registere
         updatedAt,
       );
     }
-    db.prepare("UPDATE runs SET failure = NULL WHERE id = ?").run(runId);
+    // character-consistency (JOS-283): the cast is written with the scenes whose instructions name it, and nowhere else.
+    db.prepare("UPDATE runs SET failure = NULL, character_cast = ? WHERE id = ?").run(JSON.stringify(cast), runId);
     // The decomposition ends and the scenes phase starts at the same instant: the scenes now exist.
     stampPhase(runId, "decomposition", "ended", updatedAt);
     stampPhase(runId, "scenes", "started", updatedAt);

@@ -436,6 +436,7 @@ describe("Generated texts file written at chunk registration (JOS-162, Decision 
     const sceneIds = (result as { ok: true; sceneIds: string[] }).sceneIds;
 
     expect(readGeneratedTexts(runId)).toEqual({
+      characters: [],
       chunks: [
         { id: sceneIds[0], prompt: "The harbor is quiet at dusk.", imageInstruction: "image 1", videoInstruction: "video 1", narrationInterval: { startSeconds: 0, endSeconds: 6 } },
         { id: sceneIds[1], prompt: "Fishing boats return with the tide.", imageInstruction: "image 2", videoInstruction: "video 2", narrationInterval: { startSeconds: 6, endSeconds: 15.5 } },

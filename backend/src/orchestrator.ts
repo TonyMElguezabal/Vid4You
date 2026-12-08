@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { composeImagePrompt } from "./promptComposition.ts";
 import { EventEmitter } from "node:events";
 import type { AssemblyProgress } from "./assemblyProgress.ts";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -1365,7 +1366,9 @@ async function runImageAttempt(sceneId: string): Promise<void> {
   const submittedAtMs = Date.now();
   let submitted: ImageSubmitResult;
   try {
-    submitted = await adapter.submit(fresh.imageInstruction, referenceImage ?? undefined);
+    // character-consistency (JOS-283): composed at every submission, so a retry, correction or rebuild needs nothing of its own.
+    const prompt = composeImagePrompt(fresh.imageInstruction, freshRun.characterCast, referenceImage !== null);
+    submitted = await adapter.submit(prompt, referenceImage ?? undefined);
   } catch (err) {
     submitted = {
       kind: "failed_transient",

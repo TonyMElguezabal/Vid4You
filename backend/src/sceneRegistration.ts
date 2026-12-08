@@ -180,7 +180,7 @@ export async function registerDecomposition(
     };
   });
   try {
-    insertRegisteredScenes(runId, scenes);
+    insertRegisteredScenes(runId, scenes, instructions.cast);
   } catch (err) {
     // Another registration won the race; the unique (run_id, idx) index refused this one.
     if (/UNIQUE constraint failed/i.test(String((err as { message?: unknown } | null)?.message))) return { ok: false, reason: "already-registered" };
@@ -193,6 +193,7 @@ export async function registerDecomposition(
     run.projectFolder,
     "generated-texts.json",
     JSON.stringify({
+      characters: instructions.cast ?? [],
       chunks: scenes.map(({ id, prompt, imageInstruction, videoInstruction, narrationInterval }) => ({
         id,
         prompt,
