@@ -21,6 +21,6 @@
 
 ## 5. Check with the real provider
 
-- [ ] 5.1 Ask the User before spending, then decompose the current script with the shipped rules and read the cast and the image instructions (under $0.50, no images)
+- [x] 5.1 Ask the User before spending, then decompose the current script with the shipped rules and read the cast and the image instructions (under $0.50, no images)
 
 No database, endpoint or frontend change: no curl or Playwright step.
