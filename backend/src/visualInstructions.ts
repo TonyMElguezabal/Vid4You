@@ -45,6 +45,13 @@ const SYSTEM_PROMPT = [
   "In `image`, refer to characters by their exact name and do not repeat their descriptions.",
   "Name only characters who are drawn in that image, and draw a person the fragment talks about as a person, not only as a label.",
   "Never depict a real person: draw a generic figure instead.",
+  // on-screen-text-control (JOS-284), design Decision 2 — the text an image asks for is short, quoted and from the script.
+  "In `image`, explain the point of the fragment with words: one short headline in large bold letters across the top and up to three short labels of one to six words, each in single quotes.",
+  "Write numbers as digits with exactly the value the script states, never one it does not state, and show both sides of a comparison with their figures.",
+  "Place each label flat and horizontal on empty background, never on, behind or along an object.",
+  "Draw every person the comparison or story involves, even if the fragment names only one. Ask for no name tags.",
+  "Describe every other paper, screen, sign and cover as blank or showing only simple lines and icons.",
+  "Keep the picture clean and uncluttered, and light unless the creative direction asks otherwise.",
   'Answer with a JSON object {"characters": [{"name": string, "description": string, "main": boolean}], "scenes": [{"image": string, "video": string}, ...]} holding exactly one `scenes` entry per scene, in the same order.',
   "Write the instructions in English, whatever the script's language.",
 ].join(" ");

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { composeImagePrompt, type CastMember } from "../src/promptComposition.ts";
+import { composeImagePrompt as compose, type CastMember } from "../src/promptComposition.ts";
 
 // character-consistency (JOS-283), design Decisions 2 and 4 — what is added to an image instruction before it is sent.
 
@@ -9,6 +9,11 @@ const maya: CastMember = { name: "Maya", description: "a woman in a teal blouse"
 const cast = [warry, marcus, maya];
 
 const HEADING = "Characters in this picture, drawn exactly like this:";
+const TEXT_SENTENCE =
+  "Write only the quoted words and numbers, large and bold, without the quotation marks, each fully visible, flat and horizontal. Do not write character names as tags. No other lettering anywhere.";
+
+const composeImagePrompt = (instruction: string, members: readonly CastMember[] | null, hasReference: boolean): string =>
+  compose(instruction, members, hasReference, false);
 
 describe("composeImagePrompt", () => {
   it("sends the instruction unchanged without a cast", () => {
@@ -69,5 +74,18 @@ describe("composeImagePrompt", () => {
   it("says nothing about the reference without a main character or without a reference", () => {
     expect(composeImagePrompt("Marcus buys a car.", [marcus, maya], true)).not.toContain("reference");
     expect(composeImagePrompt("Warry points.", cast, false)).not.toContain("reference");
+  });
+});
+
+// on-screen-text-control (JOS-284), design Decision 3 — a session decomposed under the text rules forbids other lettering.
+describe("composeImagePrompt with quoted text", () => {
+  it("ends with the text sentence, also without a cast", () => {
+    for (const members of [null, []]) {
+      expect(compose("A 'headline'.", members, true, true)).toBe(`A 'headline'.\n\n${TEXT_SENTENCE}`);
+    }
+  });
+
+  it("puts it after the character and reference parts", () => {
+    expect(compose("Marcus waves.", cast, true, true)).toBe(`${composeImagePrompt("Marcus waves.", cast, true)}\n\n${TEXT_SENTENCE}`);
   });
 });

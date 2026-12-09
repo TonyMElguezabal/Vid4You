@@ -72,6 +72,8 @@ export interface Run {
   visualStylePrompt: string;
   /** character-consistency (JOS-283): the recurring characters decomposition listed; null for a session without one. */
   characterCast: CastMember[] | null;
+  /** on-screen-text-control (JOS-284): decomposed under the quoted-text rules, so image prompts forbid other lettering. */
+  quotedText: boolean;
   /** use-reference-image-in-generation (JOS-202), Decision 3 — the `/admin` reference image copied into the project folder at creation (`path` is relative to it); every image request of the session carries it. */
   referenceImage: { path: string; contentType: string; sha256: string } | null;
 }

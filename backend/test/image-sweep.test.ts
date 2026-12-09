@@ -73,7 +73,8 @@ const NOT_RETRYABLE: ImageSubmitResult = { kind: "failed_not_retryable", reason:
 function planned(plan: (instruction: string, nth: number) => ImageSubmitResult) {
   const submissions = new Map<string, number>();
   const provider: ImageProvider = {
-    async submit(instruction) {
+    async submit(prompt) {
+      const instruction = prompt.split("\n\n")[0]!; // the text sentence follows it
       const nth = (submissions.get(instruction) ?? 0) + 1;
       submissions.set(instruction, nth);
       return plan(instruction, nth);

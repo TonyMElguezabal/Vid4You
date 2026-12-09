@@ -165,6 +165,25 @@ async function sentMessages(style: string | undefined): Promise<Array<{ role: st
   return JSON.parse(String(calls[0]?.init.body)).messages;
 }
 
+describe("On-screen text (JOS-284)", () => {
+  it.each(["", "Pale watercolour."])("asks for a headline and quoted labels, with the style %j", async (style) => {
+    const contract = (await sentMessages(style)).filter((m) => m.role === "system").at(-1)!.content;
+
+    for (const rule of [
+      "one short headline in large bold letters across the top and up to three short labels of one to six words, each in single quotes",
+      "exactly the value the script states, never one it does not state",
+      "show both sides of a comparison with their figures",
+      "flat and horizontal on empty background",
+      "Draw every person the comparison or story involves",
+      "Ask for no name tags",
+      "blank or showing only simple lines and icons",
+      "light unless the creative direction asks otherwise",
+    ]) {
+      expect(contract).toContain(rule);
+    }
+  });
+});
+
 describe("The visual style (JOS-201)", () => {
   it("sends only the contract and the user message when the style is empty or absent", async () => {
     for (const style of ["", undefined]) {

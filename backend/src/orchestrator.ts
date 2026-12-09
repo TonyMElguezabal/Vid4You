@@ -1367,7 +1367,7 @@ async function runImageAttempt(sceneId: string): Promise<void> {
   let submitted: ImageSubmitResult;
   try {
     // character-consistency (JOS-283): composed at every submission, so a retry, correction or rebuild needs nothing of its own.
-    const prompt = composeImagePrompt(fresh.imageInstruction, freshRun.characterCast, referenceImage !== null);
+    const prompt = composeImagePrompt(fresh.imageInstruction, freshRun.characterCast, referenceImage !== null, freshRun.quotedText);
     submitted = await adapter.submit(prompt, referenceImage ?? undefined);
   } catch (err) {
     submitted = {
