@@ -184,6 +184,19 @@ describe("On-screen text (JOS-284)", () => {
   });
 });
 
+describe("The main character in every image", () => {
+  it.each(["", "Warry is the main character."])("asks to list the named main character and draw them with the others, with the style %j", async (style) => {
+    const contract = (await sentMessages(style)).filter((m) => m.role === "system").at(-1)!.content;
+
+    for (const rule of [
+      "If the creative direction names the main character, always list that character in `characters` with `main` true, even when it gives no description: then write \"As in the reference image.\"",
+      "Draw the main character in every `image`, guiding or helping the other characters, never leaving them alone.",
+    ]) {
+      expect(contract).toContain(rule);
+    }
+  });
+});
+
 describe("The visual style (JOS-201)", () => {
   it("sends only the contract and the user message when the style is empty or absent", async () => {
     for (const style of ["", undefined]) {

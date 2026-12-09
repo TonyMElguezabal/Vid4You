@@ -42,6 +42,9 @@ const SYSTEM_PROMPT = [
   "In `characters`, list every recurring character once, with a fixed visual description (age, skin, hair, face, clothing).",
   "Keep a description the creative direction gives; invent the others and make them clearly different from each other.",
   "Set `main` to true for at most one character: the one the creative direction presents as the main character.",
+  // main-character-always-drawn — a main character the direction names but does not describe is still listed; the reference image describes them.
+  'If the creative direction names the main character, always list that character in `characters` with `main` true, even when it gives no description: then write "As in the reference image."',
+  "Draw the main character in every `image`, guiding or helping the other characters, never leaving them alone.",
   "In `image`, refer to characters by their exact name and do not repeat their descriptions.",
   "Name only characters who are drawn in that image, and draw a person the fragment talks about as a person, not only as a label.",
   "Never depict a real person: draw a generic figure instead.",
