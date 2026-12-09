@@ -19,7 +19,7 @@ A successful decomposition SHALL store the session's cast, a list of characters 
 
 ### Requirement: An image request describes the characters its instruction names
 
-For a session with a cast, each image request SHALL consist of the scene's current `IMAGE` instruction followed by the description of every cast member whose name appears in it as a whole word outside quoted text, except the main character of a session with a reference image. The same character SHALL be described identically in every request. The stored instruction SHALL NOT change.
+For a session with a cast, each image request SHALL consist of the scene's current `IMAGE` instruction followed by the description of every cast member whose name appears in it as a whole word outside quoted text, except the main character of a session with a reference image. Only the reference sentence and the text sentence of `on-screen-text` MAY follow. The same character SHALL be described identically in every request. The stored instruction SHALL NOT change.
 
 #### Scenario: Two secondary characters
 
@@ -72,7 +72,7 @@ When a session has a reference image and its cast has a main character, each ima
 
 ### Requirement: Sessions without a cast are unchanged
 
-A session created before casts existed, or whose cast is empty, SHALL send its `IMAGE` instruction exactly as stored.
+A session created before casts existed SHALL send its `IMAGE` instruction exactly as stored. A session whose cast is empty SHALL add no character or reference text; only the text sentence of `on-screen-text` MAY follow its instruction.
 
 #### Scenario: Earlier session rebuilt
 

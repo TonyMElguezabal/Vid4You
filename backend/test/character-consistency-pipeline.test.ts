@@ -59,7 +59,10 @@ async function waitFor(condition: () => boolean, timeoutMs = 3000): Promise<void
   }
 }
 
-const describedMarcus = "Marcus waves.\n\nCharacters in this picture, drawn exactly like this:\nMarcus: a man in a coral shirt";
+// on-screen-text-control (JOS-284): every session registered by this build also ends its image prompts with the text sentence.
+const TEXT_SENTENCE =
+  "Write only the quoted words and numbers, large and bold, without the quotation marks, each fully visible, flat and horizontal. Do not write character names as tags. No other lettering anywhere.";
+const describedMarcus = `Marcus waves.\n\nCharacters in this picture, drawn exactly like this:\nMarcus: a man in a coral shirt\n\n${TEXT_SENTENCE}`;
 
 beforeEach(() => {
   resetVideoStageStartDelayMs();
@@ -77,6 +80,19 @@ describe("The cast is stored with the scenes", () => {
     const columns = db.prepare("PRAGMA table_info(runs)").all() as Array<{ name: string; notnull: number }>;
     expect(columns.find((column) => column.name === "character_cast")?.notnull).toBe(0);
     expect(db.prepare("SELECT version FROM schema_migrations WHERE version = 29").get()).toBeDefined();
+  });
+
+  it("marks the session as quoting its text (migration 30), and earlier sessions not", async () => {
+    const column = (db.prepare("PRAGMA table_info(runs)").all() as Array<{ name: string; notnull: number; dflt_value: string | null }>).find((c) => c.name === "quoted_text");
+    expect(column).toMatchObject({ notnull: 1, dflt_value: "0" });
+    expect(db.prepare("SELECT version FROM schema_migrations WHERE version = 30").get()).toBeDefined();
+
+    const earlier = randomUUID();
+    createRun(earlier, "Not decomposed", "One fragment.", "en");
+    expect(getRun(earlier)?.quotedText).toBe(false);
+
+    const { runId } = await registered(cast, "Marcus waves.");
+    expect(getRun(runId)?.quotedText).toBe(true);
   });
 
   it("keeps the cast on the session and in generated-texts.json", async () => {
@@ -115,6 +131,7 @@ describe("Each image request describes the characters its instruction names", ()
     await waitFor(() => prompts.length === 1);
     expect(prompts[0]).toContain("Maya: a woman in a teal blouse");
     expect(prompts[0]).not.toContain("Marcus");
+    expect(prompts[0]!.endsWith(TEXT_SENTENCE)).toBe(true);
   });
 
   it("applies to the request restart recovery sends", async () => {
@@ -139,9 +156,20 @@ describe("Each image request describes the characters its instruction names", ()
     expect(prompts[0]).toBe(describedMarcus);
   });
 
-  it("sends the instruction unchanged for a session without a cast", async () => {
+  it("adds the text sentence for an empty cast", async () => {
+    const { sceneId } = await registered(undefined, "A 'headline'.");
+    const prompts = capturePrompts();
+
+    launchImageStage(sceneId);
+
+    await waitFor(() => prompts.length === 1);
+    expect(prompts[0]).toBe(`A 'headline'.\n\n${TEXT_SENTENCE}`);
+    expect(getScene(sceneId)?.imageInstruction).toBe("A 'headline'.");
+  });
+
+  it("sends the instruction unchanged for an earlier session", async () => {
     const { runId, sceneId } = await registered(undefined, "Marcus waves.");
-    db.prepare("UPDATE runs SET character_cast = NULL WHERE id = ?").run(runId);
+    db.prepare("UPDATE runs SET character_cast = NULL, quoted_text = 0 WHERE id = ?").run(runId);
     const prompts = capturePrompts();
 
     launchImageStage(sceneId);

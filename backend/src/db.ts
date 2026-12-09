@@ -808,6 +808,14 @@ const MIGRATIONS: Array<{ version: number; description: string; up: (target: Dat
       target.exec("ALTER TABLE runs ADD COLUMN character_cast TEXT");
     },
   },
+  {
+    version: 30,
+    description: "add runs.quoted_text: the session's image instructions quote every text they want written (on-screen-text-control, JOS-284)",
+    up: (target) => {
+      // Earlier instructions name text without quoting it, so they must not get the sentence that allows only quoted text.
+      target.exec("ALTER TABLE runs ADD COLUMN quoted_text INTEGER NOT NULL DEFAULT 0");
+    },
+  },
 ];
 
 export function applyMigrationsTo(target: DatabaseSync, upToVersion: number = Number.POSITIVE_INFINITY): number[] {
@@ -1126,7 +1134,7 @@ export function createRun(id: string, title: string, script: string, language: s
   db.prepare(
     "INSERT INTO runs (id, title, created_at, paused, language, project_folder, script, visual_style_prompt, reference_image_path, reference_image_content_type, reference_image_sha256) VALUES (?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?)",
   ).run(id, title, createdAt, language, projectFolder, script, visualStylePrompt, referenceImage?.path ?? null, referenceImage?.contentType ?? null, referenceImage?.sha256 ?? null);
-  return { id, title, script, createdAt, paused: false, language, projectFolder, visualStylePrompt, referenceImage, characterCast: null, voiceProviderId: null, decompositionProviderId: null, alignmentProviderId: null, failure: null, finalVideoPath: null, rebuildRequestedAt: null, finalVideoStale: false };
+  return { id, title, script, createdAt, paused: false, language, projectFolder, visualStylePrompt, referenceImage, characterCast: null, quotedText: false, voiceProviderId: null, decompositionProviderId: null, alignmentProviderId: null, failure: null, finalVideoPath: null, rebuildRequestedAt: null, finalVideoStale: false };
 }
 
 export function setRunProjectFolder(runId: string, projectFolder: string): void {
@@ -1235,6 +1243,7 @@ interface RunRow {
   reference_image_content_type: string | null;
   reference_image_sha256: string | null;
   character_cast: string | null;
+  quoted_text: number;
   failure: string | null;
   final_video_path: string | null;
   rebuild_requested_at: string | null;
@@ -1378,6 +1387,7 @@ function rowToRun(row: RunRow): Run {
     finalVideoStale: Boolean(row.final_video_stale),
     visualStylePrompt: row.visual_style_prompt ?? "",
     characterCast: row.character_cast ? (JSON.parse(row.character_cast) as CastMember[]) : null,
+    quotedText: Boolean(row.quoted_text),
     referenceImage:
       row.reference_image_path && row.reference_image_content_type && row.reference_image_sha256
         ? { path: row.reference_image_path, contentType: row.reference_image_content_type, sha256: row.reference_image_sha256 }
@@ -1440,8 +1450,9 @@ export function insertRegisteredScenes(runId: string, scenes: readonly Registere
         updatedAt,
       );
     }
-    // character-consistency (JOS-283): the cast is written with the scenes whose instructions name it, and nowhere else.
-    db.prepare("UPDATE runs SET failure = NULL, character_cast = ? WHERE id = ?").run(JSON.stringify(cast), runId);
+    // character-consistency (JOS-283) and on-screen-text-control (JOS-284): the cast and the text flag describe these
+    // scenes' instructions, so they are written with them and nowhere else.
+    db.prepare("UPDATE runs SET failure = NULL, character_cast = ?, quoted_text = 1 WHERE id = ?").run(JSON.stringify(cast), runId);
     // The decomposition ends and the scenes phase starts at the same instant: the scenes now exist.
     stampPhase(runId, "decomposition", "ended", updatedAt);
     stampPhase(runId, "scenes", "started", updatedAt);

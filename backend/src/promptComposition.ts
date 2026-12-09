@@ -31,17 +31,27 @@ function referenceSentence(main: CastMember, present: readonly CastMember[]): st
   return `${only} ${list} ${verb} ${main.name}'s face, hair or clothing.`;
 }
 
-export function composeImagePrompt(instruction: string, cast: readonly CastMember[] | null, hasReference: boolean): string {
-  if (!cast?.length) return instruction;
+// on-screen-text-control (JOS-284): the image model adds lettering of its own unless told that the quoted text is all there is.
+export const TEXT_SENTENCE =
+  "Write only the quoted words and numbers, large and bold, without the quotation marks, each fully visible, flat and horizontal. Do not write character names as tags. No other lettering anywhere.";
+
+function characterParts(instruction: string, cast: readonly CastMember[], hasReference: boolean): string[] {
   const drawnText = instruction.replace(QUOTED_TEXT, " ");
   const present = cast.filter((member) => namesWholeWord(drawnText, member.name));
   const main = cast.find((member) => member.main);
   // With a reference, the image is the main character's only description: the reasoning model never sees it, so its text can contradict it.
   const described = present.filter((member) => !(hasReference && member === main));
-  const parts = [instruction];
+  const parts: string[] = [];
   if (described.length > 0) {
     parts.push(["Characters in this picture, drawn exactly like this:", ...described.map((member) => `${member.name}: ${member.description}`)].join("\n"));
   }
   if (hasReference && main) parts.push(referenceSentence(main, present));
+  return parts;
+}
+
+/** `quotedText` is true for a session whose instructions quote every text they want written. */
+export function composeImagePrompt(instruction: string, cast: readonly CastMember[] | null, hasReference: boolean, quotedText: boolean): string {
+  const parts = [instruction, ...(cast?.length ? characterParts(instruction, cast, hasReference) : [])];
+  if (quotedText) parts.push(TEXT_SENTENCE);
   return parts.join("\n\n");
 }
