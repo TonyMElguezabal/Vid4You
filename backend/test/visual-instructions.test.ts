@@ -165,9 +165,14 @@ async function sentMessages(style: string | undefined): Promise<Array<{ role: st
   return JSON.parse(String(calls[0]?.init.body)).messages;
 }
 
+/** The rules message: the one that opens "You write visual instructions", whatever follows it. */
+function contractOf(messages: Array<{ role: string; content: string }>): string {
+  return messages.find((m) => m.role === "system" && m.content.startsWith("You write visual instructions"))!.content;
+}
+
 describe("On-screen text (JOS-284)", () => {
   it.each(["", "Pale watercolour."])("asks for a headline and quoted labels, with the style %j", async (style) => {
-    const contract = (await sentMessages(style)).filter((m) => m.role === "system").at(-1)!.content;
+    const contract = contractOf(await sentMessages(style));
 
     for (const rule of [
       "one short headline in large bold letters across the top and up to three short labels of one to six words, each in single quotes",
@@ -185,14 +190,35 @@ describe("On-screen text (JOS-284)", () => {
 });
 
 describe("The main character in every image", () => {
-  it.each(["", "Warry is the main character."])("asks to list the named main character and draw them with the others, with the style %j", async (style) => {
-    const contract = (await sentMessages(style)).filter((m) => m.role === "system").at(-1)!.content;
+  it.each(["", "Warry is the main character."])("states the priority, where to find the main character and who is secondary, with the style %j", async (style) => {
+    const contract = contractOf(await sentMessages(style));
 
     for (const rule of [
-      "If the creative direction names the main character, always list that character in `characters` with `main` true, even when it gives no description: then write \"As in the reference image.\"",
+      "MAIN CHARACTER RULE, which has priority over how the script presents its people:",
+      "if the creative direction names a main character, host or channel character anywhere (channel name, character rules, scene format), that character is the main character even when the script is about someone else.",
+      "List them first in `characters` with `main` true, even when the direction gives no description: then write \"As in the reference image.\"",
       "Draw the main character in every `image`, guiding or helping the other characters, never leaving them alone.",
+      "A person the script is about, such as a narrator or a named protagonist, is a secondary character that the main character accompanies.",
     ]) {
       expect(contract).toContain(rule);
+    }
+    expect(contract).not.toMatch(/Warry/);
+  });
+
+  it("repeats the rule in a last system message when there is a creative direction", async () => {
+    const messages = await sentMessages("Warry is the main character.");
+
+    const last = messages.at(-1)!;
+    expect(last.role).toBe("system");
+    expect(last.content).toBe(
+      "Before you answer: the main character the creative direction names must be the first of `characters` with `main` true and be drawn in every `image` with the other characters, even when the script tells the story of someone else. Check this in your answer.",
+    );
+    expect(messages.at(-2)!.role).toBe("user");
+  });
+
+  it("sends no closing message without a creative direction", async () => {
+    for (const style of ["", undefined]) {
+      expect((await sentMessages(style)).at(-1)!.role).toBe("user");
     }
   });
 });
@@ -214,7 +240,7 @@ describe("The visual style (JOS-201)", () => {
 
     const messages = await sentMessages("Warry, a 2D cartoon caricature in a navy suit");
 
-    expect(messages.map((m) => m.role)).toEqual(["system", "system", "user"]);
+    expect(messages.map((m) => m.role)).toEqual(["system", "system", "user", "system"]);
     expect(messages[0]!.content).toBe(
       "Creative direction from the user (style, characters, tone). Apply it to every scene:\n<<<\nWarry, a 2D cartoon caricature in a navy suit\n>>>",
     );

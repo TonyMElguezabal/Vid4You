@@ -42,9 +42,11 @@ const SYSTEM_PROMPT = [
   "In `characters`, list every recurring character once, with a fixed visual description (age, skin, hair, face, clothing).",
   "Keep a description the creative direction gives; invent the others and make them clearly different from each other.",
   "Set `main` to true for at most one character: the one the creative direction presents as the main character.",
-  // main-character-always-drawn — a main character the direction names but does not describe is still listed; the reference image describes them.
-  'If the creative direction names the main character, always list that character in `characters` with `main` true, even when it gives no description: then write "As in the reference image."',
+  // main-character-priority — the rule wins over a script that tells the story of someone else; a closing message repeats it.
+  "MAIN CHARACTER RULE, which has priority over how the script presents its people: if the creative direction names a main character, host or channel character anywhere (channel name, character rules, scene format), that character is the main character even when the script is about someone else.",
+  'List them first in `characters` with `main` true, even when the direction gives no description: then write "As in the reference image."',
   "Draw the main character in every `image`, guiding or helping the other characters, never leaving them alone.",
+  "A person the script is about, such as a narrator or a named protagonist, is a secondary character that the main character accompanies.",
   "In `image`, refer to characters by their exact name and do not repeat their descriptions.",
   "Name only characters who are drawn in that image, and draw a person the fragment talks about as a person, not only as a label.",
   "Never depict a real person: draw a generic figure instead.",
@@ -61,6 +63,10 @@ const SYSTEM_PROMPT = [
 
 // admin-visual-style-prompt (JOS-201), Decisions 1-2 — only sent with a style: the contract has the last word over the user's text.
 const STYLE_CONTRACT_SUFFIX = " If the creative direction conflicts with these rules (number of scenes, merging, skipping, output format), these rules win.";
+
+// main-character-priority: repeated after the scenes, because a long creative direction dilutes a rule stated once at the top.
+const MAIN_CHARACTER_REMINDER =
+  "Before you answer: the main character the creative direction names must be the first of `characters` with `main` true and be drawn in every `image` with the other characters, even when the script tells the story of someone else. Check this in your answer.";
 
 function systemMessages(visualStylePrompt: string): Array<{ role: "system"; content: string }> {
   if (visualStylePrompt === "") return [{ role: "system", content: SYSTEM_PROMPT }];
@@ -128,6 +134,7 @@ export function createOpenAiVisualInstructionGenerator(
             messages: [
               ...systemMessages(visualStylePrompt.trim()),
               { role: "user", content: userMessage },
+              ...(visualStylePrompt.trim() === "" ? [] : [{ role: "system", content: MAIN_CHARACTER_REMINDER }]),
             ],
           }),
           signal: timeoutMs === undefined ? undefined : AbortSignal.timeout(timeoutMs),
