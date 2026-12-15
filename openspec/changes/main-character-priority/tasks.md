@@ -21,6 +21,6 @@
 
 ## 5. Check with the real provider
 
-- [ ] 5.1 Ask the User before spending, then decompose the "I Retired at 39" script and the "2 Portfolios" script with the shipped rules and read the casts (about $0.60 in all, no images)
+- [x] 5.1 Ask the User before spending, then decompose the "I Retired at 39" script and the "2 Portfolios" script with the shipped rules and read the casts (about $0.60 in all, no images)
 
 No database, endpoint or frontend change: no curl or Playwright step.
