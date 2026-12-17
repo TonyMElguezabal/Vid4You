@@ -279,6 +279,125 @@ paths:
                     - code
                     - label
                   additionalProperties: false
+  /script-drafts/options:
+    get:
+      description: The tones a brief can mix and the duration bounds the start form offers.
+      responses:
+        "200":
+          description: Default Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tones:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        label:
+                          type: string
+                      required:
+                        - id
+                        - label
+                      additionalProperties: false
+                  minMinutes:
+                    type: integer
+                  maxMinutes:
+                    type: integer
+                  maxTones:
+                    type: integer
+                required:
+                  - tones
+                  - minMinutes
+                  - maxMinutes
+                  - maxTones
+                additionalProperties: false
+  /script-drafts:
+    post:
+      description: "Writes a draft script from a brief with the AI writer (Anthropic, key ANTHROPIC_KEY): one paid request, no retry. Creates no session and stores nothing. Refusals: 422 invalid brief (names the field); 503 the writer's key is missing; 502 the writer failed."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: "title (1-200), topic (1-1000), tones (1 to 3 distinct ids from GET /script-drafts/options), toneNote (optional, up to 300), durationMinutes (whole number 2-20), hook (optional, up to 1000), language (a code from GET /languages)."
+              additionalProperties: true
+      responses:
+        "200":
+          description: Default Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  draft:
+                    type: string
+                  words:
+                    type: integer
+                  estimatedSeconds:
+                    type: integer
+                    description: Narrated seconds at the app's one rate, 150 words per minute.
+                required:
+                  - draft
+                  - words
+                  - estimatedSeconds
+                additionalProperties: false
+        "422":
+          description: Default Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                    const: false
+                  reason:
+                    type: string
+                  field:
+                    type: string
+                    description: The brief field that was refused.
+                required:
+                  - ok
+                  - reason
+                  - field
+                additionalProperties: false
+        "502":
+          description: Default Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                    const: false
+                  reason:
+                    type: string
+                required:
+                  - ok
+                  - reason
+                additionalProperties: false
+        "503":
+          description: Default Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                    const: false
+                  reason:
+                    type: string
+                required:
+                  - ok
+                  - reason
+                additionalProperties: false
   /sessions:
     post:
       requestBody:

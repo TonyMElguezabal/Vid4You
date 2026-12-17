@@ -47,7 +47,7 @@ frontend/
 │   │   └── useLiveSession.ts   # the ONE seam every view consumes live state through
 │   ├── components/
 │   │   ├── TopBar.tsx            # wordmark, connection indicator, "New project"
-│   │   ├── StartProjectForm.tsx
+│   │   ├── StartProjectForm.tsx   (with the optional brief; the writer is passed in as the `scriptDraft` prop, JOS-285)
 │   │   ├── SessionPage.tsx       # project panel beside the pipeline
 │   │   ├── SessionHeader.tsx
 │   │   ├── PhaseStepper.tsx      # the four phases at a glance (a group, not a list)

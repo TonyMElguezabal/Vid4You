@@ -19,6 +19,7 @@ export const WORKFLOW_SCRIPT = "A calm sea tonight.";
 /** Every provider stubbed to succeed; a test overrides one to make a stage fail. */
 export const ALL_STUBS_SUCCEEDING: Record<string, string> = {
   USE_STUB_SCRIPT_MODERATION: "clean",
+  USE_STUB_SCRIPT_WRITER: "success",
   USE_STUB_VOICE_PROVIDER: "success",
   USE_STUB_DECOMPOSITION: "success",
   USE_STUB_IMAGE_PROVIDER: "success",

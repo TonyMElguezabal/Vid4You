@@ -30,6 +30,42 @@ export function fetchLanguages(): Promise<SupportedLanguage[]> {
   return fetch(`${API_BASE}/languages`).then(asJson<SupportedLanguage[]>);
 }
 
+/** script-brief-draft (JOS-285) — the tones and the duration bounds, fetched from the backend. */
+export interface ScriptDraftOptions {
+  tones: { id: string; label: string }[];
+  minMinutes: number;
+  maxMinutes: number;
+  maxTones: number;
+}
+
+export interface ScriptDraftBrief {
+  title: string;
+  topic: string;
+  tones: string[];
+  toneNote: string;
+  durationMinutes: number;
+  hook: string;
+  language: string;
+}
+
+export interface ScriptDraft {
+  draft: string;
+  words: number;
+  estimatedSeconds: number;
+}
+
+export function fetchScriptDraftOptions(): Promise<ScriptDraftOptions> {
+  return fetch(`${API_BASE}/script-drafts/options`).then(asJson<ScriptDraftOptions>);
+}
+
+export function writeScriptDraft(brief: ScriptDraftBrief): Promise<ScriptDraft> {
+  return fetch(`${API_BASE}/script-drafts`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(brief),
+  }).then(asJson<ScriptDraft>);
+}
+
 export function createSession(input: { title: string; script: string; language: string }): Promise<SessionSnapshot> {
   return fetch(`${API_BASE}/sessions`, {
     method: "POST",

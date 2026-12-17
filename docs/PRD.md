@@ -27,7 +27,7 @@ The operational settings (§11) are read at start-up from local settings files: 
 
 ### 2.2 Included in the MVP
 
-- Creating sessions from a title and a script.
+- Creating sessions from a title and a script, with an optional brief that has an AI writer draft the script (§4.1.1).
 - Generating a single voice-over per script.
 - Obtaining the narration interval of each fragment within the complete audio.
 - Automatic decomposition into chunks and creation of their visual instructions.
@@ -91,6 +91,12 @@ The User also selects the script's language from the configured list of supporte
 The product sets no functional word limit. A script of about 1,500 words is a common reference, not a restriction or a required duration. The video's duration depends on the actual narration of the script. The MVP sets no limit on script words, number of scenes, or provider calls per session.
 
 Under the script field, the start form shows the script's word count and an estimated video duration (at 150 words per minute, in `~m:ss` format). It is informative only: it does not block or change the submission, adds no limit, and the script does not leave the page to calculate it. The actual duration is set by the narration (§7.3).
+
+### 4.1.1 Optional brief and draft script (JOS-285)
+
+Above the script box the start form offers an optional brief: a topic, one to three **tones** to mix (calm teacher, storyteller, urgent and direct, humorous, motivational), an optional free tone note, a duration in whole minutes from 2 to 20, and an optional hook. "Write draft" sends the brief, with the form's own title and language, to the script writer and puts the draft in the script box, where the word count and estimate (§4.1) apply and the User edits it as any pasted script. When the script box already has text, the first click asks for confirmation and only the second replaces it.
+
+The writer is Anthropic's Claude Sonnet 5.5 (`claude-sonnet-5-5`), with the key `ANTHROPIC_KEY` from the local environment or the secrets file (§11). It is asked for a hook in the first lines (the User's, lightly polished, or one it invents), no greeting, an open loop about every 45 seconds, a named relatable fictional person for each main point, plain spoken prose with no markdown or stage directions, no invented statistics, studies, quotes or news and no claims about real people, at 150 words per minute of the chosen duration. A draft is one paid request with no retry; the form says so. The brief is used only to write the script: decomposition sees the script alone. Nothing is stored for a draft, no session exists until the User starts the project (the script is then moderated as any other, §4.1), and the brief and the draft are never logged. A missing key or a writer failure is shown in the form and leaves the script box as it was. Pasting a script without the brief works as before.
 
 If a service restriction prevents the content from being processed, the system reports the cause. It does not trim or summarise the script to make it fit silently.
 
