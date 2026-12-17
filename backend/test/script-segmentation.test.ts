@@ -236,13 +236,15 @@ describe("The grouping needing the least speed change is chosen (AC04)", () => {
       const isAllowed = (first: number, last: number): boolean => {
         const length = duration(first, last);
         if (length >= LOWER && length <= UPPER) return true;
-        if (length < LOWER) return first === 0 && last === count - 1;
+        if (length < LOWER) return last === count - 1; // the whole script, or (short-closing-fragment) the closing fragment
         return first === last || (last === first + 1 && isShort(first));
       };
       const cost = (first: number, last: number) => Math.log(closestAdmittedDuration(duration(first, last)).speedRatio);
 
       const endsOnShortSentence = (first: number, last: number) => isShort(last) && last !== count - 1 && first <= last;
       const shortEnds = (groups: Group[]) => groups.filter(([f, l]) => endsOnShortSentence(f, l)).length;
+      // The exception of last resort: a closing fragment below the lower bound that is not the whole script.
+      const closingBelow = (groups: Group[]) => groups.filter(([f, l]) => f > 0 && l === count - 1 && duration(f, l) < LOWER).length;
 
       let best: { groups: Group[]; total: number } | null = null;
       for (let cutMask = 0; cutMask < 1 << (count - 1); cutMask++) {
@@ -257,12 +259,20 @@ describe("The grouping needing the least speed change is chosen (AC04)", () => {
         }
         if (!groups.every(([f, l]) => isAllowed(f, l))) continue;
         const total = groups.reduce((sum, [f, l]) => sum + cost(f, l), 0);
-        if (best === null || isBetter(groups, total, best.groups, best.total, shortEnds)) best = { groups, total };
+        if (best === null || isBetter(groups, total, best.groups, best.total, shortEnds, closingBelow)) best = { groups, total };
       }
       return best?.groups ?? null;
     }
 
-    function isBetter(a: Group[], costA: number, b: Group[], costB: number, shortEnds: (groups: Group[]) => number): boolean {
+    function isBetter(
+      a: Group[],
+      costA: number,
+      b: Group[],
+      costB: number,
+      shortEnds: (groups: Group[]) => number,
+      closingBelow: (groups: Group[]) => number,
+    ): boolean {
+      if (closingBelow(a) !== closingBelow(b)) return closingBelow(a) < closingBelow(b);
       if (shortEnds(a) !== shortEnds(b)) return shortEnds(a) < shortEnds(b);
       if (Math.abs(costA - costB) > 1e-9) return costA < costB;
       if (a.length !== b.length) return a.length < b.length;
@@ -319,10 +329,42 @@ describe("The grouping needing the least speed change is chosen (AC04)", () => {
   });
 });
 
+describe("A short closing fragment (short-closing-fragment)", () => {
+  it("lets the ending stand below the lower bound when the sentence before it cannot take it", () => {
+    // 12.5 + 3.4 + 1.2: the last two last 4.6 s, and 12.5 + 4.6 is over 15 s.
+    const fragments = fragmentsOf(scenes([12.5, 3.4, 1.2]));
+
+    expect(sentenceNumbersPerFragment(fragments)).toEqual([[1], [2, 3]]);
+    expect(fragments.map((fragment) => fragment.exception)).toEqual([undefined, "closing-below-lower-bound"]);
+    expect(intervalDurationSeconds(fragments[1]!.narrationInterval)).toBeCloseTo(4.6, 9);
+  });
+
+  it("lets a lone short last sentence stand when the sentence before it is too long to join", () => {
+    const fragments = fragmentsOf(scenes([14, 2]));
+
+    expect(sentenceNumbersPerFragment(fragments)).toEqual([[1], [2]]);
+    expect(fragments.map((fragment) => fragment.exception)).toEqual([undefined, "closing-below-lower-bound"]);
+  });
+
+  it("keeps the longest closing fragment, so the least speed-up", () => {
+    // [1 2] [3 4] would end the first fragment on a 1 s sentence; [1] [2 3 4] gives a 3.5 s closing fragment instead.
+    const fragments = fragmentsOf(scenes([14, 1, 1, 1.5]));
+
+    expect(sentenceNumbersPerFragment(fragments)).toEqual([[1], [2, 3, 4]]);
+    expect(fragments[1]!.exception).toBe("closing-below-lower-bound");
+  });
+
+  it("never uses it when a grouping within the bounds exists", () => {
+    for (const durations of [[8, 3], [6, 3, 7], [6, 7, 8, 9, 10, 7, 6], [10, 4, 4], [14, 3, 3]]) {
+      for (const fragment of fragmentsOf(scenes(durations))) expect(fragment.exception).toBeUndefined();
+    }
+  });
+});
+
 describe("A script with no valid grouping (Decision 5)", () => {
   it("returns an error and no fragments", () => {
-    // 14 s cannot take the 2 s sentence after it (16 s), and 2 s cannot stand alone.
-    const result = segment(scenes([14, 2]));
+    // The first 2 s sentence joins neither 14 s neighbour (16 s) nor the other 2 s (4 s), and it is not the last, so it cannot stand alone.
+    const result = segment(scenes([14, 2, 2, 14]));
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(result.reason).toMatch(/grouping/i);

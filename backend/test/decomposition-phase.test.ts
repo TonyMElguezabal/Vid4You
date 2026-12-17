@@ -29,8 +29,8 @@ const STEP = 0.25;
 const MP3 = Buffer.from([0x49, 0x44, 0x33, 0x04, 0x00, 0x00, 0x01, 0x02, 0x03]);
 // 28 and 35 characters at 0.25 s each: two sentences of about 7.1 s and 8.9 s, which cannot share a fragment (16 s).
 const SCRIPT = "The harbor is quiet at dusk. Fishing boats return with the tide.";
-// 56 and 8 characters: about 14.1 s and 2.1 s. The short one cannot follow (16.3 s) and cannot stand alone.
-const UNGROUPABLE_SCRIPT = `${"W".repeat(55)}. Go home.`;
+// 56, 8, 8 and 56 characters: about 14.1, 2.1, 2.1 and 14.1 s. A 2 s sentence joins neither long one (16.3 s) nor the other (4.2 s), and is not the closing fragment.
+const UNGROUPABLE_SCRIPT = `${"W".repeat(55)}. Go home. Go home. ${"W".repeat(55)}.`;
 
 beforeEach(() => {
   resetVideoStageStartDelayMs();
