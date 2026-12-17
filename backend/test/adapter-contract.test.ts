@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createElevenLabsAlignmentProvider } from "../src/alignmentProvider.ts";
+import { createAnthropicVisualInstructionGenerator } from "../src/anthropicVisualInstructions.ts";
 import { createFalAiImageProvider } from "../src/imageProvider.ts";
 import { PARAMETER_SHAPES, type AdapterTypeId } from "../src/providerTypes.ts";
 import { createRunningHubVideoProvider } from "../src/videoProvider.ts";
@@ -47,6 +48,28 @@ const FIXTURES: Record<AdapterTypeId, AdapterContractFixture> = {
         successKind: "success",
         malformed: "invalid-output",
         marksUnresponsive: false, // JOS-260
+        requestsOnSuccess: 1,
+      },
+    ],
+  },
+  "anthropic-reasoning": {
+    operations: [
+      {
+        name: "generate",
+        call: (fetchFn) => createAnthropicVisualInstructionGenerator({ fetchFn, loadKey: KEY, parameters: { model: "claude-sonnet-5-5" } }).generate(["A harbor at dusk."], "en"),
+        // anthropic-reasoning-provider (JOS-286): the answer is a stream of events; a body that is not a stream ends before message_stop.
+        validAnswer: () => {
+          const text = JSON.stringify({ characters: [], scenes: [{ image: "A quiet harbor", video: "A slow pan" }] });
+          const events = [
+            { type: "content_block_delta", index: 0, delta: { type: "text_delta", text } },
+            { type: "message_delta", delta: { stop_reason: "end_turn" } },
+            { type: "message_stop" },
+          ];
+          return new Response(events.map((event) => `event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`).join(""), { status: 200, headers: { "content-type": "text/event-stream" } });
+        },
+        successKind: "success",
+        malformed: "transient",
+        marksUnresponsive: false,
         requestsOnSuccess: 1,
       },
     ],

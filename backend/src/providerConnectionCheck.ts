@@ -66,6 +66,13 @@ export const CONNECTION_CHECKS: Record<AdapterTypeId, ConnectionCheck> = {
     run: (parameters, key, fetchFn, signal) =>
       lookup(fetchFn, signal, `https://api.openai.com/v1/models/${encodeURIComponent(String(parameters.model))}`, { headers: { Authorization: `Bearer ${key}` } }, (status) => status === 404),
   },
+  "anthropic-reasoning": {
+    charged: false,
+    covers: "The key and the model were checked.",
+    // The model lookup is free; the version header matches the one the adapter sends (anthropic-reasoning-provider, JOS-286).
+    run: (parameters, key, fetchFn, signal) =>
+      lookup(fetchFn, signal, `https://api.anthropic.com/v1/models/${encodeURIComponent(String(parameters.model))}`, { headers: { "x-api-key": key, "anthropic-version": "2026-10-21" } }, (status) => status === 404),
+  },
   "elevenlabs-voice": {
     charged: false,
     covers: "The key and the voice were checked. The voice model was not.",

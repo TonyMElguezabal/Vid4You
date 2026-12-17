@@ -36,7 +36,7 @@ When the active or bound reasoning profile is of this type, one decomposition SH
 #### Scenario: The closing reminder
 
 - **WHEN** the creative direction is empty
-- **THEN** the request carries no reminder; with a direction, the reminder is the last instruction
+- **THEN** the request carries no reminder; with a direction, the reminder is the last block of the user message, after the scenes
 
 ### Requirement: The key comes from the profile, else from ANTHROPIC_KEY
 
