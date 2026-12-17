@@ -154,6 +154,7 @@ A system-generated decomposition that breaks these rules is a decomposition fail
 #### 6.1.1 Edge cases
 
 - **Script shorter than the lower bound.** If the whole script's narration is below the lower bound, it becomes a single chunk below the lower bound. Its clip is requested at the shortest admitted duration and sped up to fit (§7.2).
+- **Closing fragment that cannot join the one before it.** If the script's last sentences are below the lower bound together and joining them to the previous fragment would exceed the upper bound, and no other grouping meets both bounds, the last chunk stays below the lower bound. Its clip is requested at the shortest admitted duration and sped up to fit, like the whole-script case. Only the last chunk can be short this way, and only when no grouping within the bounds exists, so scripts that already divided keep their chunks.
 - **Short sentence whose grouping would exceed the maximum.** If a sentence below the lower bound would exceed the upper bound when grouped with the following sentence, the following sentence is split at a clause boundary (comma, semicolon, or conjunction) and its first part is grouped with the short sentence. This extends the clause-boundary exception to sentences that do not exceed the upper bound on their own.
 - **Sentence that cannot be split.** If a sentence must be split (it exceeds the upper bound on its own, or it is the following sentence in the previous case) but has no comma, semicolon, or conjunction, it is kept whole in one chunk even if that chunk exceeds the upper bound. Its clip is requested at the maximum admitted duration and slowed down to fit, and a speed-factor warning is recorded; it is not a failure.
 
@@ -453,7 +454,7 @@ The application accepts requests only from its own interface on the same compute
 | AC15 | Local files are not deleted automatically, and two projects with the same title do not overwrite each other's results. |
 | AC16 | The MVP allows pauses and partial downloads without requiring an administration interface or reports. |
 | AC17 | The cuts between chunks fall on sentence boundaries, except for the long-sentence exception of §6.1. |
-| AC18 | No chunk exceeds the video provider's maximum or falls below the configured lower bound, except for a whole script shorter than the lower bound and a sentence that cannot be split (§6.1.1). |
+| AC18 | No chunk exceeds the video provider's maximum or falls below the configured lower bound, except for a whole script shorter than the lower bound, a closing chunk that cannot join the one before it, and a sentence that cannot be split (§6.1.1). |
 | AC19 | The chunks' intervals are contiguous, do not overlap and cover the voice-over from second 0 to its total duration, with each silence assigned to the previous scene (D11, §7.3). |
 | AC20 | The system obtains the intervals from native timestamps or, when they are missing, by forced alignment; failing to obtain them is reported as a decomposition failure, not a voice failure. |
 | AC21 | The interface shows, by phase and by scene, the current state, the available results, the errors and the actions that apply, and reflects progress during processing. |

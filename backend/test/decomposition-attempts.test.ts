@@ -26,7 +26,7 @@ import { heldImageProvider } from "./imageProviderFixtures.ts";
 const STEP = 0.25;
 const MP3 = Buffer.from([0x49, 0x44, 0x33, 0x04, 0x00, 0x00, 0x01, 0x02, 0x03]);
 const SCRIPT = "The harbor is quiet at dusk. Fishing boats return with the tide.";
-const UNGROUPABLE_SCRIPT = `${"W".repeat(55)}. Go home.`;
+const UNGROUPABLE_SCRIPT = `${"W".repeat(55)}. Go home. Go home. ${"W".repeat(55)}.`;
 
 beforeEach(() => {
   resetVideoStageStartDelayMs();

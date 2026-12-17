@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
 import { requestedClipDuration } from "../src/admittedDurations.ts";
+import { VIDEO_ADMITTED_DURATION_SECONDS } from "../src/config/providers.ts";
 import { createRun, createScene, getRun, getScenesForRun, resetAll, resolveArtefactPath } from "../src/db.ts";
 import { registerDecomposition, type SegmentedFragment } from "../src/sceneRegistration.ts";
 import type { VisualInstructionGenerator, VisualInstructionResult } from "../src/visualInstructions.ts";
@@ -226,6 +227,11 @@ describe("An invalid decomposition is refused as a decomposition failure (AC3)",
       "a script-below-lower-bound flag on one of several fragments",
       contiguousFragments(specsWith(0, { seconds: 3, exception: "script-below-lower-bound" })),
     ],
+    [
+      "a closing-below-lower-bound flag on a fragment that is not the last",
+      contiguousFragments(specsWith(0, { seconds: 3, exception: "closing-below-lower-bound" })),
+    ],
+    ["a closing fragment below the lower bound without a flag", contiguousFragments(specsWith(2, { seconds: 3 }))],
     ["a non-positive duration", contiguousFragments(specsWith(0, { seconds: 0 }))],
     ["fragments that do not reconstruct the script", [FRAGMENTS[0]!, { ...FRAGMENTS[1]!, text: "Fishing boats leave with the tide." }, FRAGMENTS[2]!]],
     ["a fragment missing from the script", FRAGMENTS.slice(0, 2)],
@@ -286,6 +292,13 @@ describe("The §6.1.1 exceptions and whitespace (AC3)", () => {
     );
     expect(result.ok).toBe(true);
     expect(getScenesForRun(runId)).toHaveLength(1);
+  });
+
+  it("accepts the last fragment below the lower bound flagged closing-below-lower-bound, requesting the smallest admitted duration", async () => {
+    const runId = newRunId();
+    const fragments = contiguousFragments(specsWith(2, { seconds: 3.2, exception: "closing-below-lower-bound" }));
+    expect((await registerDecomposition(runId, fragments, stubGenerator().generator, voiceOverDurationOf(fragments))).ok).toBe(true);
+    expect(getScenesForRun(runId).at(-1)!.requestedDurationSeconds).toBe(VIDEO_ADMITTED_DURATION_SECONDS.min);
   });
 
   it("accepts a fragment above the upper bound flagged unsplittable-sentence", async () => {

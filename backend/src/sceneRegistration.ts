@@ -18,8 +18,8 @@ import type { VisualInstructionGenerator, VisualInstructionPair } from "./visual
 // fragments and calls `registerDecomposition` once the voice-over and
 // timestamps exist.
 
-/** The two §6.1.1 exceptions segmentation may flag on a fragment outside the bounds. */
-export type FragmentException = "script-below-lower-bound" | "unsplittable-sentence";
+/** The §6.1.1 exceptions segmentation may flag on a fragment outside the bounds. */
+export type FragmentException = "script-below-lower-bound" | "closing-below-lower-bound" | "unsplittable-sentence";
 
 // `intervalDurationSeconds` now lives in admittedDurations.ts (request-admitted-clip-duration,
 // JOS-147): requestedClipDuration needs it, and this module needs requestedClipDuration, so
@@ -60,10 +60,11 @@ function findFragmentProblem(script: string, fragments: readonly SegmentedFragme
     const duration = intervalDurationSeconds(fragment.narrationInterval);
     if (!Number.isFinite(duration) || duration <= 0) return `scene ${number} has no valid narrated duration`;
 
-    // §6.1 bounds, with the two §6.1.1 exceptions.
+    // §6.1 bounds, with the §6.1.1 exceptions (short-closing-fragment: a short fragment is allowed only as the last one).
     if (duration < SEGMENTATION_LOWER_BOUND_SECONDS) {
       const wholeScriptBelowBound = fragment.exception === "script-below-lower-bound" && fragments.length === 1;
-      if (!wholeScriptBelowBound) {
+      const shortClosing = fragment.exception === "closing-below-lower-bound" && position === fragments.length - 1;
+      if (!wholeScriptBelowBound && !shortClosing) {
         return `scene ${number} lasts ${duration} s, below the ${SEGMENTATION_LOWER_BOUND_SECONDS} s lower bound`;
       }
     }
