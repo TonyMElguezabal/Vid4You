@@ -45,7 +45,7 @@ Every registered chunk SHALL carry a non-empty `ID`, `PROMPT`, `IMAGE` and `VIDE
 
 ### Requirement: An invalid decomposition is a decomposition failure
 
-The system SHALL refuse to register a decomposition that is invalid, and SHALL record it on the session as a failure of the decomposition phase, attributed to the system and not to the User's script. A decomposition is invalid when it has no fragments, when a fragment's text is empty, when a fragment's narrated duration is outside the §6.1 bounds other than the §6.1.1 exceptions, when the fragments joined in order do not reconstruct the locked script apart from whitespace, or when the generated instructions are missing, empty, or not exactly one pair per fragment. A refused decomposition SHALL leave the session with no chunks.
+The system SHALL refuse to register a decomposition that is invalid, and SHALL record it on the session as a failure of the decomposition phase, attributed to the system and not to the User's script. A decomposition is invalid when it has no fragments, when a fragment's text is empty, when a fragment's narrated duration is outside the §6.1 bounds other than the §6.1.1 exceptions (a closing fragment below the lower bound is one only when it is the last fragment and joining it to the fragment before it would exceed the upper bound), when the fragments joined in order do not reconstruct the locked script apart from whitespace, or when the generated instructions are missing, empty, or not exactly one pair per fragment. A refused decomposition SHALL leave the session with no chunks.
 
 #### Scenario: A fragment's duration violates the bounds
 
@@ -87,6 +87,18 @@ The system SHALL refuse to register a decomposition that is invalid, and SHALL r
 - **GIVEN** a session whose decomposition failed and which has no chunks
 - **WHEN** the session is read
 - **THEN** its state is `failed` with failed phase `decomposition`
+
+#### Scenario: A short closing fragment that cannot join the one before it
+
+- **GIVEN** fragments whose last lasts 4.6 s, flagged `closing-below-lower-bound`, after one that lasts 12.5 s, with a 15 s upper bound
+- **WHEN** registration is attempted
+- **THEN** the chunks are registered
+
+#### Scenario: A short fragment that is not the last
+
+- **GIVEN** fragments where the second of three lasts 3 s and is flagged `closing-below-lower-bound`
+- **WHEN** registration is attempted
+- **THEN** no chunk is registered and the session has a failure with phase `decomposition`
 
 ### Requirement: Established chunks cannot be split, merged, deleted or reordered
 
