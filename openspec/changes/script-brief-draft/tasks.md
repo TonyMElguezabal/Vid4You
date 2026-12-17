@@ -5,7 +5,7 @@
 ## 1. Settings and the rules the writer gets (TDD)
 
 - [ ] 1.1 Move the narration rate (150 words per minute) to one place the backend and frontend share or both import, and add the recorded settings: writer name and model `claude-sonnet-5-5`, tones, duration bounds 2 to 20, time limit 5 minutes
-- [ ] 1.2 Write failing tests for `scriptDraftPrompt.ts`: each rule of the spec in the system message; the hook present or absent; the target words for several durations; the tone label and note; no markdown asked for
+- [ ] 1.2 Write failing tests for `scriptDraftPrompt.ts`: each rule of the spec in the system message; the hook present or absent; the target words for several durations; the labels of one, two and three tones, the blend instruction and the note; no markdown asked for
 - [ ] 1.3 Implement `scriptDraftPrompt.ts` (design decision 7)
 
 ## 2. The Anthropic adapter (TDD)

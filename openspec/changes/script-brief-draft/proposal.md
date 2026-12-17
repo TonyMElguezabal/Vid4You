@@ -6,7 +6,7 @@ This change is slice 1 of JOS-285: the brief and the draft, without web search, 
 
 ## What Changes
 
-- New endpoint `POST /script-drafts`: a brief (title, topic, tone, optional tone note, duration in minutes, optional hook, language) in, a plain-text draft out. No session is created and nothing is stored.
+- New endpoint `POST /script-drafts`: a brief (title, topic, one to three tones, optional tone note, duration in minutes, optional hook, language) in, a plain-text draft out. No session is created and nothing is stored.
 - New endpoint `GET /script-drafts/options`: the tones the form offers and the duration bounds, so the form never keeps a second copy.
 - A script writer behind a port, with an Anthropic adapter that uses Claude Sonnet 5.5 and the key `ANTHROPIC_KEY` from the local environment or secrets file.
 - The writer's rules: a hook in the first lines (the User's, or one the writer invents), an open loop about every 45 seconds, relatable fictional stories, plain spoken prose with no stage directions, no invented statistics, quotes or news, and a length of minutes x 150 words.
