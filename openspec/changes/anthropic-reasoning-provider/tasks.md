@@ -49,5 +49,5 @@
 
 ## 10. Comparison with the real providers (needs the User's go-ahead)
 
-- [ ] 10.1 Ask the User to confirm the spend and to add `ANTHROPIC_KEY`; then decompose the same real script with the OpenAI profile, Sonnet 5.5 and Opus 5.5 with a scratch script (no change to the User's data), recording time, tokens and the pairs
-- [ ] 10.2 The User reads the scenes they judged mismatched in each result; write the report with the times, the costs and the verdict, and change the active provider only if the User decides to
+- [x] 10.1 Ask the User to confirm the spend and to add `ANTHROPIC_KEY`; then decompose the same real script with the OpenAI profile, Sonnet 5.5 and Opus 5.5 with a scratch script (no change to the User's data), recording time, tokens and the pairs
+- [x] 10.2 The User reads the scenes they judged mismatched in each result; write the report with the times, the costs and the verdict, and change the active provider only if the User decides to
