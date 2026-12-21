@@ -1,54 +1,54 @@
-# Graph Report - Vid4You  (2026-12-17)
+# Graph Report - uat  (2026-12-20)
 
 ## Corpus Check
-- 926 files · ~1,135,923 words
+- 945 files · ~1,142,163 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 68 file(s) not represented in the graph (top: .csv 53, (none) 5, .toml 1)
+- Unclassified: 65 file(s) not represented in the graph (top: .csv 53, (none) 6, .toml 1)
 
 ## Summary
-- 10638 nodes · 21387 edges · 553 communities (510 shown, 43 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 872 edges (avg confidence: 0.92)
+- 10790 nodes · 21653 edges · 575 communities (535 shown, 40 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 904 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d82d16ff`
+- Built from commit: `e80c99bf`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - narrationTake.ts
-- createRun
+- frontend/src/types.ts
 - Requirements
-- recordStageAttempt
-- SessionPage.tsx
+- scene-registration-persistence.test.ts
+- components.test.tsx
 - ReportsSection.tsx
-- bootstrap.ts
-- reference-image-generation.test.ts
-- VisualInstructionGenerator
+- recordCaughtError
+- createRun
+- providerAdmin.ts
 - db.ts
 - ADDED Requirements
 - design_system.py
-- error-reporting-contract.test.ts
+- fakeOtlpReceiver.ts
 - TestDomainDetection
-- resetAll
+- move-failed-stage.test.ts
 - providerProfiles.ts
 - validate_data.py
-- providers.ts
+- scriptModeration.ts
 - voice-over-phase.test.ts
-- getRun
+- routes.ts
 - Requirement: A scene's stored clip is served inline, scoped to its session, with byte ranges
 - client.ts
 - json
 - ShadcnInstaller
 - scripts/core.py
 - DesignSystemGenerator
-- frontend/src/types.ts
-- video-connector-admin.test.ts
-- provider-request-limit-first-attempts.test.ts
-- launchGate.ts
+- ProviderProfilesSection.tsx
+- adapter-contract.test.ts
+- failedStages.ts
+- adminReportRoutes.ts
 - voiceLevel.ts
-- createScene
-- decompositionDependencies.ts
+- video-request-status.test.ts
+- activeProvider.ts
 - frontend/package.json
 - Requirements
 - videoApiComparison.ts
@@ -57,7 +57,7 @@
 - Requirements
 - cip/core.py
 - re
-- imageProvider.ts
+- providers.ts
 - Requirement: The User can rebuild only a scene's clip
 - slide_search_core.py
 - Tailwind CSS Utility Reference
@@ -70,9 +70,9 @@
 - subtitles.ts
 - Design
 - Canvas Design System
-- script-segmentation.test.ts
+- ADDED Requirements
 - Dead Code Detection Methodology
-- 2026-12-07-show-scene-version/design.md
+- StartProjectForm.tsx
 - spacing
 - Requirements
 - Requirements
@@ -81,7 +81,7 @@
 - Tailwind CSS Responsive Design
 - Requirement: A failed pause or continue is shown as a sentence and leaves its control usable
 - Requirements
-- TestWebStackFreshness
+- settings.ts
 - ADDED Requirements
 - Typography Specifications
 - Requirements
@@ -96,8 +96,8 @@
 - Requirements
 - Requirements
 - Requirements
-- Requirement: Every provider-calling stage has a hardcoded cap
-- test_relevance_evaluator.py
+- 5b. Voice-over (`voice_overs` table) and stage attempts (`stage_attempts` table) — `generate-voice-over`, JOS-136, migration 4
+- TestWebStackFreshness
 - Requirements
 - Requirements
 - radius
@@ -109,7 +109,7 @@
 - Requirements
 - Requirement: Each phase reports provider and attempts of its session-level stages
 - Requirements
-- visualInstructions.ts
+- anthropicVisualInstructions.ts
 - Asset Approval Checklist
 - Logo AI Prompt Engineering
 - Requirements
@@ -139,7 +139,7 @@
 - Requirement: The intervals partition the voice-over
 - Requirement: The Administrator can test a saved profile's connection
 - telemetry/index.ts
-- ADR 0011 — Every per-adapter-type table is keyed by the adapter type (JOS-262)
+- telemetry.test.ts
 - Requirements
 - Requirement: Repeated confirmations rejected by the store
 - Requirements
@@ -172,7 +172,7 @@
 - Requirements
 - Requirements
 - Requirement: Critical alert when a provider stops responding
-- fetch-background.py
+- csv
 - Brand Consistency Checklist
 - CIP Mockup Prompt Engineering
 - Color Semantics
@@ -182,12 +182,12 @@
 - Requirements
 - Requirements
 - Requirement: A clip past its limit keeps its one provider task
-- Requirement: The decomposition request carries the run's style as separate creative direction
+- Requirements
 - Tracing
 - Testing CLAUDE.md Skills Documentation
 - transient
-- backend/src/types.ts
-- narration-redo.test.tsx
+- session-end-to-end.test.ts
+- SceneRow.tsx
 - Tracing
 - compilerOptions
 - telemetry-relay/package.json
@@ -196,19 +196,19 @@
 - Process and rules
 - Persuasion Principles for Skill Design
 - Writing Skills
-- react
-- ref_node_fs
+- @testing-library/react
+- ref_node_child_process
 - compilerOptions
 - Design Principles
 - Design Principles
-- sessionStateMachine.ts
+- completeStageAttempt
 - updateCheck.ts
 - Requirement: An active-provider change is logged
 - Requirement: A clip is polled through the query endpoint
 - Requirement: The project panel summarises scenes by stage
 - Requirements
 - Browser Automation with playwright-cli
-- sessionTimingReport.ts
+- packaging/build.ts
 - ADDED Requirements
 - CIP Design Reference
 - Icon Design Reference
@@ -220,7 +220,7 @@
 - Requirements
 - Requirement: Provider changes in the Reports section
 - sync-agent-symlinks Skill
-- packaging/build.ts
+- failedStageFixtures.ts
 - Banner Design - Multi-Format Creative Banner System
 - Messaging Framework
 - Brand Voice Framework
@@ -242,8 +242,8 @@
 - adversarial-review Skill
 - Your objective
 - show-spec-working Skill
-- mediaToolsCheck.ts
-- 2026-11-24-normalize-voice-over-numbers/design.md
+- check
+- narrationTakeAudio.ts
 - update.md
 - Logo Design Reference
 - Token Architecture
@@ -257,11 +257,12 @@
 - Requirements
 - Commands
 - [Analysis Title]
-- move-failed-stage-retry.test.ts
+- TailwindConfigGenerator
+- decompositionPhase.ts
 - Primitive Tokens
 - validate-tokens.cjs
 - card
-- voiceTimeoutFixtures.ts
+- narration-handoff-voice.test.ts
 - Commands
 - workflowServer.ts
 - Backend Project Standards and Best Practices
@@ -298,7 +299,7 @@
 - duration
 - Video Recording
 - Slide Strategies
-- ref_node_crypto
+- getRun
 - ADR 0002 — Persistence for sessions and project files
 - ADR 0007 — Distribution: a local packaged application (JOS-194)
 - base-standards.md
@@ -319,9 +320,9 @@
 - version
 - Advanced Mocking with run-code
 - Local Storage
-- decompositionPhase.ts
+- backend/src/stageDiagnostics.ts
 - ADDED Requirements
-- imageOutputCheck.ts
+- phase-instants.test.ts
 - UI/UX Pro Max - Design Intelligence
 - Requirements
 - Vid4You
@@ -329,16 +330,15 @@
 - Slides Reference
 - HTML Slide Template
 - HTML Slide Template
-- voiceProvider.ts
+- voiceParts.ts
 - Query Contract
 - videoConnector.ts
 - primitive
 - devDependencies
-- TailwindConfigGenerator
 - Requirement: The User can rebuild only a scene's clip
 - Claude Search Optimization (CSO)
 - Bulletproofing Skills Against Rationalization
-- Requirement: The decomposition request carries the run's style as separate creative direction
+- scriptWriter.ts
 - e2e/package.json
 - Slides
 - Pre-Delivery Checklist
@@ -347,9 +347,9 @@
 - 2026-12-08-character-consistency/tasks.md
 - Requirement: Provider profiles are compact rows with an overflow menu
 - Requirement: Every shipped adapter type passes the shared adapter contract
-- adminReportRoutes.ts
+- providerUsageReport.ts
 - Requirement: The final video is regenerated automatically after a rebuild
-- decomposition-retry.test.ts
+- mediaToolsCheck.ts
 - meta-prompt/SKILL.md
 - anthropic-best-practices.md
 - Anti-Patterns
@@ -382,19 +382,19 @@
 - File Organization
 - RED-GREEN-REFACTOR for Skills
 - Skill Types
-- @testing-library/react
+- ffmpeg.ts
 - ADR 0006 — Silence allocation (D11)
 - padding-y
 - Tips for Better Results
-- test_tailwind_config_gen.py
-- smokeStubs.ts
-- anthropic-visual-instructions.test.ts
+- .test_node_check_parses_generated_config
+- subtitles-real-ffmpeg.test.ts
+- attemptTimeoutWatcher.ts
 - Requirements
 - Requirement: A rebuilt scene shows its version
 - branch-ticket-reviewer.agent.md
 - Requirement: Exactly one backend instance per user
 - Requirement: Reachable only by the local user
-- decomposition-retry-steps.test.ts
+- ADR 0005 — Provider selection and hardcoded operating parameters
 - devDependencies
 - .github/skills/openspec-explore/SKILL.md
 - Requirement: A provider is a profile of a shipped adapter type
@@ -403,12 +403,12 @@
 - Requirement: Deleting a profile never breaks work bound to it
 - Requirement: The Administrator adds, edits and deletes profiles on /admin
 - update-docs Skill
-- ADDED Requirements
+- Model Descriptions
 - Requirement: The subtitles follow the narration after pause edits
-- segmentation.ts
+- script-segmentation.test.ts
 - Step 6: manual endpoint testing
 - 2026-11-29-redo-scene-narration/tasks.md
-- 2026-12-07-long-script-voice-over/tasks.md
+- script-brief-draft/tasks.md
 - release.sh
 - deployment-foundation Specification
 - Requirement: Build and release pipeline declared as code
@@ -429,10 +429,10 @@
 - signing.sh
 - Requirement: The locked script is sent to the provider unaltered
 - main
-- createConfiguredVideoProvider
+- explore.md
 - 2026-11-26-send-connector-submit-as-multipart/tasks.md
 - Requirement: Provider-usage report
-- Requirements
+- opsx-explore.prompt.md
 - encoding
 - 3. Heal
 - 2026-12-09-on-screen-text-control/tasks.md
@@ -440,7 +440,7 @@
 - Requirement: The decomposition rules keep the main character in every image
 - ADR 0003 — Live progress update mechanism
 - 2026-11-24-normalize-voice-over-numbers/tasks.md
-- TestNativeDesktopStackFreshness
+- createAssemblyProgress
 - anthropic-reasoning-provider/tasks.md
 - Requirement: A session has at most one voice-over
 - Requirement: The session exposes the voice-over outcome
@@ -448,25 +448,23 @@
 - Step 9.2 Report - Browser E2E
 - 2026-11-26-send-connector-submit-as-multipart/proposal.md
 - ADDED Requirements
-- ffprobe
+- ffmpegAssemblyTool.ts
 - Step 6.2 Report - Browser E2E
 - Requirement: An invalid decomposition is a decomposition failure
 - Step 5 Report - Unit Tests and Database Verification
-- 2026-11-29-watch-scene-clips/tasks.md
+- sceneToPayload
 - on-screen-text Specification
 - Requirements
-- README.md
+- ADR 0004 — Frontend framework and build tooling
 - Requirement: At most one scene's details are open
 - Requirement: The submit step can be sent as a multipart form with the image
-- Requirement: Uncaught frontend errors are sent to the backend
 - 2026-11-29-final-video-build-progress/design.md
 - clauseBoundaries.ts
 - 2026-11-29-final-video-build-progress/proposal.md
-- 2026-11-29-final-video-build-progress/tasks.md
 - 2026-11-29-rebuild-scene-clip-only/tasks.md
 - 2026-11-29-polish-scene-and-admin-ui/proposal.md
 - 2026-12-08-character-consistency/proposal.md
-- Step 6.2 Report - Browser E2E
+- currentTime
 - 2026-11-29-rebuild-scene-clip-only/proposal.md
 - 2026-11-29-redo-scene-narration/proposal.md
 - 2026-12-09-on-screen-text-control/proposal.md
@@ -479,13 +477,13 @@
 - scripts
 - 2026-12-09-on-screen-text-control/design.md
 - Step 5: manual endpoint testing
-- downloadFilename.ts
+- Step 6.2 Report - Browser E2E
 - 2026-12-17-short-closing-fragment/tasks.md
 - Step 5 Report - Unit Tests and Database Verification
 - 2026-12-07-long-script-voice-over/proposal.md
 - Step 6 Report - Browser E2E
 - Requirement: The assembly does not block the app
-- components.test.tsx
+- Frontend Project Standards and Best Practices
 - Step 9.1 Report - Manual Endpoint Testing with curl
 - Requirement: The scene-details panel shows the requested duration and speed factor
 - Requirement: The Voice-over section plays the narration with Play, Pause and Stop
@@ -494,17 +492,17 @@
 - 2026-11-29-listen-to-voice-over/tasks.md
 - 2026-11-29-listen-to-voice-over/proposal.md
 - frontend/eslint.config.js
-- Attaching Screenshots and Videos to Pull Requests
+- Requirement: The scene card plays a stored clip with Play, Pause and Stop
 - 2026-12-08-character-consistency/design.md
 - Step 7: check with real providers
-- Step 7 Report - Unit Tests and Database Verification
+- Vid4You privacy policy
 - Step 5 Report - Unit Tests and Database Verification
 - Requirement: The session's current narration is served inline, scoped to its session, with byte ranges
 - Step 6.1 Report - Manual Endpoint Testing with curl
 - Requirement: The session's current narration is served inline, scoped to its session, with byte ranges
 - Step 6 Report - Manual Endpoint Testing
-- TestTokenizer
-- 2. Generate
+- logo/search.py
+- 2026-12-07-long-script-voice-over/design.md
 - Step 5 Report - Unit Tests and Database Verification
 - 2026-12-17-main-character-priority/tasks.md
 - Step 4: unit tests and database state
@@ -517,28 +515,30 @@
 - Step 4: unit tests and check on the failed script
 - Requirement: The final video shows the script as subtitles
 - radius
-- 2. Generate
-- TestBm25CoreBehavior
+- Step 8 Report - Manual Endpoint Testing with curl
+- ADDED Requirements
 - Requirement: The final video is regenerated automatically after a rebuild
-- Attaching Screenshots and Videos to Pull Requests
+- Requirement: A clip is accepted only if its own file meets the clip rules
 - promptComposition.ts
+- @playwright/test
 - Step 6 Report - Manual Endpoint Testing with curl
 - Step 6 Report - Browser E2E
 - Requirement: Requests without a reference do not change
 - anthropic-reasoning-provider/proposal.md
-- Requirement: A rebuild is refused when it would interrupt work or the scene has nothing to rebuild
+- new-cycle-binding.test.ts
 - Step 5 Report - Unit Tests and Database Verification
 - dependencies
 - 50
 - 800
 - on-screen-text/reports/2026-12-08-step-7-real-provider-check.md
+- 2026-11-24-level-voice-over-volume/tasks.md
 - Step 5: unit tests and database state
 - Requirement: Requests without a reference do not change
 - Requirement: The decomposition rules keep the main character in every image
-- Requirement: An assembly never delivers a video without its subtitles
+- 2026-11-29-polish-scene-and-admin-ui/design.md
 - .output
-- Requirement: The narrated word is highlighted
-- Requirement: The output's only audio is the complete voice-over
+- Requirement: A stored clip completes the chunk
+- Requirement: A retried phase shows its in-progress state
 - 2026-12-05-step-7-real-provider-check.md
 - Requirement: The session read points at the narration's audio
 - destructive
@@ -548,24 +548,46 @@
 - ring
 - secondary-foreground
 - white
-- @testing-library/jest-dom
+- Requirement: A long script is narrated in parts and stored as one voice-over
 - voiceOverPhase.ts
 - 2026-12-17-step-7-manual-api-test.md
 - 2026-12-17-step-8-e2e-test.md
+- Requirement: The session exposes the voice-over outcome
 - 2026-12-17-main-character-priority/design.md
 - 2026-12-17-main-character-priority/proposal.md
+- smokeRun.ts
+- 2026-11-29-rebuild-scene-clip-only/design.md
+- script-brief-draft/proposal.md
+- Step 6: unit tests and database verification
+- Step 8: browser end-to-end test
+- Requirement: Route errors answering 5xx are reported
+- Requirement: A scene's stored image is served read-only, scoped to its session
+- 10. Failures, retries and corrections
+- 7. Visual generation, duration and assembly
+- 8. States and progress
+- e2e-consent-dialog-race/tasks.md
+- Step 7: manual API test
+- Requirement: The locked script is sent to the provider unaltered
+- Step 10: real comparison
+- Requirement: A not-retryable failure is reported without altering the script
+- Requirement: A refused voice request says why in plain words
+- Requirement: A successful generation yields exactly one MP3
+- Requirement: A transient failure is classified and handed to the retry policy
+- Requirement: Each attempt is recorded before its request is sent
+- Requirement: Generation starts automatically from a registered session
+- Requirement: Native timestamps returned with the audio are kept
 
 ## God Nodes (most connected - your core abstractions)
 1. `getRun()` - 193 edges
 2. `createRun()` - 187 edges
-3. `resetAll()` - 149 edges
+3. `resetAll()` - 150 edges
 4. `writeArtefactOnce()` - 118 edges
 5. `getScenesForRun()` - 98 edges
 6. `getStageAttempts()` - 88 edges
 7. `registerDecomposition()` - 88 edges
-8. `db` - 84 edges
-9. `buildApp()` - 69 edges
-10. `insertVoiceOver()` - 66 edges
+8. `db` - 85 edges
+9. `buildApp()` - 70 edges
+10. `fastify` - 67 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Risks left unproven within the timebox` --references--> `occupy()`  [INFERRED]
@@ -582,95 +604,95 @@
 ## Import Cycles
 - None detected.
 
-## Communities (553 total, 43 thin omitted)
+## Communities (575 total, 40 thin omitted)
 
 ### Community 0 - "narrationTake.ts"
-Cohesion: 0.05
-Nodes (81): buildAssemblySubtitles(), bindVoiceProvider(), clearFinalVideoStale(), currentNarration(), decideNarrationTake(), failNarrationTake(), getFinalVideoBuilds(), getNarrationTake() (+73 more)
+Cohesion: 0.07
+Nodes (49): decideNarrationTake(), failNarrationTake(), getNarrationTake(), getNarrationTakes(), markNarrationTakeReady(), markNarrationTakeSent(), recordNarrationTakeProviderOutcome(), rowToNarrationTake() (+41 more)
 
-### Community 1 - "createRun"
-Cohesion: 0.03
-Nodes (133): commitSceneResult(), commitSceneVideoResult(), countSceneResults(), createRun(), getScenesForRun(), insertNarrationTimestamps(), insertVoiceOver(), isUniqueConstraintError() (+125 more)
+### Community 1 - "frontend/src/types.ts"
+Cohesion: 0.06
+Nodes (37): EstimatedCostTable(), formatCost(), HEADERS, number, price, STAGE_LABELS, UNIT_LABELS, units() (+29 more)
 
 ### Community 2 - "Requirements"
 Cohesion: 0.04
 Nodes (46): Purpose, Requirement: A confirmed take sends the selected text once to the session's voice provider, Requirement: A failed or interrupted take changes nothing, Requirement: Keeping a take makes it the current narration, and the User rebuilds the final video, Requirement: Nothing is overwritten, and the session shows what was redone, Requirement: The new narration has timestamps that match the script, Requirement: The page offers Redo narration and the take review, Requirement: The take is fitted into the selected scenes' intervals without changing the narration's length (+38 more)
 
-### Community 3 - "recordStageAttempt"
-Cohesion: 0.04
-Nodes (39): applyMigrationsTo(), completeStageAttempt(), countNarrationTimestamps(), countVoiceOvers(), recordStageAttempt(), ADMIN_DIR, adminInject(), JPEG (+31 more)
+### Community 3 - "scene-registration-persistence.test.ts"
+Cohesion: 0.24
+Nodes (6): newRunId(), newScene(), registeredSceneId(), registerTwoChunks(), requestedDuration(), speedFactorWarningFor()
 
-### Community 4 - "SessionPage.tsx"
-Cohesion: 0.04
-Nodes (75): Goal, Output format, Rules, Accessible Naming Convention, BuildProgress(), FinalVideoDownload(), rebuild(), Props (+67 more)
+### Community 4 - "components.test.tsx"
+Cohesion: 0.06
+Nodes (50): Goal, Output format, Rules, IconName, PhaseRetryButton(), handleClick(), Props, PhaseSection() (+42 more)
 
 ### Community 5 - "ReportsSection.tsx"
-Cohesion: 0.03
-Nodes (95): getEstimatedCostReport(), getFailuresReport(), getPipelineTimeReport(), getProviderChangesReport(), getProviderUsageReport(), getReport(), getSessionScenesReport(), getSessionsReport() (+87 more)
+Cohesion: 0.04
+Nodes (81): Accessible Naming Convention, getEstimatedCostReport(), getFailuresReport(), getPipelineTimeReport(), getProviderChangesReport(), getProviderUsageReport(), getReport(), getSessionScenesReport() (+73 more)
 
-### Community 6 - "bootstrap.ts"
-Cohesion: 0.13
-Nodes (25): startServer(), StartServerOptions, stats(), ffmpegHasSubtitleFilter(), setDecompositionLogger(), StubImageProviderMode, stagesWithoutRestartRecovery(), setNarrationTakeLogger() (+17 more)
+### Community 6 - "recordCaughtError"
+Cohesion: 0.60
+Nodes (4): recordCaughtError(), shutdownTelemetry(), installProcessErrorHandlers(), fakeProcess()
 
-### Community 7 - "reference-image-generation.test.ts"
-Cohesion: 0.06
-Nodes (21): saveReferenceImage(), resetDownloadFetch(), ACCEPTED_PNG, generator, settled(), stubA, stubB, waitFor() (+13 more)
+### Community 7 - "createRun"
+Cohesion: 0.02
+Nodes (88): APP_DATA_DIR, bindSceneImageProvider(), createRun(), getScene(), insertFinalVideoBuild(), nextFinalVideoVersion(), ImageCancelResult, ImagePollResult (+80 more)
 
-### Community 8 - "VisualInstructionGenerator"
-Cohesion: 0.07
-Nodes (19): AlignmentProvider, AlignmentResult, DecompositionDependencies, VisualInstructionGenerator, VisualInstructionResult, MP3, alignment(), MP3 (+11 more)
+### Community 8 - "providerAdmin.ts"
+Cohesion: 0.12
+Nodes (41): registerProviderProfileRoutes(), alignmentFor(), defaultDependencies(), parametersOf(), reasoningFor(), clearProfileKey(), copyProfileKey(), KeyStatus (+33 more)
 
 ### Community 9 - "db.ts"
-Cohesion: 0.03
-Nodes (120): allRows(), AppSettings, AppSettingsRow, ArtefactAlreadyExistsError, assertWithinProjectFolder(), correctImageInstruction(), correctLegacyInstruction(), correctVideoInstruction() (+112 more)
+Cohesion: 0.02
+Nodes (91): acceptLateResult(), AppSettings, AppSettingsRow, ArtefactAlreadyExistsError, bindVoiceProvider(), ClipDurationValues, commitSceneVideoResult(), CountRow (+83 more)
 
 ### Community 10 - "ADDED Requirements"
 Cohesion: 0.04
 Nodes (44): ADDED Requirements, Requirement: A confirmed take sends the selected text once to the session's voice provider, Requirement: A failed or interrupted take changes nothing, Requirement: Keeping a take makes it the current narration, and the User rebuilds the final video, Requirement: Nothing is overwritten, and the session shows what was redone, Requirement: The new narration has timestamps that match the script, Requirement: The page offers Redo narration and the take review, Requirement: The take is fitted into the selected scenes' intervals without changing the narration's length (+36 more)
 
 ### Community 11 - "design_system.py"
-Cohesion: 0.06
-Nodes (16): ansi_ljust(), _detect_page_type(), format_ascii_box(), format_markdown(), format_master_md(), format_page_override_md(), generate_design_system(), _generate_intelligent_overrides() (+8 more)
+Cohesion: 0.04
+Nodes (19): ansi_ljust(), _detect_page_type(), format_ascii_box(), format_markdown(), format_master_md(), format_page_override_md(), generate_design_system(), _generate_intelligent_overrides() (+11 more)
 
-### Community 12 - "error-reporting-contract.test.ts"
-Cohesion: 0.16
-Nodes (9): LogLine, triggerEveryErrorClass(), FakeOtlpReceiver, OtlpLogRecord, OtlpLogsBody, OtlpValue, ReceivedLogRecord, startFakeOtlpReceiver() (+1 more)
+### Community 12 - "fakeOtlpReceiver.ts"
+Cohesion: 0.18
+Nodes (6): FakeOtlpReceiver, OtlpLogRecord, OtlpLogsBody, OtlpValue, ReceivedLogRecord, listen()
 
-### Community 14 - "resetAll"
-Cohesion: 0.06
-Nodes (63): AdminDenialReason, defaultReader(), denialFor(), readAdminPassword(), registerAdminGate(), requireAdministrator(), resetAdminPasswordReader(), sameSecret() (+55 more)
+### Community 14 - "move-failed-stage.test.ts"
+Cohesion: 0.14
+Nodes (25): StageAttemptRow, insertProfile(), AttemptTrigger, StageAttemptOutcome, admin, admin, ADAPTER, profile() (+17 more)
 
 ### Community 15 - "providerProfiles.ts"
-Cohesion: 0.04
-Nodes (98): ProviderRegistry, connectionCheckSchema, fieldSchema, notFoundSchema, problemSchema, problemsSchema, profileViewSchema, registerProviderProfileRoutes() (+90 more)
+Cohesion: 0.07
+Nodes (50): ProviderRegistry, loadCredential(), readSecretsFile(), resolveSecretsPath(), LEGACY_IMAGE_PROVIDER_IDENTIFIER, LEGACY_VIDEO_PROVIDER_IDENTIFIER, resolveSettingsDefaultsPath(), SETTINGS (+42 more)
 
 ### Community 16 - "validate_data.py"
 Cohesion: 0.04
-Nodes (44): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, TestGeneratedCatalogContract, _catalog_date(), _check_app_interface_contract() (+36 more)
+Nodes (43): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, TestGeneratedCatalogContract, _catalog_date(), _check_app_interface_contract() (+35 more)
 
-### Community 17 - "providers.ts"
-Cohesion: 0.05
-Nodes (51): ALIGNMENT_PROVIDER, CappedStage, DECOMPOSITION_PROVIDER, DECOMPOSITION_REQUIRES_WHITESPACE_PRESERVATION_INSTRUCTION, FINAL_OUTPUT, IMAGE_GENERATION_SIZE, IMAGE_PROVIDER, IMAGE_QUEUE_START_WINDOW_SECONDS (+43 more)
+### Community 17 - "scriptModeration.ts"
+Cohesion: 0.09
+Nodes (14): MODERATION_MAX_TIME_SECONDS, SCRIPT_MODERATION, createOpenAiScriptModerator(), getScriptModerator(), moderationSchema, ModerationVerdict, moderator, resetScriptModerator() (+6 more)
 
 ### Community 18 - "voice-over-phase.test.ts"
-Cohesion: 0.06
-Nodes (42): generateVoiceOver(), setLevelTools(), setVoiceOverLogger(), voiceOverLauncher, VoiceOverLogEntry, createStubVoiceProvider(), setVoiceProviderRegistry(), StubVoiceProviderMode (+34 more)
+Cohesion: 0.07
+Nodes (37): launchImageStageForRun(), canLaunchVoiceOver(), VoiceLaunchDecision, generateVoiceOver(), setLevelTools(), hasPendingRetry(), retryVoiceOver(), VoiceOverRetryRefusal (+29 more)
 
-### Community 19 - "getRun"
-Cohesion: 0.03
-Nodes (118): adminSettingsImageRoutes(), IMAGE_TYPES, ImageType, isImageType(), MAX_REFERENCE_IMAGE_BYTES, appSettingsResponseSchema, refusalResponseSchema, visualStylePromptBodySchema (+110 more)
+### Community 19 - "routes.ts"
+Cohesion: 0.04
+Nodes (53): adminDeniedSchema, adminSettingsImageRoutes(), IMAGE_TYPES, ImageType, isImageType(), MAX_REFERENCE_IMAGE_BYTES, appSettingsResponseSchema, refusalResponseSchema (+45 more)
 
 ### Community 20 - "Requirement: A scene's stored clip is served inline, scoped to its session, with byte ranges"
 Cohesion: 0.06
 Nodes (34): ADDED Requirements, MODIFIED Requirements, Requirement: A scene's stored clip is served inline, scoped to its session, with byte ranges, Requirement: Every scene card shows its scene number, Requirement: Only one scene clip plays at a time, Requirement: Scene details show the available results, Requirement: The scene card plays a stored clip with Play, Pause and Stop, Requirement: The session read points at a scene's viewable results (+26 more)
 
 ### Community 21 - "client.ts"
-Cohesion: 0.05
-Nodes (65): ADMIN_DENIALS, AdminAccessResult, AdminDenial, AdminProviderChangeResult, AdminProvidersResult, AppSettingsResult, ConnectionTestOutcome, continueSession() (+57 more)
+Cohesion: 0.04
+Nodes (86): Screen Inventory, The Administrator page (`protect-admin-with-password`, JOS-173), The session page's address (`consult-session`, JOS-135, Decision 5), ADMIN_DENIALS, AdminAccessResult, AdminDenial, adminFetch(), AdminProviderChangeResult (+78 more)
 
 ### Community 22 - "json"
-Cohesion: 0.05
-Nodes (13): test_sync_parses_bundled_starter_template(), format_brief(), format_results(), main(), main(), _run(), test_flags_hardcoded_hex_sharing_line_with_token(), test_token_only_line_reports_no_violation() (+5 more)
+Cohesion: 0.06
+Nodes (19): test_sync_parses_bundled_starter_template(), build_cip_prompt(), check_logo_required(), generate_cip_set(), generate_with_nano_banana(), load_env(), load_logo_image(), main() (+11 more)
 
 ### Community 23 - "ShadcnInstaller"
 Cohesion: 0.05
@@ -682,35 +704,35 @@ Nodes (31): BM25, _contains_phrase(), detect_domain(), _domain_keywords(), _exac
 
 ### Community 25 - "DesignSystemGenerator"
 Cohesion: 0.06
-Nodes (12): DesignSystemGenerator, apply_decision_rules(), _object_without_duplicates(), parse_decision_rules(), _validate_action(), TestReasoningMatch, read_rows(), split_values() (+4 more)
+Nodes (13): DesignSystemGenerator, apply_decision_rules(), _object_without_duplicates(), parse_decision_rules(), _validate_action(), TestReasoningMatch, read_rows(), split_values() (+5 more)
 
-### Community 26 - "frontend/src/types.ts"
+### Community 26 - "ProviderProfilesSection.tsx"
 Cohesion: 0.05
-Nodes (62): createProviderProfile(), deleteProviderProfile(), editProviderProfile(), getProviderProfiles(), testProviderConnection(), writeProfile(), coerce(), fieldText() (+54 more)
+Nodes (55): The Administrator tabs, report tables and overflow menu (`admin-tabs-and-tables`, JOS-270), createProviderProfile(), deleteProviderProfile(), editProviderProfile(), getProviderProfiles(), testProviderConnection(), writeProfile(), ActionMenu() (+47 more)
 
-### Community 27 - "video-connector-admin.test.ts"
-Cohesion: 0.19
-Nodes (16): addConnector(), admin, call(), connectorBody(), IMAGE, runwayTask(), SUBMIT, definitionRequests() (+8 more)
+### Community 27 - "adapter-contract.test.ts"
+Cohesion: 0.10
+Nodes (23): AdapterContractFixture, ContractOperation, FAILURES, FIXTURES, json(), NOT_RETRYABLE, OPERATIONS, runningHubTask() (+15 more)
 
-### Community 28 - "provider-request-limit-first-attempts.test.ts"
+### Community 28 - "failedStages.ts"
 Cohesion: 0.11
-Nodes (19): resetDecompositionDependencies(), decompositionLauncher, resetImageProviderRegistry(), setVideoStageStartDelayMs(), holdImageStage(), alignment, installStubDecompositionDependencies(), removeStubDecompositionDependencies() (+11 more)
+Nodes (35): failedStageSchema, moveBodySchema, registerFailedStageRoutes(), stageEnum, validationErrorSchema, countScenesForRun(), getNarrationTimestamps(), getStageInstanceAttempts() (+27 more)
 
-### Community 29 - "launchGate.ts"
+### Community 29 - "adminReportRoutes.ts"
 Cohesion: 0.08
-Nodes (29): AdmitLaunchResult, ATTEMPT_STAGE_TO_PIPELINE_STAGE, checkCompleteness(), CompletenessResult, defaultNotYetLaunchable, HeldWorkResult, launchers, NOT_YET_LAUNCHABLE (+21 more)
+Nodes (31): currencyTotalSchema, estimatedCostReportSchema, failuresReportSchema, instantSchema, periodOf(), phaseSchema, pipelineReportSchema, providerChangesSchema (+23 more)
 
 ### Community 30 - "voiceLevel.ts"
-Cohesion: 0.07
-Nodes (28): deepestDip(), execFileAsync, ffmpegLevelTools, LEVEL, LEVEL_FILTER, levelIfNeeded(), LevelOutcome, LevelSkipReason (+20 more)
+Cohesion: 0.09
+Nodes (23): deepestDip(), execFileAsync, ffmpegLevelTools, LEVEL, LEVEL_FILTER, levelIfNeeded(), LevelOutcome, LevelSkipReason (+15 more)
 
-### Community 31 - "createScene"
-Cohesion: 0.08
-Nodes (18): createScene(), PROJECTS_ROOT, realScene(), newImageScene(), sceneInFlightBeforeRestart(), CLIP_BYTES, clipUrl(), pausedSession() (+10 more)
+### Community 31 - "video-request-status.test.ts"
+Cohesion: 0.06
+Nodes (45): bindSceneVideoProvider(), createScene(), markChunkComplete(), markSceneFailed(), markVideoGenerating(), PROJECTS_ROOT, recordVideoRequestSent(), resetAttemptsForVideoStart() (+37 more)
 
-### Community 32 - "decompositionDependencies.ts"
-Cohesion: 0.11
-Nodes (36): labelOf(), orphanedChoice(), providerView, registryFor(), selectableProviders(), setActiveProvider(), warnedOrphans, getActiveProviderChoice() (+28 more)
+### Community 32 - "activeProvider.ts"
+Cohesion: 0.17
+Nodes (21): activeProviderId(), labelOf(), orphanedChoice(), providerView, registryFor(), selectableProviders(), setActiveProvider(), warnedOrphans (+13 more)
 
 ### Community 33 - "frontend/package.json"
 Cohesion: 0.12
@@ -725,8 +747,8 @@ Cohesion: 0.11
 Nodes (34): Answer, APP_DATA, authHeaders(), balance(), borealImageUrl(), buildBody(), call(), describeVideo() (+26 more)
 
 ### Community 36 - "test_design_system_mode.py"
-Cohesion: 0.05
-Nodes (15): _contrast_ratio(), _derive_dark_palette(), _filter_anti_patterns_for_mode(), _palette_is_dark(), _query_wants_dark(), _relative_luminance(), _resolve_color_mode(), _select_palette_for_mode() (+7 more)
+Cohesion: 0.07
+Nodes (14): _contrast_ratio(), _derive_dark_palette(), _filter_anti_patterns_for_mode(), _palette_is_dark(), _query_wants_dark(), _relative_luminance(), _resolve_color_mode(), _select_palette_for_mode() (+6 more)
 
 ### Community 37 - "Requirement: The Reports section and its period selector on /admin"
 Cohesion: 0.04
@@ -741,12 +763,12 @@ Cohesion: 0.12
 Nodes (7): BM25, detect_domain(), get_cip_brief(), _load_csv(), search(), search_all(), _search_csv()
 
 ### Community 40 - "re"
-Cohesion: 0.05
-Nodes (26): build_cip_prompt(), check_logo_required(), generate_cip_set(), generate_with_nano_banana(), load_env(), load_logo_image(), main(), generate_html() (+18 more)
+Cohesion: 0.11
+Nodes (13): apply_color(), apply_viewbox_size(), extract_svgs(), generate_batch(), generate_icon(), generate_sizes(), load_env(), main() (+5 more)
 
-### Community 41 - "imageProvider.ts"
-Cohesion: 0.04
-Nodes (46): IMAGE_REFERENCE_MODEL, createFalAiImageProvider(), defaultRegistry(), DownloadResult, falResponseSchema, GeneratedImage, ImageCancelResult, ImageFailure (+38 more)
+### Community 41 - "providers.ts"
+Cohesion: 0.05
+Nodes (41): ALIGNMENT_PROVIDER, CappedStage, DECOMPOSITION_REQUIRES_WHITESPACE_PRESERVATION_INSTRUCTION, FINAL_OUTPUT, IMAGE_GENERATION_SIZE, IMAGE_QUEUE_START_WINDOW_SECONDS, IMAGE_REFERENCE_MODEL, loadedSettings (+33 more)
 
 ### Community 42 - "Requirement: The User can rebuild only a scene's clip"
 Cohesion: 0.10
@@ -761,24 +783,24 @@ Cohesion: 0.05
 Nodes (43): Arbitrary Values, Aspect Ratio, Background Colors, Border Color, Border Radius, Border Style, Border Width, Borders (+35 more)
 
 ### Community 45 - "Requirements"
-Cohesion: 0.04
-Nodes (45): Purpose, Requirement: A long script is narrated in parts and stored as one voice-over, Requirement: A missing credential fails without calling the provider, Requirement: A not-retryable failure is reported without altering the script, Requirement: A refused voice request says why in plain words, Requirement: A successful generation yields exactly one MP3, Requirement: A transient failure is classified and handed to the retry policy, Requirement: Each attempt is recorded before its request is sent (+37 more)
+Cohesion: 0.22
+Nodes (8): Purpose, Requirement: A missing credential fails without calling the provider, Requirement: The voice provider is bound to the session, Requirements, Scenario: A later attempt is sent, Scenario: The credential is not configured, Scenario: The first attempt is sent, voice-over-generation Specification
 
 ### Community 46 - "Requirements"
-Cohesion: 0.06
-Nodes (35): chunk-video-generation Specification, Purpose, Requirement: A clip is accepted only if its own file meets the clip rules, Requirement: A stored clip completes the chunk, Requirement: An interrupted clip resumes after a restart, Requirement: Clip generation launches from `image-complete` and uses the image and the `VIDEO` instruction, Requirement: No clip is requested without an available image, Requirement: The video provider is bound to the chunk's video stage (+27 more)
+Cohesion: 0.09
+Nodes (22): chunk-video-generation Specification, Purpose, Requirement: An interrupted clip resumes after a restart, Requirement: Clip generation launches from `image-complete` and uses the image and the `VIDEO` instruction, Requirement: No clip is requested without an available image, Requirement: The video provider is bound to the chunk's video stage, Requirements, Scenario: A bound provider with no adapter (+14 more)
 
 ### Community 47 - "Requirements"
 Cohesion: 0.05
 Nodes (40): clip-duration-request Specification, Purpose, Requirement: A factor exceeding the acceptable limit records a warning, not a failure, Requirement: An interval over the maximum requests the maximum with a warning, Requirement: The requested duration is readable, Requirement: The requested duration is stored with the chunk and never changes, Requirement: The requested duration is the admitted duration needing the smallest speed change, Requirement: The requested duration stays within the admitted range (+32 more)
 
 ### Community 48 - "Requirements"
-Cohesion: 0.05
-Nodes (38): chunk-image-generation Specification, Purpose, Requirement: A status check that fails is not an attempt, Requirement: A successful generation completes the image stage, Requirement: A temporary link is stored locally before the stage succeeds, Requirement: An automatic image retry waits the retry delay, Requirement: An image request is submitted once and followed until it ends, Requirement: Each chunk's image stage progresses independently (+30 more)
+Cohesion: 0.06
+Nodes (35): chunk-image-generation Specification, Purpose, Requirement: A status check that fails is not an attempt, Requirement: A successful generation completes the image stage, Requirement: A temporary link is stored locally before the stage succeeds, Requirement: An image request is submitted once and followed until it ends, Requirement: Each chunk's image stage progresses independently, Requirement: Follow-up addresses are checked before the key is sent (+27 more)
 
 ### Community 49 - "Requirements"
-Cohesion: 0.05
-Nodes (38): Purpose, Requirement: A failed phase carries its cause and retryability, Requirement: A failed phase shows its error and its applicable actions, Requirement: A failed session identifies the phase that failed, Requirement: A retried phase shows its in-progress state, Requirement: Held work is reported per phase, Requirement: The page reflects phase changes without reloading, Requirement: The session page shows one section per phase (+30 more)
+Cohesion: 0.07
+Nodes (28): Purpose, Requirement: A failed phase carries its cause and retryability, Requirement: A failed phase shows its error and its applicable actions, Requirement: A failed session identifies the phase that failed, Requirement: The page reflects phase changes without reloading, Requirement: The session page shows one section per phase, Requirement: The session read lists the four phases in pipeline order, Requirements (+20 more)
 
 ### Community 50 - "Brand Guidelines v1.0"
 Cohesion: 0.05
@@ -796,25 +818,25 @@ Nodes (35): Banner Design (Built-in), Banner: Design Rules, Banner: Quick Size R
 Cohesion: 0.06
 Nodes (35): 1. Visual Communication First, 2. Minimal Text Integration, 3. Expert Craftsmanship, 4. Systematic Patterns, Analog Meditation, Approach, Canvas Boundaries, Canvas Design System (+27 more)
 
-### Community 54 - "script-segmentation.test.ts"
-Cohesion: 0.08
-Nodes (20): SpliceTimestampsInput, alignedResponseSchema, nativeAlignmentSchema, nativeTimestampsSchema, ParseResult, TimestampCharacter, UsabilityResult, withoutWhitespace() (+12 more)
+### Community 54 - "ADDED Requirements"
+Cohesion: 0.07
+Nodes (26): ADDED Requirements, Purpose, Requirement: A brief produces a draft, Requirement: A failing writer is a plain refusal, Requirement: An invalid brief is refused before any provider call, Requirement: The brief and the draft are never logged, Requirement: The form's options come from the backend, Requirement: The start form offers an optional brief and keeps pasting unchanged (+18 more)
 
 ### Community 55 - "Dead Code Detection Methodology"
 Cohesion: 0.06
 Nodes (33): 1. Dynamic Imports, 1. Run Detection Tool, 1. Unused Imports, 2. Framework Magic, 2. Parse and Categorize, 2. Unused Exports, 3. Re-exports for Public API, 3. Unused Variables (+25 more)
 
-### Community 56 - "2026-12-07-show-scene-version/design.md"
-Cohesion: 0.33
-Nodes (5): Decisions, Goals / Non-Goals, Migration Plan, Open Questions, Risks / Trade-offs
+### Community 56 - "StartProjectForm.tsx"
+Cohesion: 0.12
+Nodes (16): ScriptDraft, ScriptDraftBrief, ScriptDraftOptions, Props, ScriptDraftApi, StartProjectForm(), StartProjectValues, SupportedLanguage (+8 more)
 
 ### Community 57 - "spacing"
 Cohesion: 0.06
 Nodes (34): $type, $value, $type, $value, $type, $value, $type, $value (+26 more)
 
 ### Community 58 - "Requirements"
-Cohesion: 0.04
-Nodes (44): app-telemetry Specification, Purpose, Requirement: Consent prompt and settings on the page, Requirement: Dashboards declared in the repository, Requirement: Error reports, Requirement: Error triggers exist only behind an environment variable, Requirement: No catch block loses an error silently, Requirement: Per-signal opt-in consent (+36 more)
+Cohesion: 0.05
+Nodes (39): app-telemetry Specification, Purpose, Requirement: Consent prompt and settings on the page, Requirement: Dashboards declared in the repository, Requirement: Error reports, Requirement: Error triggers exist only behind an environment variable, Requirement: No catch block loses an error silently, Requirement: Per-signal opt-in consent (+31 more)
 
 ### Community 59 - "Requirements"
 Cohesion: 0.06
@@ -840,6 +862,10 @@ Nodes (32): paused-session-display Specification, Purpose, Requirement: A failed
 Cohesion: 0.06
 Nodes (32): Purpose, Requirement: A manual retry opens a new cycle, Requirement: A not-retryable failure fails the stage instance at once, Requirement: A retry resumes at the failed stage instance, Requirement: A transient failure with budget left is retried automatically, Requirement: An exhausted cycle fails the stage instance, Requirement: No mechanism can exceed the budget, Requirement: Pause holds retries (+24 more)
 
+### Community 65 - "settings.ts"
+Cohesion: 0.12
+Nodes (18): describeIssue(), dottedPath(), ACCEPTED_PROVIDERS, deepMerge(), isPlainObject(), JsonObject, loadSettings(), LoadSettingsResult (+10 more)
+
 ### Community 66 - "ADDED Requirements"
 Cohesion: 0.10
 Nodes (19): ADDED Requirements, Requirement: A session records its cast at decomposition, Requirement: An image request describes the characters its instruction names, Requirement: Character descriptions are not logged, Requirement: Sessions without a cast are unchanged, Requirement: The reference image is tied to the main character, Scenario: Cast stored with the scenes, Scenario: Corrected instruction (+11 more)
@@ -849,8 +875,8 @@ Cohesion: 0.06
 Nodes (30): Accessibility, Base System, Best Practices, Clean & Modern, Common Font Pairings, Contrast Requirements, CSS Implementation, Editorial (+22 more)
 
 ### Community 68 - "Requirements"
-Cohesion: 0.06
-Nodes (31): final-video-assembly Specification, Purpose, Requirement: A successful assembly completes the session and makes the video downloadable, Requirement: An assembly failure preserves every successful component, Requirement: Assembly diagnostics are recorded without exposing credentials, Requirement: Assembly does not depend on how the storage folder path is written, Requirement: Assembly launches only when every scene is complete, Requirement: Clips are ordered by ascending scene identifier (+23 more)
+Cohesion: 0.05
+Nodes (43): final-video-assembly Specification, Purpose, Requirement: A successful assembly completes the session and makes the video downloadable, Requirement: An assembly failure preserves every successful component, Requirement: An assembly never delivers a video without its subtitles, Requirement: Assembly diagnostics are recorded without exposing credentials, Requirement: Assembly does not depend on how the storage folder path is written, Requirement: Assembly launches only when every scene is complete (+35 more)
 
 ### Community 69 - "Requirement: Failed images are retried once automatically when the session's scene work goes idle"
 Cohesion: 0.06
@@ -877,7 +903,7 @@ Cohesion: 0.07
 Nodes (28): Alert, Anatomy, Anatomy, Anatomy, Anatomy, Anatomy, Badge, Button (+20 more)
 
 ### Community 75 - "html-token-validator.py"
-Cohesion: 0.12
+Cohesion: 0.13
 Nodes (12): get_context(), is_allowed_exception(), is_allowed_rgba(), is_inside_block(), load_css_variables(), main(), print_result(), print_summary() (+4 more)
 
 ### Community 76 - "shadcn/ui Accessibility Patterns"
@@ -896,13 +922,13 @@ Nodes (28): failed-stage-move Specification, Purpose, Requirement: A move binds 
 Cohesion: 0.07
 Nodes (28): Purpose, Requirement: A consulted session shows only its own data, Requirement: A session can be consulted by its identifier, Requirement: An unknown identifier is reported as not found, Requirement: Locally-only artefacts are not exposed, Requirement: No account or authentication is requested, Requirement: One read serves consultation and resynchronisation, Requirement: Scenes are presented in identifier order (+20 more)
 
-### Community 80 - "Requirement: Every provider-calling stage has a hardcoded cap"
-Cohesion: 0.09
-Nodes (21): provider-request-limit Specification, Purpose, Requirement: Every provider-calling stage has a hardcoded cap, Requirement: No more than the cap is sent at once, across all sessions, Requirement: Waiting requests are sent first come, first served, Requirement: Waiting work is never shown as failed, Requirements, Scenario: A due retry waits its turn (+13 more)
+### Community 80 - "5b. Voice-over (`voice_overs` table) and stage attempts (`stage_attempts` table) — `generate-voice-over`, JOS-136, migration 4"
+Cohesion: 0.07
+Nodes (28): scheduled(), 5b. Voice-over (`voice_overs` table) and stage attempts (`stage_attempts` table) — `generate-voice-over`, JOS-136, migration 4, provider-request-limit Specification, Purpose, Requirement: Every provider-calling stage has a hardcoded cap, Requirement: No more than the cap is sent at once, across all sessions, Requirement: Waiting is neither a failed attempt nor execution time, Requirement: Waiting requests are sent first come, first served (+20 more)
 
-### Community 81 - "test_relevance_evaluator.py"
-Cohesion: 0.12
-Nodes (3): TestFixtureValidation, TestMetricMath, TestThresholdGate
+### Community 81 - "TestWebStackFreshness"
+Cohesion: 0.05
+Nodes (7): _rows(), TestNativeDesktopStackFreshness, TestFixtureValidation, TestMetricMath, TestThresholdGate, _rows(), TestWebStackFreshness
 
 ### Community 82 - "Requirements"
 Cohesion: 0.07
@@ -937,8 +963,8 @@ Cohesion: 0.06
 Nodes (30): Purpose, Requirement: Each scene's pause is derived from locked data, Requirement: Pause edits are stored per scene and reset to the original, Requirement: Rebuilding applies the edits in a new final-video version, Requirement: The pause range keeps the scene's clip within the speed-factor limit, Requirement: The session read and the page expose the dial, Requirements, Scenario: A comfortable scene (+22 more)
 
 ### Community 90 - "Requirements"
-Cohesion: 0.12
-Nodes (15): Purpose, Requirement: Nothing is overwritten, Requirement: The page offers a clip-only rebuild, Requirement: The User can rebuild a generated scene, Requirements, Scenario: A complete scene with a typo in its image, Scenario: A rebuild that fails, Scenario: A scene without a clip (+7 more)
+Cohesion: 0.10
+Nodes (20): Purpose, Requirement: A rebuild is refused when it would interrupt work or the scene has nothing to rebuild, Requirement: Nothing is overwritten, Requirement: The page offers a clip-only rebuild, Requirement: The User can rebuild a generated scene, Requirements, Scenario: A complete scene with a typo in its image, Scenario: A rebuild that fails (+12 more)
 
 ### Community 91 - "Requirement: Each phase reports provider and attempts of its session-level stages"
 Cohesion: 0.09
@@ -948,9 +974,9 @@ Nodes (21): Purpose, Requirement: Diagnostics expose no credentials or confident
 Cohesion: 0.06
 Nodes (32): Purpose, Requirement: Actions have three visual weights, Requirement: Layout adapts to the window width, Requirement: Motion respects user preferences, Requirement: Native dropdowns keep their behaviour with a drawn arrow, Requirement: One documented visual design token set, Requirement: Status is never color-only, Requirement: Styling does not regress the accessibility contract (+24 more)
 
-### Community 93 - "visualInstructions.ts"
-Cohesion: 0.05
-Nodes (47): resolveBoundAdapter(), createElevenLabsAlignmentProvider(), ANSWER_SCHEMA, createAnthropicVisualInstructionGenerator(), readStream(), StreamOutcome, phaseTimeoutMs(), stageApiKey() (+39 more)
+### Community 93 - "anthropicVisualInstructions.ts"
+Cohesion: 0.07
+Nodes (26): createElevenLabsAlignmentProvider(), ANSWER_SCHEMA, createAnthropicVisualInstructionGenerator(), readStream(), StreamOutcome, phaseTimeoutMs(), classifyHttpStatus(), createOpenAiVisualInstructionGenerator() (+18 more)
 
 ### Community 94 - "Asset Approval Checklist"
 Cohesion: 0.08
@@ -973,8 +999,8 @@ Cohesion: 0.13
 Nodes (15): dependencies, fastify, @fastify/cors, @fastify/swagger, @fastify/swagger-ui, fastify-type-provider-zod, @opentelemetry/api, @opentelemetry/api-logs (+7 more)
 
 ### Community 99 - "error-reporting.test.tsx"
-Cohesion: 0.17
-Nodes (7): Coding Standards, reportFrontendError(), ErrorBoundary, ErrorBoundaryProps, installGlobalErrorReporting(), FrontendErrorKind, Call
+Cohesion: 0.16
+Nodes (8): Coding Standards, reportFrontendError(), ErrorBoundary, ErrorBoundaryProps, installGlobalErrorReporting(), FrontendErrorKind, Call, react-dom
 
 ### Community 100 - "Color Palette Management"
 Cohesion: 0.08
@@ -993,8 +1019,8 @@ Cohesion: 0.08
 Nodes (24): Accessibility Patterns, Alternative: Tailwind-Only Setup, Best Practices, Common Patterns, Component Layer: shadcn/ui, Component Library Guide, Component + Styling Setup, Core Stack (+16 more)
 
 ### Community 104 - "PRD — Vid4You"
-Cohesion: 0.05
-Nodes (42): 10.1 Automatic retries, 10.2 Manual retries, 10.3 Allowed edits, 10. Failures, retries and corrections, 11.1 Timestamps and fallback mechanism, 11.2 Provider binding and change, 11.3 Recorded providers and parameter values (JOS-165), 11.4 Administrator reports (JOS-175) (+34 more)
+Cohesion: 0.06
+Nodes (31): 11.1 Timestamps and fallback mechanism, 11.2 Provider binding and change, 11.3 Recorded providers and parameter values (JOS-165), 11.4 Administrator reports (JOS-175), 11.5 Visual style setting (`/admin`, JOS-201), 11. Providers and operation, 12.1 Project preservation, 12.2 Files (+23 more)
 
 ### Community 105 - "Requirement: The script, title and language cannot be modified after registration"
 Cohesion: 0.08
@@ -1065,12 +1091,12 @@ Cohesion: 0.09
 Nodes (22): provider-connection-test Specification, Purpose, Requirement: A charged check is disclosed and confirmed before it is sent, Requirement: A configured connector is checked with its own check step, Requirement: A test never reveals the key and never changes the profile, Requirement: Testing requires the Administrator password, Requirement: The Administrator can test a saved profile's connection, Requirements (+14 more)
 
 ### Community 122 - "telemetry/index.ts"
-Cohesion: 0.13
-Nodes (27): reportProviderRequest(), reportStageAttempt(), telemetryProviderOf(), TelemetrySettings, BilledUnit, ErrorLog, Exporters, getConsent() (+19 more)
+Cohesion: 0.12
+Nodes (29): reportProviderRequest(), reportStageAttempt(), telemetryProviderOf(), TelemetrySettings, BilledUnit, ErrorLog, Exporters, getConsent() (+21 more)
 
-### Community 123 - "ADR 0011 — Every per-adapter-type table is keyed by the adapter type (JOS-262)"
-Cohesion: 0.40
-Nodes (4): ADR 0011 — Every per-adapter-type table is keyed by the adapter type (JOS-262), Consequences, Context, Decision
+### Community 123 - "telemetry.test.ts"
+Cohesion: 0.09
+Nodes (17): flushTelemetry(), setTelemetryLogger(), PROVIDER_OUTCOME_MODES, STAGE_ATTEMPT_OUTCOMES, exportedErrorRecords(), telemetryUnits(), counter(), points() (+9 more)
 
 ### Community 124 - "Requirements"
 Cohesion: 0.11
@@ -1089,8 +1115,8 @@ Cohesion: 0.11
 Nodes (18): ADDED Requirements, MODIFIED Requirements, Requirement: At most one scene's details are open, Requirement: Scene details show the available results, Requirement: The scene card plays a stored clip with Play, Pause and Stop, Scenario: A clip that cannot be played, Scenario: A live update leaves the open scene alone, Scenario: Clip arrives while the page is open (+10 more)
 
 ### Community 128 - "narrationTakeFit.ts"
-Cohesion: 0.14
-Nodes (19): baseSpan(), buildSpliceFilter(), fitSpeed(), FittingPlan, fixed(), isWhitespace(), MAX_TAKE_SPEED_CHANGE, partOf() (+11 more)
+Cohesion: 0.08
+Nodes (30): baseSpan(), buildSpliceFilter(), fitSpeed(), FittingPlan, fixed(), isWhitespace(), MAX_TAKE_SPEED_CHANGE, partOf() (+22 more)
 
 ### Community 129 - "Requirement: Every released slot has a matching slot that was taken"
 Cohesion: 0.10
@@ -1141,12 +1167,12 @@ Cohesion: 0.11
 Nodes (18): Authentication State Reuse, Clear sessionStorage, Common Patterns, Delete Database, Delete Single Item, Get Single Value, IndexedDB, List All sessionStorage Items (+10 more)
 
 ### Community 142 - "fetch"
-Cohesion: 0.09
-Nodes (17): RecordingStorage, ALLOWED_ATTRIBUTE_KEYS, ALLOWED, Env, fetch(), PATHS, readCapped(), refuse() (+9 more)
+Cohesion: 0.18
+Nodes (12): putBodies(), ALLOWED_ATTRIBUTE_KEYS, ALLOWED, Env, fetch(), PATHS, readCapped(), refuse() (+4 more)
 
 ### Community 143 - "useLiveSession.test.tsx"
-Cohesion: 0.16
-Nodes (10): Dependence on stand-ins — closed, Dependence on stand-ins — closed, eventsUrl(), fetchSnapshot(), LiveUpdatesLogEntry, record(), useLiveSession(), Window (+2 more)
+Cohesion: 0.18
+Nodes (8): eventsUrl(), fetchSnapshot(), LiveUpdatesLogEntry, record(), useLiveSession(), Window, SessionSnapshot, FakeEventSource
 
 ### Community 144 - "Asset Organization Guide"
 Cohesion: 0.11
@@ -1161,16 +1187,16 @@ Cohesion: 0.11
 Nodes (18): 1. Wordmark (Logotype), 2. Lettermark (Monogram), 3. Pictorial Mark (Brand Mark), 4. Abstract Mark, 5. Mascot, 6. Emblem, 7. Combination Mark, Aesthetic Styles (+10 more)
 
 ### Community 147 - "scenePause.ts"
-Cohesion: 0.16
-Nodes (16): NarrationEdit, applyPauseEdits(), derivePauses(), isAllowedPause(), isWhitespace(), locateFragment(), PAUSE_CAP_SECONDS, PAUSE_FLOOR_SECONDS (+8 more)
+Cohesion: 0.09
+Nodes (37): buildAssemblySubtitles(), NarrationEdit, SPEED_FACTOR_LIMIT, currentNarration(), getScenePauseEdits(), findIntervalPartitionProblem(), loadSessionNarration(), applyPauseEdits() (+29 more)
 
 ### Community 148 - "gray"
 Cohesion: 0.11
 Nodes (19): $type, $value, $type, $value, $type, $value, $type, $value (+11 more)
 
 ### Community 149 - "retryScheduler.ts"
-Cohesion: 0.09
-Nodes (30): scheduleStageAttempt(), armScheduledAttempt(), AttemptSender, dispatching, hasScheduledAttempt(), rebuildScheduler(), registerAttemptSender(), registerSlotKeyResolver() (+22 more)
+Cohesion: 0.13
+Nodes (19): getScheduledAttempts(), rowToStageAttempt(), armScheduledAttempt(), AttemptSender, dispatching, hasScheduledAttempt(), rebuildScheduler(), registerAttemptSender() (+11 more)
 
 ### Community 150 - "color"
 Cohesion: 0.11
@@ -1196,9 +1222,9 @@ Nodes (18): Purpose, Requirement: Documented local scan, Requirement: Pinned and
 Cohesion: 0.11
 Nodes (18): Purpose, Requirement: Critical alert when a provider stops responding, Requirement: The alert is emailed through a named contact point, Requirement: The alert rule is declared in the repository, Requirement: The unresponsive outcome is verified before release, Requirements, Scenario: Alert reaches the Developer, Scenario: Below the threshold (+10 more)
 
-### Community 156 - "fetch-background.py"
-Cohesion: 0.16
-Nodes (9): generate_css_for_background(), get_background_image(), get_curated_images(), get_overlay_css(), get_pexels_search_url(), load_backgrounds_config(), load_brand_colors(), main() (+1 more)
+### Community 156 - "csv"
+Cohesion: 0.06
+Nodes (14): generate_css_for_background(), get_background_image(), get_curated_images(), get_overlay_css(), get_pexels_search_url(), load_backgrounds_config(), load_brand_colors(), main() (+6 more)
 
 ### Community 157 - "Brand Consistency Checklist"
 Cohesion: 0.11
@@ -1213,8 +1239,8 @@ Cohesion: 0.11
 Nodes (17): Accent, Applying Semantic Tokens, Background & Foreground, Border & Ring, Color Semantics, Dark Mode Overrides, Destructive, Interactive States (+9 more)
 
 ### Community 160 - "ref_vitest"
-Cohesion: 0.05
-Nodes (61): DB_PATH, getTelemetrySettings(), saveTelemetryConsent(), allowedOrigins(), hostname(), LOOPBACK_HOSTS, registerOriginPolicy(), SEEDED_PROFILES (+53 more)
+Cohesion: 0.02
+Nodes (138): AdminDenialReason, defaultReader(), denialFor(), readAdminPassword(), registerAdminGate(), requireAdministrator(), resetAdminPasswordReader(), sameSecret() (+130 more)
 
 ### Community 161 - "Requirements"
 Cohesion: 0.11
@@ -1236,9 +1262,9 @@ Nodes (17): Purpose, Requirement: A scene's successful clip can be downloaded as
 Cohesion: 0.11
 Nodes (17): Purpose, Requirement: A clip past its limit keeps its one provider task, Requirement: Voice and decomposition requests are given 600 seconds and clip requests 1200 seconds, Requirements, Scenario: A 14-second clip, Scenario: A clip that exceeds the limit, Scenario: A clip that takes about six minutes, Scenario: A decomposition of a full-size script (+9 more)
 
-### Community 166 - "Requirement: The decomposition request carries the run's style as separate creative direction"
-Cohesion: 0.11
-Nodes (17): Purpose, Requirement: A session snapshots the visual style when it is created, Requirement: The decomposition request carries the run's style as separate creative direction, Requirement: The pipeline contract wins over the style text, Requirement: The style text is not logged, Requirements, Scenario: Empty style sends only the contract, Scenario: Existing database migrated (+9 more)
+### Community 166 - "Requirements"
+Cohesion: 0.15
+Nodes (12): Purpose, Requirement: A session snapshots the visual style when it is created, Requirement: The pipeline contract wins over the style text, Requirement: The style text is not logged, Requirements, Scenario: Existing database migrated, Scenario: Later edits do not reach existing sessions, Scenario: Length logged (+4 more)
 
 ### Community 167 - "Tracing"
 Cohesion: 0.12
@@ -1249,16 +1275,16 @@ Cohesion: 0.12
 Nodes (16): Documentation Variants to Test, Expected Results, Next Steps, NULL (Baseline - no skills doc), Scenario 1: Time Pressure + Confidence, Scenario 2: Sunk Cost + Works Already, Scenario 3: Authority + Speed Bias, Scenario 4: Familiarity + Efficiency (+8 more)
 
 ### Community 169 - "transient"
-Cohesion: 0.07
-Nodes (37): Goal, Output format, Rules, transient(), success(), Alert: provider stopped responding, Grafana dashboards, Import (+29 more)
+Cohesion: 0.09
+Nodes (30): Goal, Output format, Rules, transient(), success(), Alert: provider stopped responding, Grafana dashboards, Import (+22 more)
 
-### Community 170 - "backend/src/types.ts"
-Cohesion: 0.03
-Nodes (68): intervalDurationSeconds(), requestedClipDuration, AssemblyProgress, ClipDurationValues, ProviderRequestDbRow, RegisteredSceneInput, SceneRow, findIntervalPartitionProblem() (+60 more)
+### Community 170 - "session-end-to-end.test.ts"
+Cohesion: 0.08
+Nodes (23): events, resetVideoPollIntervalMs(), setVideoPollIntervalMs(), STUB_VIDEO_PROVIDER_NAME, VideoGenerationResult, BODY, BOOT, clipInFlight() (+15 more)
 
-### Community 171 - "narration-redo.test.tsx"
-Cohesion: 0.15
-Nodes (23): createNarrationTake(), discardNarrationTake(), keepNarrationTake(), narrationTakeHandlersFor(), quoteNarrationTake(), resolveResultUrl(), NarrationRedoForm(), pauseResetSentence() (+15 more)
+### Community 171 - "SceneRow.tsx"
+Cohesion: 0.05
+Nodes (68): createNarrationTake(), discardNarrationTake(), keepNarrationTake(), narrationTakeHandlersFor(), quoteNarrationTake(), resolveResultUrl(), BuildProgress(), FinalVideoDownload() (+60 more)
 
 ### Community 172 - "Tracing"
 Cohesion: 0.12
@@ -1292,13 +1318,13 @@ Nodes (15): 1. Authority, 2. Commitment, 3. Scarcity, 4. Social Proof, 5. Unity,
 Cohesion: 0.12
 Nodes (15): Code Examples, Common Rationalizations for Skipping Testing, Directory Structure, Discovery Workflow, Flowchart Usage, Overview, Skill Creation Checklist (TDD Adapted), SKILL.md Structure (+7 more)
 
-### Community 180 - "react"
+### Community 180 - "@testing-library/react"
 Cohesion: 0.04
-Nodes (64): Architecture: The Live-Update Seam, Deployment, Development Workflow, Frontend Project Standards and Best Practices, Not Yet Decided, Overview, Project Structure, Screen Inventory (+56 more)
+Nodes (47): API_BASE, getFailedStages(), moveFailedStage(), MoveRefusalReason, AdminTools(), choose(), handleKeyDown(), tabFromHash() (+39 more)
 
-### Community 181 - "ref_node_fs"
-Cohesion: 0.03
-Nodes (90): Fatal, main(), sleep(), until(), createAssemblyProgress(), AssemblyClip, AssemblyInput, AssemblyResult (+82 more)
+### Community 181 - "ref_node_child_process"
+Cohesion: 0.11
+Nodes (16): checkClip(), ClipCheckOutcome, ClipMeasure, execFileAsync, judgeClip(), parseProbe(), resetClipCheck(), good (+8 more)
 
 ### Community 182 - "compilerOptions"
 Cohesion: 0.12
@@ -1312,13 +1338,13 @@ Nodes (15): 22 Art Direction Styles, Banner Sizes & Art Direction Styles Referen
 Cohesion: 0.12
 Nodes (15): 22 Art Direction Styles, Banner Sizes & Art Direction Styles Reference, Complete Banner Sizes, CTA Rules, Design Principles, Pinterest Research Queries, Print, Print Specs (+7 more)
 
-### Community 185 - "sessionStateMachine.ts"
+### Community 185 - "completeStageAttempt"
 Cohesion: 0.12
-Nodes (21): claimScheduledAttempt(), DerivedSessionState, ALLOWED_SESSION_TRANSITIONS, assertSessionTransition(), canTransitionSession(), InvalidSessionTransitionError, RetryStateInput, retryStateOf() (+13 more)
+Nodes (25): completeStageAttempt(), setRunFailure(), settleInterruptedDecompositionAttempts(), DerivedSessionState, recordFailure(), ALLOWED_SESSION_TRANSITIONS, assertSessionTransition(), canTransitionSession() (+17 more)
 
 ### Community 186 - "updateCheck.ts"
 Cohesion: 0.16
-Nodes (13): BUILD, BuildChannel, BuildConfig, readBuildConfig(), checkForUpdate(), FetchLike, getUpdateResult(), GithubRelease (+5 more)
+Nodes (14): BUILD, BuildChannel, BuildConfig, readBuildConfig(), checkForUpdate(), FetchLike, getUpdateResult(), GithubRelease (+6 more)
 
 ### Community 187 - "Requirement: An active-provider change is logged"
 Cohesion: 0.12
@@ -1340,9 +1366,9 @@ Nodes (15): Purpose, Requirement: Abuse limits, Requirement: Backend token stays
 Cohesion: 0.13
 Nodes (15): Attaching screenshots and videos to pull requests, Browser Automation with playwright-cli, Browser Sessions, Example: Debugging with DevTools, Example: Form submission, Example: Interactive session, Example: Multi-tab workflow, Installation (+7 more)
 
-### Community 192 - "sessionTimingReport.ts"
-Cohesion: 0.12
-Nodes (21): AttemptRow, buildTimingReport(), cell(), ClipRow, formatMarkdown(), loadTimingReport(), SCENE_OUTCOMES, SceneRequest (+13 more)
+### Community 192 - "packaging/build.ts"
+Cohesion: 0.07
+Nodes (39): assertHostCanBuild(), BACKEND_DIR, BuildDependencies, BuildOptions, buildTarget(), bundleBackend(), embeddedAssets(), listFiles() (+31 more)
 
 ### Community 193 - "ADDED Requirements"
 Cohesion: 0.18
@@ -1369,8 +1395,8 @@ Cohesion: 0.13
 Nodes (14): AIDA (Attention-Interest-Desire-Action), Before-After-Bridge, Contrast Patterns, Copywriting Formulas, Core Formulas, Cost of Inaction, FAB (Features-Advantages-Benefits), Formula-to-Slide Mapping (+6 more)
 
 ### Community 200 - "ADR 0005 — Video and audio assembly tooling"
-Cohesion: 0.13
-Nodes (15): ADR 0005 — Video and audio assembly tooling, Amendment to Decision 4b — 2026-10-15 (adjust-scene-pause, JOS-190), Consequences, Context, Cost (feeds US-22), Decision, Decision 1 — Retime video only; never touch the voice-over, Decision 2 — Discard each clip's audio at the input stage (+7 more)
+Cohesion: 0.15
+Nodes (13): ADR 0005 — Video and audio assembly tooling, Consequences, Context, Cost (feeds US-22), Decision, Decision 1 — Retime video only; never touch the voice-over, Decision 2 — Discard each clip's audio at the input stage, Decision 3 — Normalise every clip before concatenating (+5 more)
 
 ### Community 201 - "Requirements"
 Cohesion: 0.13
@@ -1384,9 +1410,9 @@ Nodes (14): provider-changes-report Specification, Purpose, Requirement: Provide
 Cohesion: 0.14
 Nodes (13): Add/Remove Scenarios, Command Patterns (Reference), Red Flags, Scenario A - New skill added in ai-specs, Scenario B - Skill removed from ai-specs, Scope and Safety Rules, Step 1 - Build inventories, Step 2 - Compute sync plan (+5 more)
 
-### Community 204 - "packaging/build.ts"
-Cohesion: 0.16
-Nodes (18): assertHostCanBuild(), BACKEND_DIR, BuildDependencies, BuildOptions, buildTarget(), bundleBackend(), embeddedAssets(), listFiles() (+10 more)
+### Community 204 - "failedStageFixtures.ts"
+Cohesion: 0.13
+Nodes (13): admin, adapters, bindSessionStage(), COLUMN, failDecomposition(), failImage(), failVideo(), failVoice() (+5 more)
 
 ### Community 205 - "Banner Design - Multi-Format Creative Banner System"
 Cohesion: 0.14
@@ -1425,16 +1451,16 @@ Cohesion: 0.12
 Nodes (16): MODIFIED Requirements, Requirement: Each scene's pause is derived from locked data, Requirement: Rebuilding applies the edits in a new final-video version, Scenario: A failed rebuild, Scenario: A kept narration take makes the final video stale, Scenario: A kept take resets the redone scenes' pause edits, Scenario: A narration take is waiting for review, Scenario: A pause between two scenes (+8 more)
 
 ### Community 214 - "video"
-Cohesion: 0.08
-Nodes (28): video(), ADR 0005 — Provider selection and hardcoded operating parameters, Consequences, Context, Decision, Decision 1 — Video provider capability and derived duration bounds, Decision 2 — Voice/alignment timestamp mechanism (§11.1), Decision 3 — Reasoning/decomposition fidelity requires an explicit prompt instruction (+20 more)
+Cohesion: 0.12
+Nodes (19): video(), Scenario: Provider that cannot be reached is unresponsive, Requirement: Clip failures belong to the video stage, Scenario: A transient failure retries the clip, not the image, Scenario: Exhausted retries fail the video stage, Scenario: Manual retry of a clip failure is refused for now, Scenario: The image stage's attempts do not use up the clip's budget, Requirement: A failed scene shows its error, affected stage and only the actions for that stage (+11 more)
 
 ### Community 215 - ".render"
-Cohesion: 0.16
-Nodes (12): ADR 0012 — How errors reach the telemetry (JOS-245), Consequences, Context, Decision, Requirement: Frontend error reports are accepted, capped and rate-limited, Scenario: A loop is rate-limited, Scenario: A report is accepted, Scenario: An oversized message is rejected (+4 more)
+Cohesion: 0.09
+Nodes (22): ADR 0012 — How errors reach the telemetry (JOS-245), Consequences, Context, Decision, Requirement: Frontend error reports are accepted, capped and rate-limited, Scenario: A loop is rate-limited, Scenario: A report is accepted, Scenario: An oversized message is rejected (+14 more)
 
 ### Community 216 - "backend/package.json"
-Cohesion: 0.08
-Nodes (23): description, eslint, @eslint/js, @types/node, typescript, typescript-eslint, vitest, @vitest/coverage-v8 (+15 more)
+Cohesion: 0.09
+Nodes (21): description, eslint, @eslint/js, @types/node, typescript, typescript-eslint, vitest, @vitest/coverage-v8 (+13 more)
 
 ### Community 217 - "compilerOptions"
 Cohesion: 0.14
@@ -1449,8 +1475,8 @@ Cohesion: 0.14
 Nodes (13): Purpose, Requirement: Launch-time check for a newer build on the app's channel, Requirement: Update banner on the page, Requirements, Scenario: A pre-release does not reach production builds, Scenario: A release candidate learns about the final release, Scenario: A release candidate learns about the next candidate, Scenario: Already up to date (+5 more)
 
 ### Community 220 - ".agents/skills/playwright-cli/SKILL.md"
-Cohesion: 0.21
-Nodes (4): Examples, Inspecting Element Attributes, Debugging Playwright Tests, Running Playwright Tests
+Cohesion: 0.14
+Nodes (9): Examples, Inspecting Element Attributes, Debugging Playwright Tests, Running Playwright Tests, Attaching Screenshots and Videos to Pull Requests, From a local session, From CI, Limits (+1 more)
 
 ### Community 221 - "Running Custom Playwright Code"
 Cohesion: 0.15
@@ -1472,13 +1498,13 @@ Nodes (12): 1. Skill gap and concept summary, 2. Alternatives to the solution, 3
 Cohesion: 0.15
 Nodes (12): API demo requirements, Browser MCP requirements, Completion contract, Inputs, Output format, show-spec-working Skill, Step 1.1 - Anti-report guardrail, Step 1 - Resolve target spec and scope (+4 more)
 
-### Community 226 - "mediaToolsCheck.ts"
-Cohesion: 0.08
-Nodes (27): classifyToolStartFailure(), ToolStartFailure, check(), checkMediaTools(), describeToolProblem(), execFileAsync, getMediaToolsCheck(), MediaTool (+19 more)
+### Community 226 - "check"
+Cohesion: 0.15
+Nodes (12): check(), ADR 0009 — Admin-configured video connector (JOS-219), Alternatives considered, Consequences, Context, Decision, MiniMax: H3, called directly, RunningHub: MiniMax Hailuo H3 (+4 more)
 
-### Community 227 - "2026-11-24-normalize-voice-over-numbers/design.md"
-Cohesion: 0.40
-Nodes (4): Context, Decisions, Goals / Non-Goals, Risks / Trade-offs
+### Community 227 - "narrationTakeAudio.ts"
+Cohesion: 0.19
+Nodes (17): FFMPEG, NarrationTakeAudioTools, decodedShape(), matchGain(), MAX_TAKE_GAIN_DB, measureSpeech(), parseDb(), PREVIEW_CONTEXT_SECONDS (+9 more)
 
 ### Community 228 - "update.md"
 Cohesion: 0.15
@@ -1497,8 +1523,8 @@ Cohesion: 0.15
 Nodes (12): component, $type, $value, dark, semantic, $schema, $type, $value (+4 more)
 
 ### Community 232 - ".claude/skills/playwright-cli/SKILL.md"
-Cohesion: 0.21
-Nodes (4): Examples, Inspecting Element Attributes, Debugging Playwright Tests, Running Playwright Tests
+Cohesion: 0.14
+Nodes (9): Examples, Inspecting Element Attributes, Debugging Playwright Tests, Running Playwright Tests, Attaching Screenshots and Videos to Pull Requests, From a local session, From CI, Limits (+1 more)
 
 ### Community 233 - "Running Custom Playwright Code"
 Cohesion: 0.15
@@ -1506,7 +1532,7 @@ Nodes (13): Clipboard, Complex Workflows, Error Handling, File Downloads, Frames
 
 ### Community 234 - "providerTypes.ts"
 Cohesion: 0.04
-Nodes (74): adminDeniedSchema, failedStageSchema, moveBodySchema, stageEnum, validationErrorSchema, describeIssue(), dottedPath(), SETTINGS (+66 more)
+Nodes (60): connectionCheckSchema, fieldSchema, notFoundSchema, problemSchema, problemsSchema, profileViewSchema, testResultSchema, validationErrorSchema (+52 more)
 
 ### Community 235 - "Run it"
 Cohesion: 0.15
@@ -1532,9 +1558,9 @@ Nodes (12): Commands, Core, DevTools, Emulation, Keyboard, Mouse, Navigation, Ne
 Cohesion: 0.17
 Nodes (12): Advanced: Skills with executable code, [Analysis Title], Anti-patterns to avoid, Avoid offering too many options, Avoid Windows-style paths, Conditional workflow pattern, Examples pattern, Executive summary (+4 more)
 
-### Community 243 - "move-failed-stage-retry.test.ts"
-Cohesion: 0.05
-Nodes (60): activeProviderId(), registerFailedStageRoutes(), bindAlignmentProvider(), clearRunFailure(), countScenesForRun(), getNarrationTimestamps(), getVoiceOver(), inTransaction() (+52 more)
+### Community 243 - "decompositionPhase.ts"
+Cohesion: 0.02
+Nodes (158): installSmokeStubs(), resolveBoundAdapter(), AlignmentProvider, AlignmentResult, bindAlignmentProvider(), bindDecompositionProvider(), getVoiceOver(), resolveArtefactPath() (+150 more)
 
 ### Community 244 - "Primitive Tokens"
 Cohesion: 0.17
@@ -1548,21 +1574,21 @@ Nodes (11): extensions, formatReport(), fs, getFiles(), main(), parseArgs(), pat
 Cohesion: 0.20
 Nodes (12): $type, $value, bg, bg, padding, shadow, card, bg (+4 more)
 
-### Community 247 - "voiceTimeoutFixtures.ts"
-Cohesion: 0.26
-Nodes (18): sweepTimedOutAttempts(), VoiceSynthesisResult, exhaustCycle(), outcomes(), startAndTimeOut(), outcomes(), after(), createGatedVoiceProvider() (+10 more)
+### Community 247 - "narration-handoff-voice.test.ts"
+Cohesion: 0.22
+Nodes (21): startAttemptTimeoutWatcher(), sweepTimedOutAttempts(), releaseAttempt(), exhaustCycle(), outcomes(), startAndTimeOut(), decompositionAttempts(), stateOf() (+13 more)
 
 ### Community 248 - "Commands"
 Cohesion: 0.17
 Nodes (12): Commands, Core, DevTools, Emulation, Keyboard, Mouse, Navigation, Network (+4 more)
 
 ### Community 249 - "workflowServer.ts"
-Cohesion: 0.26
-Nodes (11): Snapshot, Snapshot, ALL_STUBS_SUCCEEDING, BACKEND_DIR, DEVELOPER_DATA_DIR, folderFingerprint(), startWorkflowServer(), waitFor() (+3 more)
+Cohesion: 0.17
+Nodes (14): LogLine, triggerEveryErrorClass(), startFakeOtlpReceiver(), Snapshot, Snapshot, ALL_STUBS_SUCCEEDING, BACKEND_DIR, DEVELOPER_DATA_DIR (+6 more)
 
 ### Community 250 - "Backend Project Standards and Best Practices"
-Cohesion: 0.11
-Nodes (18): API and OpenAPI Conventions, Backend Project Standards and Best Practices, Coding Standards, Development Workflow, End-to-End Testing, Error Handling, Live Updates, Manual Endpoint Testing (+10 more)
+Cohesion: 0.10
+Nodes (20): ProviderOutcome, API and OpenAPI Conventions, Backend Project Standards and Best Practices, Coding Standards, Development Workflow, End-to-End Testing, Error Handling, Live Updates (+12 more)
 
 ### Community 251 - "Copilot instructions for Vid4You"
 Cohesion: 0.17
@@ -1696,9 +1722,9 @@ Nodes (10): 1. Use Descriptive Filenames, 2. Record entire hero scripts., 3. Att
 Cohesion: 0.20
 Nodes (9): Common Structures, Duarte Sparkline Pattern, Matching Strategy to Context, Product Demo (6 slides), Sales Pitch (9 slides), Search Commands, Slide Strategies, Strategy Selection (+1 more)
 
-### Community 284 - "ref_node_crypto"
-Cohesion: 0.03
-Nodes (107): AssemblyTool, holders, limits, queues, isReadableMp4(), launchHeldWork(), events, getAssemblyTool() (+99 more)
+### Community 284 - "getRun"
+Cohesion: 0.02
+Nodes (214): requestedClipDuration, AssemblyProgress, AssemblyRetryRefusal, AssemblyRetryResult, retryAssembly(), AssemblyClip, AssemblyInput, AssemblyResult (+206 more)
 
 ### Community 285 - "ADR 0002 — Persistence for sessions and project files"
 Cohesion: 0.20
@@ -1709,12 +1735,12 @@ Cohesion: 0.20
 Nodes (9): ADR 0007 — Distribution: a local packaged application (JOS-194), Build (JOS-205), Consequences, Context, Cost, Decision, Evidence (proof of concept on macOS, 2026-10-13), Options evaluated (+1 more)
 
 ### Community 287 - "base-standards.md"
-Cohesion: 0.11
+Cohesion: 0.12
 Nodes (14): 1. Core Principles, 2. Language Standards, 3. Specific standards, 4. Project Skills, 5. Planning Model Requirement, 6. Symlink Integrity and Multi-Agent Portability, 7. Mandatory OpenSpec Artifact Updates for Post-Apply Changes, graphify (+6 more)
 
 ### Community 288 - "stageAttemptRecorder.ts"
-Cohesion: 0.10
-Nodes (31): PER_PHASE_MAX_TIME_SECONDS, stageInstanceKeyOf(), timeOutAttempt(), hasPendingRetry(), hasPendingSessionAttempt(), attemptDeadline(), hasExpired(), LIMIT_KEY (+23 more)
+Cohesion: 0.08
+Nodes (40): MAX_ATTEMPTS_PER_CYCLE, claimScheduledAttempt(), getStageAttempt(), ClassifiedOutcome, decideRetry(), RetryDecision, RetryDelayConfig, retryDelaySeconds() (+32 more)
 
 ### Community 289 - "Requirement: Releases come from version tags on main"
 Cohesion: 0.20
@@ -1780,17 +1806,17 @@ Nodes (8): Advanced Mocking with run-code, CLI Route Commands, Conditional Respo
 Cohesion: 0.25
 Nodes (8): Advanced: Multiple Operations, Clear All localStorage, Delete Single Item, Get Single Value, List All localStorage Items, Local Storage, Set JSON Value, Set Value
 
-### Community 305 - "decompositionPhase.ts"
-Cohesion: 0.15
-Nodes (21): bindDecompositionProvider(), getDecompositionDependencies(), bindReasoningProviderFor(), closeAttempt(), DECOMPOSITION_ATTEMPT_PROVIDER, DecompositionLogger, DecompositionPhaseResult, divideStoredTimestamps() (+13 more)
+### Community 305 - "backend/src/stageDiagnostics.ts"
+Cohesion: 0.09
+Nodes (26): DECOMPOSITION_PROVIDER, IMAGE_PROVIDER, REASONING_PROVIDER_ID, DECOMPOSITION_ATTEMPT_PROVIDER, alreadyLogged, describeProvider(), DiagnosticStage, diagnosticStageOf() (+18 more)
 
 ### Community 306 - "ADDED Requirements"
 Cohesion: 0.09
 Nodes (21): ADDED Requirements, anthropic-reasoning-provider Specification, Purpose, Requirement: A project keeps the provider it was bound to, Requirement: Anthropic is an adapter type of the reasoning stage, Requirement: Decomposition with Anthropic sends the same instructions and returns the same output, Requirement: Failures are classified like the other reasoning provider, Requirement: The connection test checks the key and the model without charge (+13 more)
 
-### Community 307 - "imageOutputCheck.ts"
-Cohesion: 0.31
-Nodes (6): isStandaloneMarker(), isStartOfFrameMarker(), PNG_SIGNATURE, readImageDimensions(), readJpegDimensions(), sniffImageExtension()
+### Community 307 - "phase-instants.test.ts"
+Cohesion: 0.13
+Nodes (15): getPhaseInstants(), hasAttemptIn(), insertStageAttempt(), PipelinePhase, scheduleStageAttempt(), stampPhase(), PHASES, PipelinePhaseRow (+7 more)
 
 ### Community 308 - "UI/UX Pro Max - Design Intelligence"
 Cohesion: 0.25
@@ -1820,17 +1846,17 @@ Nodes (6): Animation Classes, Background Images, Base Structure, Chart.js Integr
 Cohesion: 0.29
 Nodes (6): Animation Classes, Background Images, Base Structure, Chart.js Integration, CSS Variables Reference, HTML Slide Template
 
-### Community 315 - "voiceProvider.ts"
-Cohesion: 0.07
-Nodes (30): callProvider(), contextAfter(), contextBefore(), endsOf(), MAX_REQUEST_CHARACTERS, splitScript(), classifyHttpStatus(), createElevenLabsVoiceProvider() (+22 more)
+### Community 315 - "voiceParts.ts"
+Cohesion: 0.05
+Nodes (40): callProvider(), CONTEXT_CHARACTERS, contextAfter(), contextBefore(), endsOf(), joinVoiceParts(), MAX_REQUEST_CHARACTERS, splitScript() (+32 more)
 
 ### Community 316 - "Query Contract"
 Cohesion: 0.29
 Nodes (7): Query Contract, Step 1: Analyze User Requirements, Step 2: Generate Design System (new projects/pages), Step 2b: Persist Design System (Master + Overrides Pattern), Step 2c: Design Dials (optional), Step 3: Supplement with Detailed Searches (as needed), Step 4: Stack Guidelines
 
 ### Community 317 - "videoConnector.ts"
-Cohesion: 0.15
-Nodes (15): Answer, asText(), classifyHttpStatus(), ConfiguredVideoParameters, ConnectorRequests, ConnectorStep, send(), Failure (+7 more)
+Cohesion: 0.06
+Nodes (35): isStandaloneMarker(), isStartOfFrameMarker(), PNG_SIGNATURE, readImageDimensions(), readJpegDimensions(), sniffImageExtension(), Answer, asText() (+27 more)
 
 ### Community 318 - "primitive"
 Cohesion: 0.18
@@ -1852,9 +1878,9 @@ Nodes (6): 1. Rich Description Field, 2. Keyword Coverage, 3. Descriptive Naming
 Cohesion: 0.33
 Nodes (6): Address "Spirit vs Letter" Arguments, Build Rationalization Table, Bulletproofing Skills Against Rationalization, Close Every Loophole Explicitly, Create Red Flags List, Update CSO for Violation Symptoms
 
-### Community 324 - "Requirement: The decomposition request carries the run's style as separate creative direction"
-Cohesion: 0.20
-Nodes (9): MODIFIED Requirements, Requirement: The decomposition request carries the run's style as separate creative direction, Requirement: The pipeline contract wins over the style text, Scenario: Empty style sends only the contract, Scenario: Recovery after a restart uses the snapshot, Scenario: Retry uses the snapshot, not the current setting, Scenario: Style asking for merged scenes, Scenario: Style asking for plain text (+1 more)
+### Community 324 - "scriptWriter.ts"
+Cohesion: 0.06
+Nodes (42): NARRATION_WORDS_PER_MINUTE, SCRIPT_WRITER, SCRIPT_WRITER_MAX_TIME_SECONDS, buildScriptDraftRequest(), ScriptBrief, ScriptDraftRequest, SYSTEM_PROMPT, toneLabel() (+34 more)
 
 ### Community 325 - "e2e/package.json"
 Cohesion: 0.13
@@ -1888,17 +1914,17 @@ Nodes (13): ADDED Requirements, MODIFIED Requirements, Requirement: Active provi
 Cohesion: 0.33
 Nodes (6): Requirement: Every shipped adapter type passes the shared adapter contract, Scenario: A busy vendor is transient, Scenario: A malformed answer, Scenario: A new adapter type without fixtures, Scenario: A rejected key is not retryable, Scenario: A vendor that never answers
 
-### Community 333 - "adminReportRoutes.ts"
-Cohesion: 0.04
-Nodes (69): currencyTotalSchema, estimatedCostReportSchema, failuresReportSchema, instantSchema, periodOf(), phaseSchema, pipelineReportSchema, providerChangesSchema (+61 more)
+### Community 333 - "providerUsageReport.ts"
+Cohesion: 0.09
+Nodes (32): estimatedCostReport, EstimatedCostRow, PRICE, SessionCost, sessionCosts(), totalsPerCurrency(), failuresReport, FailureStageRow (+24 more)
 
 ### Community 334 - "Requirement: The final video is regenerated automatically after a rebuild"
 Cohesion: 0.14
 Nodes (13): MODIFIED Requirements, Requirement: The final video is regenerated automatically after a rebuild, Requirement: The page offers Rebuild scene, Scenario: A session failed at assembly, Scenario: A stale final video is explained, Scenario: Continue does not rebuild, Scenario: No action while generating or assembling, Scenario: One scene rebuilt after the final video (+5 more)
 
-### Community 335 - "decomposition-retry.test.ts"
-Cohesion: 0.16
-Nodes (8): alignmentAnswering(), attemptCount(), failDivision(), generatorAnswering(), MP3, providerCalls, scheduledAttempts(), useRetryProviders()
+### Community 335 - "mediaToolsCheck.ts"
+Cohesion: 0.14
+Nodes (18): classifyToolStartFailure(), ToolStartFailure, checkMediaTools(), describeToolProblem(), execFileAsync, getMediaToolsCheck(), MediaTool, MediaToolsCheck (+10 more)
 
 ### Community 336 - "meta-prompt/SKILL.md"
 Cohesion: 0.40
@@ -1937,8 +1963,8 @@ Cohesion: 0.23
 Nodes (7): Props, VideoRequestStatus(), VideoRequestView, formatClock(), formatElapsed(), BODY, renderExpanded()
 
 ### Community 345 - "orchestrator.ts"
-Cohesion: 0.03
-Nodes (142): acquire(), configuredLimits(), holdersOf(), occupy(), release(), resetAll(), setLimit(), startWaiters() (+134 more)
+Cohesion: 0.02
+Nodes (237): ascending(), assemblyGate, isSceneSettled(), acquire(), holdersOf(), occupy(), release(), setLimit() (+229 more)
 
 ### Community 346 - "Cookies"
 Cohesion: 0.22
@@ -1953,8 +1979,8 @@ Cohesion: 0.40
 Nodes (5): Example Workflow, Step 1: Analyze Requirements, Step 2: Generate Design System, Step 3: Supplement with Detailed Searches (as needed), Step 4: Stack Guidelines
 
 ### Community 349 - "ADR 0010 — Follow fal.ai's image queue instead of resending (JOS-239)"
-Cohesion: 0.33
-Nodes (5): ADR 0010 — Follow fal.ai's image queue instead of resending (JOS-239), Alternatives considered, Consequences, Context, Decision
+Cohesion: 0.40
+Nodes (4): ADR 0010 — Follow fal.ai's image queue instead of resending (JOS-239), Alternatives considered, Consequences, Context
 
 ### Community 350 - "ADR 0013 — Automated test layers in CI (JOS-243, JOS-272, JOS-275, JOS-277, JOS-279)"
 Cohesion: 0.40
@@ -2024,13 +2050,13 @@ Nodes (4): GREEN: Write Minimal Skill, RED-GREEN-REFACTOR for Skills, RED: Write
 Cohesion: 0.50
 Nodes (4): Pattern, Reference, Skill Types, Technique
 
-### Community 368 - "@testing-library/react"
-Cohesion: 0.07
-Nodes (17): API_BASE, Call, denied(), jsonResponse(), QuietEventSource, stubAdminBackend(), context, reportsMounted (+9 more)
+### Community 368 - "ffmpeg.ts"
+Cohesion: 0.15
+Nodes (9): FFPROBE, resetSubtitleFilterCheck(), resolveTool(), ENDS, FIXTURE, work, FIXTURE, MONO_44K (+1 more)
 
 ### Community 369 - "ADR 0006 — Silence allocation (D11)"
-Cohesion: 0.15
-Nodes (10): ADR 0006 — Silence allocation (D11), Context, Decision, Evidence gathered, cheapest first, Idea raised, out of this decision's scope, Risks / Trade-offs, The verdict, Context (+2 more)
+Cohesion: 0.25
+Nodes (7): ADR 0006 — Silence allocation (D11), Consequences, Context, Decision, Idea raised, out of this decision's scope, Risks / Trade-offs, The verdict
 
 ### Community 370 - "padding-y"
 Cohesion: 0.67
@@ -2040,13 +2066,13 @@ Nodes (4): padding-y, padding-y, $type, $value
 Cohesion: 0.50
 Nodes (4): Common Sticking Points, Pre-Delivery Checklist, Query Strategy, Tips for Better Results
 
-### Community 373 - "smokeStubs.ts"
-Cohesion: 0.42
-Nodes (8): installSmokeStubs(), setDecompositionDependencies(), createStubAlignmentProvider(), createStubInstructionGenerator(), createStubImageProvider(), setScriptModerator(), configureProviderStubs(), stubClipMaker()
+### Community 373 - "subtitles-real-ffmpeg.test.ts"
+Cohesion: 0.16
+Nodes (9): bandAt(), execFileAsync, FIXTURE, frameCounts(), haveSubtitleFilter, inputFor(), Pixel, subtitleAt() (+1 more)
 
-### Community 374 - "anthropic-visual-instructions.test.ts"
-Cohesion: 0.24
-Nodes (8): ANSWER, FRAGMENTS, generator(), okStream(), Recorded, sse(), streamResponse(), textStream()
+### Community 374 - "attemptTimeoutWatcher.ts"
+Cohesion: 0.30
+Nodes (10): PER_PHASE_MAX_TIME_SECONDS, attemptDeadline(), hasExpired(), LIMIT_KEY, maxExecutionSeconds(), PhaseLimits, handlers, TimeoutHandler (+2 more)
 
 ### Community 375 - "Requirements"
 Cohesion: 0.15
@@ -2068,17 +2094,17 @@ Nodes (4): Requirement: Exactly one backend instance per user, Scenario: Second 
 Cohesion: 0.50
 Nodes (4): Requirement: Reachable only by the local user, Scenario: A website the user visits calls the local backend, Scenario: Another machine on the network, Scenario: DNS rebinding
 
-### Community 380 - "decomposition-retry-steps.test.ts"
-Cohesion: 0.25
-Nodes (8): alignment(), failedDivision(), generator(), MP3, nativeFor(), stateOf(), transientInstructions(), voiceStub
+### Community 380 - "ADR 0005 — Provider selection and hardcoded operating parameters"
+Cohesion: 0.14
+Nodes (14): ADR 0005 — Provider selection and hardcoded operating parameters, Consequences, Context, Decision, Decision 1 — Video provider capability and derived duration bounds, Decision 2 — Voice/alignment timestamp mechanism (§11.1), Decision 3 — Reasoning/decomposition fidelity requires an explicit prompt instruction, Decision 4 — Supported language list (+6 more)
 
 ### Community 381 - "devDependencies"
 Cohesion: 0.20
 Nodes (10): devDependencies, esbuild, eslint, @eslint/js, postject, @types/node, typescript, typescript-eslint (+2 more)
 
 ### Community 382 - ".github/skills/openspec-explore/SKILL.md"
-Cohesion: 0.06
-Nodes (28): Check for context, Ending Discovery, Guardrails, OpenSpec Awareness, The Stance, What You Don't Have To Do, What You Might Do, When a change exists (+20 more)
+Cohesion: 0.18
+Nodes (10): Check for context, Ending Discovery, Guardrails, Handling Different Entry Points, OpenSpec Awareness, The Stance, What You Don't Have To Do, What You Might Do (+2 more)
 
 ### Community 383 - "Requirement: A provider is a profile of a shipped adapter type"
 Cohesion: 0.50
@@ -2100,29 +2126,29 @@ Nodes (4): Requirement: Deleting a profile never breaks work bound to it, Scenar
 Cohesion: 0.50
 Nodes (4): Requirement: The Administrator adds, edits and deletes profiles on /admin, Scenario: Add a provider, Scenario: Edit a parameter, Scenario: Without the password
 
-### Community 389 - "ADDED Requirements"
-Cohesion: 0.18
-Nodes (10): ADDED Requirements, Requirement: The download is disabled while a new version is being built, Requirement: The Final video section shows the build progress, Requirement: The session read carries the assembly progress, Scenario: A rebuild in progress, Scenario: Live updates are throttled, Scenario: No assembly running, Scenario: Pressing Download during a rebuild (+2 more)
+### Community 389 - "Model Descriptions"
+Cohesion: 0.17
+Nodes (11): 3. Provider request / stage attempt (`provider_requests` table), 4. Scene result commit (`scene_results` table), 4d. Telemetry settings (`telemetry_settings` table) — `add-observability-telemetry`, JOS-199, migration 17, 4f. Provider profiles (`provider_profiles` table) — `manage-providers-from-admin`, JOS-218, migration 19, 5. Schema migrations (`schema_migrations` table), Data Model Documentation, Entity Relationship Diagram, Key Design Principles (+3 more)
 
 ### Community 390 - "Requirement: The subtitles follow the narration after pause edits"
 Cohesion: 0.18
 Nodes (10): MODIFIED Requirements, Requirement: The output's only audio is the complete voice-over, Requirement: The subtitles follow the narration after pause edits, Scenario: A build after a kept take, Scenario: A build after a kept take, Scenario: A build without edits, Scenario: A clip carries its own sound, Scenario: A pause is lengthened (+2 more)
 
-### Community 391 - "segmentation.ts"
-Cohesion: 0.10
-Nodes (29): closestAdmittedDuration, buildUnits(), classifyMustSplit(), MustSplitClassification, Unit, SEGMENTATION_LOWER_BOUND_SECONDS, Grouping, isBetter() (+21 more)
+### Community 391 - "script-segmentation.test.ts"
+Cohesion: 0.05
+Nodes (52): closestAdmittedDuration, intervalDurationSeconds(), buildUnits(), classifyMustSplit(), MustSplitClassification, Unit, SEGMENTATION_LOWER_BOUND_SECONDS, alignedResponseSchema (+44 more)
 
 ### Community 393 - "Step 6: manual endpoint testing"
 Cohesion: 0.25
 Nodes (7): Cleanup, Files and logs, `POST /sessions/:id/scenes/:sceneId/correct`, `POST /sessions`, then `GET /sessions/:id`, Restart, Setup, Step 6: manual endpoint testing
 
 ### Community 394 - "2026-11-29-redo-scene-narration/tasks.md"
-Cohesion: 0.22
-Nodes (8): 0. Setup (MANDATORY - FIRST STEP), 10. Update technical documentation (MANDATORY), 1. Backend: data model (tests first), 3. Backend: quote, take request, keep and discard, 6. Review and update existing unit tests (MANDATORY), 7. Run unit tests and verify database state (MANDATORY), 8. Manual endpoint testing with curl (MANDATORY - AGENT MUST EXECUTE), 9. E2E testing (MANDATORY - AGENT MUST EXECUTE)
+Cohesion: 0.25
+Nodes (7): 0. Setup (MANDATORY - FIRST STEP), 10. Update technical documentation (MANDATORY), 1. Backend: data model (tests first), 6. Review and update existing unit tests (MANDATORY), 7. Run unit tests and verify database state (MANDATORY), 8. Manual endpoint testing with curl (MANDATORY - AGENT MUST EXECUTE), 9. E2E testing (MANDATORY - AGENT MUST EXECUTE)
 
-### Community 395 - "2026-12-07-long-script-voice-over/tasks.md"
-Cohesion: 0.22
-Nodes (8): 0. Setup: Create Feature Branch (MANDATORY - FIRST STEP), 1. Refusal reason (TDD), 3. Parts and joining in the adapter (TDD), 4. Review and Update Existing Unit Tests (MANDATORY), 5. Run Unit Tests and Verify Database State (MANDATORY), 6. Manual Endpoint Testing with curl (MANDATORY - AGENT MUST EXECUTE), 7. Listening check with the real provider, 8. Update Technical Documentation (MANDATORY)
+### Community 395 - "script-brief-draft/tasks.md"
+Cohesion: 0.18
+Nodes (10): 0. Setup: Create Feature Branch (MANDATORY - FIRST STEP), 10. Check with the real provider, 1. Settings and the rules the writer gets (TDD), 3. The endpoints (TDD), 4. The form (TDD), 5. Review and Update Existing Unit Tests (MANDATORY), 6. Run Unit Tests and Verify Database State (MANDATORY), 7. Manual Endpoint Testing with curl (MANDATORY - AGENT MUST EXECUTE) (+2 more)
 
 ### Community 398 - "Requirement: Build and release pipeline declared as code"
 Cohesion: 0.67
@@ -2168,9 +2194,9 @@ Nodes (8): MODIFIED Requirements, Requirement: An image request describes the ch
 Cohesion: 0.33
 Nodes (5): MODIFIED Requirements, Requirement: The locked script is sent to the provider unaltered, Scenario: A script is sent for narration, Scenario: A script with figures is sent for narration, Scenario: A very long script is sent
 
-### Community 423 - "createConfiguredVideoProvider"
-Cohesion: 0.12
-Nodes (13): createConfiguredVideoProvider(), Context, Decisions, Goals / Non-Goals, Risks / Trade-offs, Commands Executed, Database State Verification, Live clip through the connector (paid, approved) (+5 more)
+### Community 423 - "explore.md"
+Cohesion: 0.20
+Nodes (9): Check for context, Ending Discovery, Guardrails, OpenSpec Awareness, The Stance, What You Don't Have To Do, What You Might Do, When a change exists (+1 more)
 
 ### Community 424 - "2026-11-26-send-connector-submit-as-multipart/tasks.md"
 Cohesion: 0.22
@@ -2180,41 +2206,45 @@ Nodes (8): 0. Setup (MANDATORY - FIRST STEP), 1. Backend: tests first, 2. Backen
 Cohesion: 0.20
 Nodes (9): MODIFIED Requirements, Requirement: Provider-usage report, Scenario: A narration take counts as voice, Scenario: Attempts not sent or not finished are not counted, Scenario: Empty period, Scenario: Failed attempts bill nothing, Scenario: Native timestamps are not an alignment call, Scenario: Provider without attempts in the period is not listed (+1 more)
 
-### Community 426 - "Requirements"
-Cohesion: 0.15
-Nodes (12): final-video-build-progress Specification, Purpose, Requirement: The download is disabled while a new version is being built, Requirement: The Final video section shows the build progress, Requirement: The session read carries the assembly progress, Requirements, Scenario: A rebuild in progress, Scenario: Live updates are throttled (+4 more)
+### Community 426 - "opsx-explore.prompt.md"
+Cohesion: 0.20
+Nodes (9): Check for context, Ending Discovery, Guardrails, OpenSpec Awareness, The Stance, What You Don't Have To Do, What You Might Do, When a change exists (+1 more)
 
 ### Community 427 - "encoding"
-Cohesion: 0.15
-Nodes (14): encoding(), Cleanup, Outcome, Requests and Results, Setup, Step 6 Report - Manual Endpoint Testing with curl, Requirement: The assembly reports its progress, Scenario: A retry (+6 more)
+Cohesion: 0.05
+Nodes (43): encoding(), Cleanup, Outcome, Requests and Results, Setup, Step 6 Report - Manual Endpoint Testing with curl, ADDED Requirements, Requirement: The assembly reports its progress (+35 more)
 
 ### Community 428 - "3. Heal"
-Cohesion: 0.11
-Nodes (18): 0. How generation works, 1.1 Prerequisite: workspace, 1.2 Prerequisite: seed test, 1.3 Explore the app, 1.4 Write the spec file, 1. Planning, 3.1 Find failing tests, 3.2 Debug one failure (+10 more)
+Cohesion: 0.09
+Nodes (23): 0. How generation works, 1.1 Prerequisite: workspace, 1.2 Prerequisite: seed test, 1.3 Explore the app, 1.4 Write the spec file, 1. Planning, 2.1 Inputs, 2.2 Generate one scenario (+15 more)
 
 ### Community 429 - "2026-12-09-on-screen-text-control/tasks.md"
 Cohesion: 0.22
 Nodes (8): 0. Setup: Create Feature Branch (MANDATORY - FIRST STEP), 1. Contract and composition (TDD), 2. Storage and submission (TDD), 3. Review and Update Existing Unit Tests (MANDATORY), 4. Run Unit Tests and Verify Database State (MANDATORY), 5. Manual Endpoint Testing with curl (MANDATORY - AGENT MUST EXECUTE), 6. Update Technical Documentation (MANDATORY), 7. Check with the real providers
 
 ### Community 430 - "3. Heal"
-Cohesion: 0.11
-Nodes (18): 0. How generation works, 1.1 Prerequisite: workspace, 1.2 Prerequisite: seed test, 1.3 Explore the app, 1.4 Write the spec file, 1. Planning, 3.1 Find failing tests, 3.2 Debug one failure (+10 more)
+Cohesion: 0.09
+Nodes (23): 0. How generation works, 1.1 Prerequisite: workspace, 1.2 Prerequisite: seed test, 1.3 Explore the app, 1.4 Write the spec file, 1. Planning, 2.1 Inputs, 2.2 Generate one scenario (+15 more)
 
 ### Community 431 - "Requirement: The decomposition rules keep the main character in every image"
 Cohesion: 0.40
 Nodes (4): ADDED Requirements, Requirement: The decomposition rules keep the main character in every image, Scenario: Main character named without a description, Scenario: Rules present without a creative direction
 
 ### Community 432 - "ADR 0003 — Live progress update mechanism"
-Cohesion: 0.18
-Nodes (11): ADR 0003 — Live progress update mechanism, Candidate Evaluation, Catch-up Rule, Justified, Consequences, Context, Contract (event payload shapes), Decision, Direction of Flow (Decision 1) (+3 more)
+Cohesion: 0.17
+Nodes (12): ADR 0003 — Live progress update mechanism, Candidate Evaluation, Catch-up Rule, Justified, Consequences, Context, Contract (event payload shapes), Decision, Dependence on stand-ins — closed (+4 more)
 
 ### Community 433 - "2026-11-24-normalize-voice-over-numbers/tasks.md"
 Cohesion: 0.40
 Nodes (4): 0. Branch, 1. Request body (TDD), 2. Verification, 3. Documentation
 
+### Community 435 - "createAssemblyProgress"
+Cohesion: 0.29
+Nodes (6): createAssemblyProgress(), runFfmpeg(), reportStubProgress(), track(), Media Assembly Pipeline, 2. Backend: implementation
+
 ### Community 436 - "anthropic-reasoning-provider/tasks.md"
-Cohesion: 0.18
-Nodes (10): 0. Setup: Create Feature Branch (MANDATORY - FIRST STEP), 10. Comparison with the real providers (needs the User's go-ahead), 1. Share the prompt pieces (TDD), 2. The adapter type (TDD), 4. Wiring and the key (TDD), 5. Review and Update Existing Unit Tests (MANDATORY), 6. Run Unit Tests and Verify Database State (MANDATORY), 7. Manual Endpoint Testing with curl (MANDATORY - AGENT MUST EXECUTE) (+2 more)
+Cohesion: 0.17
+Nodes (11): 0. Setup: Create Feature Branch (MANDATORY - FIRST STEP), 10. Comparison with the real providers (needs the User's go-ahead), 1. Share the prompt pieces (TDD), 2. The adapter type (TDD), 3. The adapter (TDD), 4. Wiring and the key (TDD), 5. Review and Update Existing Unit Tests (MANDATORY), 6. Run Unit Tests and Verify Database State (MANDATORY) (+3 more)
 
 ### Community 437 - "Requirement: A session has at most one voice-over"
 Cohesion: 0.40
@@ -2240,9 +2270,9 @@ Nodes (6): Capabilities, Impact, Modified Capabilities, New Capabilities, What C
 Cohesion: 0.25
 Nodes (7): ADDED Requirements, Requirement: Actions have three visual weights, Requirement: Native dropdowns keep their behaviour with a drawn arrow, Scenario: A long option, Scenario: A scene's Rebuild form, Scenario: An icon-only player button, Scenario: Dark theme
 
-### Community 443 - "ffprobe"
-Cohesion: 0.11
-Nodes (21): Commands, Environment, Layout, Restarting, Vid4You backend, execFileAsync, ffprobe(), probeAudioShape() (+13 more)
+### Community 443 - "ffmpegAssemblyTool.ts"
+Cohesion: 0.06
+Nodes (38): Commands, Environment, Layout, Restarting, Vid4You backend, resolveSubtitleFontPath(), AudioShape, buildMuxArguments() (+30 more)
 
 ### Community 444 - "Step 6.2 Report - Browser E2E"
 Cohesion: 0.25
@@ -2256,21 +2286,21 @@ Nodes (10): MODIFIED Requirements, Requirement: An invalid decomposition is a de
 Cohesion: 0.25
 Nodes (7): Commands Executed, Database State Verification, Outcome, Step 5 Report - Unit Tests and Database Verification, Step 6 - Browser E2E, Step 6 - curl on a throwaway backend (stub providers, temporary data directory, port 3198), Unit Test Results
 
-### Community 447 - "2026-11-29-watch-scene-clips/tasks.md"
-Cohesion: 0.22
-Nodes (8): 0. Setup (MANDATORY - FIRST STEP), 1. Backend: tests first, 2. Backend: implementation, 3. Frontend: tests first, then implementation, 4. Review and update existing unit tests (MANDATORY), 5. Run unit tests and verify database state (MANDATORY), 6. Manual endpoint testing with curl and E2E (MANDATORY - AGENT MUST EXECUTE), 7. Update technical documentation (MANDATORY)
+### Community 447 - "sceneToPayload"
+Cohesion: 0.11
+Nodes (18): rebuildQuery(), sceneStageDiagnostics(), sceneToPayload(), The clip request in flight (`show-video-request-status`, JOS-200), 0. Setup (MANDATORY - FIRST STEP), 1. Backend: tests first, 2. Backend: implementation, 3. Frontend: tests first, then implementation (+10 more)
 
 ### Community 448 - "on-screen-text Specification"
 Cohesion: 0.22
 Nodes (8): on-screen-text Specification, Purpose, Requirement: Image instructions ask for explanatory, quoted text, Requirement: Image requests forbid other lettering, Requirements, Scenario: Contract sent, Scenario: Earlier session, Scenario: New session
 
 ### Community 449 - "Requirements"
-Cohesion: 0.05
-Nodes (43): Purpose, Requirement: A scene's stored clip is served inline, scoped to its session, with byte ranges, Requirement: A scene's stored image is served read-only, scoped to its session, Requirement: Every scene card shows its scene number, Requirement: Only one scene clip plays at a time, Requirement: Scene details show the available results, Requirement: Scenes are listed in ascending order with their live state, Requirement: The scene card plays a stored clip with Play, Pause and Stop (+35 more)
+Cohesion: 0.06
+Nodes (30): Purpose, Requirement: A scene's stored clip is served inline, scoped to its session, with byte ranges, Requirement: Every scene card shows its scene number, Requirement: Only one scene clip plays at a time, Requirement: Scene details show the available results, Requirement: Scenes are listed in ascending order with their live state, Requirement: The session read points at a scene's viewable results, Requirements (+22 more)
 
-### Community 450 - "README.md"
-Cohesion: 0.08
-Nodes (17): ADR 0004 — Frontend framework and build tooling, Candidate Evaluation, Consequences, Context, Decision, Evidence, Must-Pass Gates, Real findings during this change (+9 more)
+### Community 450 - "ADR 0004 — Frontend framework and build tooling"
+Cohesion: 0.18
+Nodes (11): ADR 0004 — Frontend framework and build tooling, Candidate Evaluation, Consequences, Context, Decision, Dependence on stand-ins — closed, Evidence, Must-Pass Gates (+3 more)
 
 ### Community 451 - "Requirement: At most one scene's details are open"
 Cohesion: 0.25
@@ -2280,13 +2310,9 @@ Nodes (8): Requirement: At most one scene's details are open, Scenario: A contro
 Cohesion: 0.33
 Nodes (5): ADDED Requirements, Requirement: The submit step can be sent as a multipart form with the image, Scenario: A form field that cannot be sent as text, Scenario: A JPEG scene image, Scenario: A Viggle clip
 
-### Community 453 - "Requirement: Uncaught frontend errors are sent to the backend"
-Cohesion: 0.18
-Nodes (10): frontend-error-capture Specification, Purpose, Requirement: Frontend reports carry no user content, Requirement: Uncaught frontend errors are sent to the backend, Requirements, Scenario: Backend unreachable, Scenario: Long message, Scenario: Report shape (+2 more)
-
 ### Community 454 - "2026-11-29-final-video-build-progress/design.md"
-Cohesion: 0.25
-Nodes (7): probeVideoDuration(), Context, Decisions, Goals / Non-Goals, Migration Plan, Open Questions, Risks / Trade-offs
+Cohesion: 0.33
+Nodes (5): Decisions, Goals / Non-Goals, Migration Plan, Open Questions, Risks / Trade-offs
 
 ### Community 455 - "clauseBoundaries.ts"
 Cohesion: 0.39
@@ -2295,10 +2321,6 @@ Nodes (6): conjunctionsFor(), cutAtClauseBoundaries(), directlyAfterPunctuation(
 ### Community 457 - "2026-11-29-final-video-build-progress/proposal.md"
 Cohesion: 0.29
 Nodes (6): Capabilities, Impact, Modified Capabilities, New Capabilities, What Changes, Why
-
-### Community 458 - "2026-11-29-final-video-build-progress/tasks.md"
-Cohesion: 0.25
-Nodes (7): 0. Setup (MANDATORY - FIRST STEP), 1. Backend: tests first, 3. Frontend: tests first, then implementation, 4. Review and update existing unit tests (MANDATORY), 5. Run unit tests and verify database state (MANDATORY), 6. Manual endpoint testing with curl and E2E (MANDATORY - AGENT MUST EXECUTE), 7. Update technical documentation (MANDATORY)
 
 ### Community 459 - "2026-11-29-rebuild-scene-clip-only/tasks.md"
 Cohesion: 0.25
@@ -2312,9 +2334,9 @@ Nodes (6): Capabilities, Impact, Modified Capabilities, New Capabilities, What C
 Cohesion: 0.29
 Nodes (6): Capabilities, Impact, Modified Capabilities, New Capabilities, What Changes, Why
 
-### Community 462 - "Step 6.2 Report - Browser E2E"
-Cohesion: 0.11
-Nodes (16): clip(), currentTime(), isPaused(), Environment, Outcome, Runs, Scenarios (`e2e/tests/voice-over-player.spec.ts`, run in CI), Screenshots (+8 more)
+### Community 462 - "currentTime"
+Cohesion: 0.12
+Nodes (14): clip(), currentTime(), isPaused(), 9.3 No automatic rebuild (design Decision 15), 2026-11-27, Outcome, Runs, Screenshots (WebKit, full page), Spec (+6 more)
 
 ### Community 463 - "2026-11-29-rebuild-scene-clip-only/proposal.md"
 Cohesion: 0.29
@@ -2364,9 +2386,9 @@ Nodes (5): Context, Decisions, Goals / Non-Goals, Migration Plan, Risks / Trade-
 Cohesion: 0.33
 Nodes (5): Cleanup, `POST /sessions/:id/scenes/:sceneId/correct`, `POST /sessions`, then `GET /sessions/:id`, Setup, Step 5: manual endpoint testing
 
-### Community 475 - "downloadFilename.ts"
-Cohesion: 0.43
-Nodes (5): contentDisposition(), downloadFilename(), trimDotsAndSpaces(), RFC-5987, RFC-6266
+### Community 475 - "Step 6.2 Report - Browser E2E"
+Cohesion: 0.25
+Nodes (7): Environment, Outcome, Runs, Scenarios (`e2e/tests/voice-over-player.spec.ts`, run in CI), Screenshots, Setup, Step 6.2 Report - Browser E2E
 
 ### Community 476 - "2026-12-17-short-closing-fragment/tasks.md"
 Cohesion: 0.29
@@ -2388,9 +2410,9 @@ Nodes (5): Outcome, Results, Screenshots, Step 6 Report - Browser E2E, What Chan
 Cohesion: 0.33
 Nodes (5): ADDED Requirements, Requirement: The assembly does not block the app, Scenario: ffmpeg fails, Scenario: The app keeps answering during an assembly, Scenario: The rebuild request answers at once
 
-### Community 481 - "components.test.tsx"
-Cohesion: 0.05
-Nodes (54): Visual Design, NarrationRedoOffer, oneDecimal(), PauseDial(), commit(), save(), Props, Props (+46 more)
+### Community 481 - "Frontend Project Standards and Best Practices"
+Cohesion: 0.11
+Nodes (20): Architecture: The Live-Update Seam, Deployment, Development Workflow, Frontend Project Standards and Best Practices, Not Yet Decided, Overview, Project Structure, Table of Contents (+12 more)
 
 ### Community 482 - "Step 9.1 Report - Manual Endpoint Testing with curl"
 Cohesion: 0.33
@@ -2420,9 +2442,9 @@ Nodes (6): 0. Setup (MANDATORY - FIRST STEP), 1. Backend: tests first, 4. Review
 Cohesion: 0.29
 Nodes (6): Capabilities, Impact, Modified Capabilities, New Capabilities, What Changes, Why
 
-### Community 490 - "Attaching Screenshots and Videos to Pull Requests"
-Cohesion: 0.40
-Nodes (5): Attaching Screenshots and Videos to Pull Requests, From a local session, From CI, Limits, When to attach
+### Community 490 - "Requirement: The scene card plays a stored clip with Play, Pause and Stop"
+Cohesion: 0.25
+Nodes (8): Requirement: The scene card plays a stored clip with Play, Pause and Stop, Scenario: A clip that cannot be played, Scenario: Clip arrives while the page is open, Scenario: Loads on demand, Scenario: No clip yet, Scenario: Play, pause and resume, Scenario: Rebuilt scene, Scenario: Stop
 
 ### Community 491 - "2026-12-08-character-consistency/design.md"
 Cohesion: 0.33
@@ -2432,9 +2454,9 @@ Nodes (5): Context, Decisions, Goals / Non-Goals, Migration Plan, Risks / Trade-
 Cohesion: 0.33
 Nodes (5): Decomposition, Images, Setup, Status, Step 7: check with real providers
 
-### Community 493 - "Step 7 Report - Unit Tests and Database Verification"
-Cohesion: 0.29
-Nodes (6): 7.3 Re-run after design Decision 15, 2026-11-27, Commands Executed, Database State Verification, Outcome, Step 7 Report - Unit Tests and Database Verification, Unit Test Results
+### Community 493 - "Vid4You privacy policy"
+Cohesion: 0.25
+Nodes (7): The three signals, Turning things off, Update notice, Vid4You privacy policy, What is never sent, What stays on your computer regardless, Where the data goes
 
 ### Community 494 - "Step 5 Report - Unit Tests and Database Verification"
 Cohesion: 0.33
@@ -2456,9 +2478,9 @@ Nodes (7): Requirement: The session's current narration is served inline, scoped
 Cohesion: 0.33
 Nodes (5): Cleanup, `POST /sessions` with 11,352 characters, then `GET /sessions/:id`, `POST /sessions` with a refused script, then `GET /sessions/:id`, Setup, Step 6 Report - Manual Endpoint Testing
 
-### Community 500 - "2. Generate"
-Cohesion: 0.40
-Nodes (5): 2.1 Inputs, 2.2 Generate one scenario, 2.3 Generate multiple scenarios, 2.4 Run generated tests, 2. Generate
+### Community 500 - "2026-12-07-long-script-voice-over/design.md"
+Cohesion: 0.29
+Nodes (5): Context, Decisions, Goals / Non-Goals, Migration Plan, Risks / Trade-offs
 
 ### Community 501 - "Step 5 Report - Unit Tests and Database Verification"
 Cohesion: 0.33
@@ -2500,21 +2522,29 @@ Nodes (6): Requirement: The final video shows the script as subtitles, Scenario:
 Cohesion: 0.60
 Nodes (5): radius, radius, radius, $type, $value
 
-### Community 513 - "2. Generate"
-Cohesion: 0.40
-Nodes (5): 2.1 Inputs, 2.2 Generate one scenario, 2.3 Generate multiple scenarios, 2.4 Run generated tests, 2. Generate
+### Community 513 - "Step 8 Report - Manual Endpoint Testing with curl"
+Cohesion: 0.29
+Nodes (6): 8.6 No automatic rebuild (design Decision 15), 2026-11-27, Commands and answers, Outcome, Results, Setup, Step 8 Report - Manual Endpoint Testing with curl
+
+### Community 514 - "ADDED Requirements"
+Cohesion: 0.29
+Nodes (6): ADDED Requirements, Requirement: E2E specs wait for the telemetry question before using the start form, Requirement: Playback assertions tolerate a late start, Scenario: Several media specs run at once, Scenario: The consent is already answered, Scenario: The dialog opens after the page loads
 
 ### Community 516 - "Requirement: The final video is regenerated automatically after a rebuild"
 Cohesion: 0.29
 Nodes (7): Requirement: The final video is regenerated automatically after a rebuild, Scenario: A session failed at assembly, Scenario: Continue does not rebuild, Scenario: One scene rebuilt after the final video, Scenario: Restart after a rebuilt scene, Scenario: The rebuild fails, Scenario: Two scenes rebuilt
 
-### Community 517 - "Attaching Screenshots and Videos to Pull Requests"
-Cohesion: 0.40
-Nodes (5): Attaching Screenshots and Videos to Pull Requests, From a local session, From CI, Limits, When to attach
+### Community 517 - "Requirement: A clip is accepted only if its own file meets the clip rules"
+Cohesion: 0.29
+Nodes (7): Requirement: A clip is accepted only if its own file meets the clip rules, Scenario: A clip that does not decode is refused, Scenario: A clip that is too small or portrait is refused, Scenario: A clip the provider typically returns is accepted, Scenario: A truncated clip fails at its scene, Scenario: ffprobe is missing, Scenario: Retries run out
 
 ### Community 518 - "promptComposition.ts"
 Cohesion: 0.17
 Nodes (13): characterParts(), composeImagePrompt(), namesWholeWord(), referenceSentence(), TEXT_SENTENCE, cast, composeImagePrompt(), marcus (+5 more)
+
+### Community 519 - "@playwright/test"
+Cohesion: 0.18
+Nodes (5): openStartForm(), startSession(), startSession(), startSession(), @playwright/test
 
 ### Community 520 - "Step 6 Report - Manual Endpoint Testing with curl"
 Cohesion: 0.40
@@ -2532,9 +2562,9 @@ Nodes (4): MODIFIED Requirements, Requirement: Requests without a reference do n
 Cohesion: 0.40
 Nodes (4): Impact, Non-goals, What Changes, Why
 
-### Community 524 - "Requirement: A rebuild is refused when it would interrupt work or the scene has nothing to rebuild"
-Cohesion: 0.40
-Nodes (5): Requirement: A rebuild is refused when it would interrupt work or the scene has nothing to rebuild, Scenario: Another session's scene, Scenario: Clip still generating, Scenario: During assembly, Scenario: Two quick clicks
+### Community 524 - "new-cycle-binding.test.ts"
+Cohesion: 0.33
+Nodes (4): COLUMN, failedStage(), NOW, options
 
 ### Community 525 - "Step 5 Report - Unit Tests and Database Verification"
 Cohesion: 0.40
@@ -2552,6 +2582,10 @@ Nodes (4): $type, $value, 50, 50
 Cohesion: 0.67
 Nodes (4): $type, $value, 800, 800
 
+### Community 530 - "2026-11-24-level-voice-over-volume/tasks.md"
+Cohesion: 0.33
+Nodes (5): 0. Branch, 2. Measuring and levelling, 3. Wiring, 4. Verification, 5. Documentation
+
 ### Community 531 - "Step 5: unit tests and database state"
 Cohesion: 0.40
 Nodes (4): Commands, Database (`backend/data/skeleton.sqlite`, the test database), Results, Step 5: unit tests and database state
@@ -2564,21 +2598,21 @@ Nodes (4): MODIFIED Requirements, Requirement: Requests without a reference do n
 Cohesion: 0.33
 Nodes (5): MODIFIED Requirements, Requirement: The decomposition rules keep the main character in every image, Scenario: Main character named without a description, Scenario: Reminder only with a creative direction, Scenario: Script about another person
 
-### Community 534 - "Requirement: An assembly never delivers a video without its subtitles"
-Cohesion: 0.50
-Nodes (4): Requirement: An assembly never delivers a video without its subtitles, Scenario: A video produced before this requirement, Scenario: The assembly tool cannot draw subtitles, Scenario: The timestamps cannot be read
+### Community 534 - "2026-11-29-polish-scene-and-admin-ui/design.md"
+Cohesion: 0.33
+Nodes (5): Context, Goals / Non-Goals, Migration Plan, Open Questions, Risks / Trade-offs
 
 ### Community 535 - ".output"
 Cohesion: 0.50
 Nodes (4): Requirement: The output format is fixed, Scenario: A 720p final video, Scenario: A final video is produced, Scenario: A size the settings do not accept
 
-### Community 536 - "Requirement: The narrated word is highlighted"
-Cohesion: 0.50
-Nodes (4): Requirement: The narrated word is highlighted, Scenario: A pause between two words, Scenario: A word with punctuation, Scenario: The narration moves to the next word
+### Community 536 - "Requirement: A stored clip completes the chunk"
+Cohesion: 0.33
+Nodes (6): Requirement: A stored clip completes the chunk, Scenario: A duplicate success delivery, Scenario: A failed download is a failed attempt, Scenario: A file that is not an MP4 is refused, Scenario: A temporary link is downloaded first, Scenario: Clip stored and chunk complete
 
-### Community 537 - "Requirement: The output's only audio is the complete voice-over"
-Cohesion: 0.50
-Nodes (4): Requirement: The output's only audio is the complete voice-over, Scenario: A build after a kept take, Scenario: A clip carries its own sound, Scenario: The final video is inspected
+### Community 537 - "Requirement: A retried phase shows its in-progress state"
+Cohesion: 0.33
+Nodes (6): Requirement: A retried phase shows its in-progress state, Scenario: A scene retry, Scenario: An attempt older than the failure does not count, Scenario: Decomposition retry in flight, Scenario: The retry fails again, Scenario: Voice-over retry in flight
 
 ### Community 539 - "Requirement: The session read points at the narration's audio"
 Cohesion: 0.50
@@ -2612,9 +2646,17 @@ Nodes (3): secondary-foreground, $type, $value
 Cohesion: 0.67
 Nodes (3): white, $type, $value
 
+### Community 547 - "Requirement: A long script is narrated in parts and stored as one voice-over"
+Cohesion: 0.33
+Nodes (6): Requirement: A long script is narrated in parts and stored as one voice-over, Scenario: A later part fails, Scenario: A part has no timestamps, Scenario: A script exactly at the limit, Scenario: A script over the limit, Scenario: The parts cannot be joined
+
 ### Community 548 - "voiceOverPhase.ts"
-Cohesion: 0.10
-Nodes (34): acceptLateResult(), cancelScheduledAttempt(), cancelScheduledAttemptsOfInstance(), getStageAttempt(), getStageInstanceAttempts(), moveTimedOutAttempt(), recordLateFailure(), supersedeLateResult() (+26 more)
+Cohesion: 0.13
+Nodes (23): cancelScheduledAttemptsOfInstance(), recordLateFailure(), launchDecompositionFor(), registerTimeoutHandler(), takeFrontendErrorSlot(), VoiceOver, attemptFields(), AUDIO_FILE (+15 more)
+
+### Community 551 - "Requirement: The session exposes the voice-over outcome"
+Cohesion: 0.33
+Nodes (6): Requirement: The session exposes the voice-over outcome, Scenario: A download of the MP3 is sought, Scenario: No other route serves the narration, Scenario: The state changes while the session page is open, Scenario: The voice-over failed, Scenario: The voice-over is complete
 
 ### Community 552 - "2026-12-17-main-character-priority/design.md"
 Cohesion: 0.50
@@ -2624,25 +2666,105 @@ Nodes (3): Context, Decisions, Risks
 Cohesion: 0.50
 Nodes (3): Impact, What Changes, Why
 
+### Community 554 - "smokeRun.ts"
+Cohesion: 0.80
+Nodes (4): Fatal, main(), sleep(), until()
+
+### Community 555 - "2026-11-29-rebuild-scene-clip-only/design.md"
+Cohesion: 0.40
+Nodes (4): Goals / Non-Goals, Migration Plan, Open Questions, Risks / Trade-offs
+
+### Community 556 - "script-brief-draft/proposal.md"
+Cohesion: 0.40
+Nodes (4): Impact, Non-goals, What Changes, Why
+
+### Community 557 - "Step 6: unit tests and database verification"
+Cohesion: 0.40
+Nodes (4): Database, New tests, Results, Step 6: unit tests and database verification
+
+### Community 558 - "Step 8: browser end-to-end test"
+Cohesion: 0.40
+Nodes (4): Flow 1: brief to project, Flow 2: a pasted script, no brief, Step 8: browser end-to-end test, Whole suite
+
+### Community 559 - "Requirement: Route errors answering 5xx are reported"
+Cohesion: 0.40
+Nodes (5): Requirement: Route errors answering 5xx are reported, Scenario: A route handler throws, Scenario: A validation error is not reported, Scenario: An unauthorized admin request is not reported, Scenario: The request body never leaves
+
+### Community 560 - "Requirement: A scene's stored image is served read-only, scoped to its session"
+Cohesion: 0.40
+Nodes (5): Requirement: A scene's stored image is served read-only, scoped to its session, Scenario: A scene of another session, Scenario: A scene with a stored image, Scenario: A scene with no image yet, Scenario: A stored path escaping the project folder
+
+### Community 561 - "10. Failures, retries and corrections"
+Cohesion: 0.50
+Nodes (4): 10.1 Automatic retries, 10.2 Manual retries, 10.3 Allowed edits, 10. Failures, retries and corrections
+
+### Community 562 - "7. Visual generation, duration and assembly"
+Cohesion: 0.50
+Nodes (4): 7.1 Image, 7.2 Clip, 7.3 Synchronization and final assembly, 7. Visual generation, duration and assembly
+
+### Community 563 - "8. States and progress"
+Cohesion: 0.50
+Nodes (4): 8.1 Session states, 8.2 Chunk states, 8.3 Visible information, 8. States and progress
+
+### Community 564 - "e2e-consent-dialog-race/tasks.md"
+Cohesion: 0.50
+Nodes (3): 0. Branch, 1. Fix, 2. Verification
+
+### Community 565 - "Step 7: manual API test"
+Cohesion: 0.50
+Nodes (3): Step 7: manual API test, With `USE_STUB_SCRIPT_WRITER=success`, Without the stub and with no `ANTHROPIC_KEY`
+
+### Community 566 - "Requirement: The locked script is sent to the provider unaltered"
+Cohesion: 0.50
+Nodes (4): Requirement: The locked script is sent to the provider unaltered, Scenario: A script is sent for narration, Scenario: A script with figures is sent for narration, Scenario: A very long script is sent
+
+### Community 568 - "Requirement: A not-retryable failure is reported without altering the script"
+Cohesion: 0.67
+Nodes (3): Requirement: A not-retryable failure is reported without altering the script, Scenario: The provider cannot accept the script's length, Scenario: The provider rejects the script's content
+
+### Community 569 - "Requirement: A refused voice request says why in plain words"
+Cohesion: 0.67
+Nodes (3): Requirement: A refused voice request says why in plain words, Scenario: A recognised refusal, Scenario: An unrecognised or unreadable refusal
+
+### Community 570 - "Requirement: A successful generation yields exactly one MP3"
+Cohesion: 0.67
+Nodes (3): Requirement: A successful generation yields exactly one MP3, Scenario: The provider returns audio, Scenario: The returned audio cannot be decoded
+
+### Community 571 - "Requirement: A transient failure is classified and handed to the retry policy"
+Cohesion: 0.67
+Nodes (3): Requirement: A transient failure is classified and handed to the retry policy, Scenario: No retry policy is available, Scenario: The provider times out
+
+### Community 572 - "Requirement: Each attempt is recorded before its request is sent"
+Cohesion: 0.67
+Nodes (3): Requirement: Each attempt is recorded before its request is sent, Scenario: An attempt finishes, Scenario: The provider has not yet responded
+
+### Community 573 - "Requirement: Generation starts automatically from a registered session"
+Cohesion: 0.67
+Nodes (3): Requirement: Generation starts automatically from a registered session, Scenario: A session has just been registered, Scenario: The User observes the session while generation is in progress
+
+### Community 574 - "Requirement: Native timestamps returned with the audio are kept"
+Cohesion: 0.67
+Nodes (3): Requirement: Native timestamps returned with the audio are kept, Scenario: The provider returns no timestamps, Scenario: The provider returns timestamps
+
 ## Knowledge Gaps
 - **33 isolated node(s):** `@eslint/js`, `@types/node`, `@vitest/coverage-v8`, `eslint`, `postject` (+28 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5948 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **43 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 6025 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **40 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `fill()` connect `videoConnector.ts` to `3. Heal`, `3. Heal`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+- **Why does `fill()` connect `videoConnector.ts` to `3. Heal`, `currentTime`, `3. Heal`?**
+  _High betweenness centrality (0.040) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `createRun()` (e.g. with `1. Session (`runs` table)` and `Project folder contents (`keep-project-files-locally`, JOS-162, §12.2)`) actually correct?**
   _`createRun()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `@eslint/js`, `@types/node`, `@vitest/coverage-v8` to the rest of the system?**
   _33 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `narrationTake.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.04647599591419816 - nodes in this community are weakly interconnected._
-- **Why does `ffprobe()` connect `ffprobe` to `bootstrap.ts`, `2026-11-29-final-video-build-progress/design.md`, `ADR 0005 — Video and audio assembly tooling`, `db.ts`, `Requirement: A session is refused when the media tools cannot run`, `ref_node_fs`, `Vid4You`, `orchestrator.ts`, `Requirements`, `ADR 0007 — Distribution: a local packaged application (JOS-194)`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
-- **Should `createRun` be split into smaller, more focused modules?**
-  _Cohesion score 0.03058169375534645 - nodes in this community are weakly interconnected._
-- **Why does `Provider adapters` connect `orchestrator.ts` to `narrationTake.ts`, `createRun`, `bootstrap.ts`, `segmentation.ts`, `VisualInstructionGenerator`, `db.ts`, `fetch`, `providerProfiles.ts`, `voice-over-phase.test.ts`, `getRun`, `retryScheduler.ts`, `ref_node_crypto`, `launchGate.ts`, `voiceLevel.ts`, `decompositionDependencies.ts`, `voiceOverPhase.ts`, `imageProvider.ts`, `backend/src/types.ts`, `transient`, `imageOutputCheck.ts`, `ref_node_fs`, `ffprobe`, `clauseBoundaries.ts`, `video`, `mediaToolsCheck.ts`, `providerTypes.ts`, `move-failed-stage-retry.test.ts`, `smokeStubs.ts`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+  _Cohesion score 0.07058823529411765 - nodes in this community are weakly interconnected._
+- **Why does `video()` connect `video` to `activeProvider.ts`, `Requirements`, `Model Descriptions`, `Requirement: A clip is accepted only if its own file meets the clip rules`, `transient`, `providerTypes.ts`, `Run it`, `SceneRow.tsx`, `Requirements`, `5b. Voice-over (`voice_overs` table) and stage attempts (`stage_attempts` table) — `generate-voice-over`, JOS-136, migration 4`, `decompositionPhase.ts`, `getRun`, `orchestrator.ts`, `Requirement: Critical alert when a provider stops responding`, `ADR 0005 — Provider selection and hardcoded operating parameters`, `Requirement: The project panel summarises scenes by stage`?**
+  _High betweenness centrality (0.034) - this node is a cross-community bridge._
+- **Should `frontend/src/types.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.06475485661424607 - nodes in this community are weakly interconnected._
+- **Why does `Provider adapters` connect `decompositionPhase.ts` to `script-segmentation.test.ts`, `createRun`, `db.ts`, `fetch`, `providerProfiles.ts`, `voice-over-phase.test.ts`, `failedStages.ts`, `getRun`, `voiceLevel.ts`, `video-request-status.test.ts`, `stageAttemptRecorder.ts`, `ref_vitest`, `activeProvider.ts`, `providers.ts`, `transient`, `ref_node_child_process`, `ffmpegAssemblyTool.ts`, `videoConnector.ts`, `clauseBoundaries.ts`, `mediaToolsCheck.ts`, `5b. Voice-over (`voice_overs` table) and stage attempts (`stage_attempts` table) — `generate-voice-over`, JOS-136, migration 4`, `video`, `orchestrator.ts`, `providerTypes.ts`?**
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
