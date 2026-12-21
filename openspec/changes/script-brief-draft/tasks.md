@@ -48,5 +48,5 @@
 
 ## 10. Check with the real provider
 
-- [ ] 10.1 Ask the User to add `ANTHROPIC_KEY`, and before spending ask again; then write drafts for three briefs (8 minutes with a hook, 8 minutes without, 3 minutes humorous) under $1 and give the User the drafts to judge
-- [ ] 10.2 Measure each draft's length against the target, check the hook, the absence of markdown and stage directions and of invented figures, and write the report
+- [x] 10.1 Ask the User to add `ANTHROPIC_KEY`, and before spending ask again; then write drafts for three briefs (8 minutes with a hook, 8 minutes without, 3 minutes humorous) under $1 and give the User the drafts to judge
+- [x] 10.2 Measure each draft's length against the target, check the hook, the absence of markdown and stage directions and of invented figures, and write the report
