@@ -497,6 +497,33 @@ button.quiet[aria-expanded="true"] .icon {
   gap: 0.375rem;
 }
 
+/* script-brief-draft (JOS-285) — the optional brief above the script box. */
+.brief {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--color-border, rgba(127, 127, 127, 0.3));
+  border-radius: 0.5rem;
+}
+
+.brief legend {
+  padding: 0 0.375rem;
+  font-weight: 600;
+}
+
+.brief .field-label {
+  font-weight: 600;
+}
+
+.brief .check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 400;
+}
+
 .field-hint {
   font-size: var(--font-size-sm);
   color: var(--color-muted);

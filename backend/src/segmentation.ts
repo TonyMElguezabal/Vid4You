@@ -19,6 +19,8 @@ export type SegmentationResult = { ok: true; fragments: SegmentedFragment[] } | 
 
 /** A best grouping of the units from some index to the end. */
 interface Grouping {
+  /** 1 when the grouping ends on a closing fragment below the lower bound, the exception of last resort; compared first. */
+  closingBelowBound: number;
   /** Fragments that end on a unit under the lower bound, other than the script's last unit. */
   shortEndCount: number;
   totalSpeedChange: number;
@@ -34,6 +36,7 @@ const TOTAL_TOLERANCE = 1e-9;
 
 function isBetter(candidate: Grouping, current: Grouping | null): boolean {
   if (current === null) return true;
+  if (candidate.closingBelowBound !== current.closingBelowBound) return candidate.closingBelowBound < current.closingBelowBound;
   if (candidate.shortEndCount !== current.shortEndCount) return candidate.shortEndCount < current.shortEndCount;
   if (Math.abs(candidate.totalSpeedChange - current.totalSpeedChange) > TOTAL_TOLERANCE) {
     return candidate.totalSpeedChange < current.totalSpeedChange;
@@ -80,7 +83,9 @@ export function segmentScript(
     }
     if (duration < SEGMENTATION_LOWER_BOUND_SECONDS) {
       const wholeScript = first === 0 && last === count - 1;
-      return wholeScript ? { allowed: true, exception: "script-below-lower-bound" } : { allowed: false };
+      if (wholeScript) return { allowed: true, exception: "script-below-lower-bound" };
+      // short-closing-fragment: the script's ending may stand below the lower bound; the search prefers any grouping that does not.
+      return last === count - 1 ? { allowed: true, exception: "closing-below-lower-bound" } : { allowed: false };
     }
     const cannotSplit = first === last || (last === first + 1 && isShort(first));
     return cannotSplit ? { allowed: true, exception: "unsplittable-sentence" } : { allowed: false };
@@ -88,7 +93,7 @@ export function segmentScript(
 
   // best[i]: the best grouping of units i..count-1, or null when none is valid.
   const best: Array<Grouping | null> = new Array<Grouping | null>(count + 1).fill(null);
-  best[count] = { shortEndCount: 0, totalSpeedChange: 0, fragmentCount: 0, firstFragmentLast: count - 1, next: null, exceptions: [] };
+  best[count] = { closingBelowBound: 0, shortEndCount: 0, totalSpeedChange: 0, fragmentCount: 0, firstFragmentLast: count - 1, next: null, exceptions: [] };
 
   for (let first = count - 1; first >= 0; first--) {
     for (let last = first; last < count; last++) {
@@ -101,6 +106,7 @@ export function segmentScript(
       // PRD §6.1, extended to pieces by JOS-141: a short unit goes with the one that follows; a fragment ending on one is allowed, but counted.
       const endsOnShortSentence = isShort(last) && last !== count - 1;
       const candidate: Grouping = {
+        closingBelowBound: rest.closingBelowBound + (exception === "closing-below-lower-bound" ? 1 : 0),
         shortEndCount: rest.shortEndCount + (endsOnShortSentence ? 1 : 0),
         totalSpeedChange:
           Math.log(closestAdmittedDuration(durationOf(first, last)).speedRatio) + rest.totalSpeedChange,

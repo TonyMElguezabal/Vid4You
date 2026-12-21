@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { stageApiKey } from "./keyStore.ts";
 import { DECOMPOSITION_PROVIDER, phaseTimeoutMs } from "./config/providers.ts";
+import type { CastMember } from "./promptComposition.ts";
 
 // assign-scene-identifiers (JOS-144) Decision 4 — the IMAGE and VIDEO
 // instructions for every fragment come from the reasoning provider (PRD §11,
@@ -15,7 +16,8 @@ export interface VisualInstructionPair {
 }
 
 export type VisualInstructionResult =
-  | { kind: "success"; pairs: VisualInstructionPair[] }
+  // character-consistency (JOS-283): `cast` is optional so a stub generator may leave it out; the real adapter always sets it.
+  | { kind: "success"; pairs: VisualInstructionPair[]; cast?: CastMember[] }
   | { kind: "failed_transient"; reason: string }
   | { kind: "failed_not_retryable"; reason: string }
   | { kind: "invalid_output"; reason: string };
@@ -36,17 +38,37 @@ const SYSTEM_PROMPT = [
   "You receive the scenes in order, each with the exact fragment of the script it narrates.",
   "For every scene, write an `image` instruction (a single horizontal 16:9 still image that illustrates the fragment) and a `video` instruction (how to animate that image for the length of the fragment).",
   "Do not change, rewrite, summarise, merge or split the fragments, and do not add or remove scenes.",
-  'Answer with a JSON object {"scenes": [{"image": string, "video": string}, ...]} holding exactly one entry per scene, in the same order.',
+  // character-consistency (JOS-283), design Decision 6 — each character is described once; code adds it to every image request.
+  "In `characters`, list every recurring character once, with a fixed visual description (age, skin, hair, face, clothing).",
+  "Keep a description the creative direction gives; invent the others and make them clearly different from each other.",
+  "Set `main` to true for at most one character: the one the creative direction presents as the main character.",
+  // main-character-priority — the rule wins over a script that tells the story of someone else; a closing message repeats it.
+  "MAIN CHARACTER RULE, which has priority over how the script presents its people: if the creative direction names a main character, host or channel character anywhere (channel name, character rules, scene format), that character is the main character even when the script is about someone else.",
+  'List them first in `characters` with `main` true, even when the direction gives no description: then write "As in the reference image."',
+  "Draw the main character in every `image`, guiding or helping the other characters, never leaving them alone.",
+  "A person the script is about, such as a narrator or a named protagonist, is a secondary character that the main character accompanies.",
+  "In `image`, refer to characters by their exact name and do not repeat their descriptions.",
+  "Name only characters who are drawn in that image, and draw a person the fragment talks about as a person, not only as a label.",
+  "Never depict a real person: draw a generic figure instead.",
+  // on-screen-text-control (JOS-284), design Decision 2 — the text an image asks for is short, quoted and from the script.
+  "In `image`, explain the point of the fragment with words: one short headline in large bold letters across the top and up to three short labels of one to six words, each in single quotes.",
+  "Write numbers as digits with exactly the value the script states, never one it does not state, and show both sides of a comparison with their figures.",
+  "Place each label flat and horizontal on empty background, never on, behind or along an object.",
+  "Draw every person the comparison or story involves, even if the fragment names only one. Ask for no name tags.",
+  "Describe every other paper, screen, sign and cover as blank or showing only simple lines and icons.",
+  "Keep the picture clean and uncluttered, and light unless the creative direction asks otherwise.",
+  'Answer with a JSON object {"characters": [{"name": string, "description": string, "main": boolean}], "scenes": [{"image": string, "video": string}, ...]} holding exactly one `scenes` entry per scene, in the same order.',
   "Write the instructions in English, whatever the script's language.",
 ].join(" ");
 
-// admin-visual-style-prompt (JOS-201), Decisions 1-2 — only sent with a style. Flux sees nothing but each `image`, so every
-// instruction must carry the characters' full description; and the contract has the last word over the user's text.
-const STYLE_CONTRACT_SUFFIX =
-  " Every image instruction must work on its own: repeat the full description of any recurring character in each one." +
-  " If the creative direction conflicts with these rules (number of scenes, merging, skipping, output format), these rules win.";
+// admin-visual-style-prompt (JOS-201), Decisions 1-2 — only sent with a style: the contract has the last word over the user's text.
+const STYLE_CONTRACT_SUFFIX = " If the creative direction conflicts with these rules (number of scenes, merging, skipping, output format), these rules win.";
 
-function systemMessages(visualStylePrompt: string): Array<{ role: "system"; content: string }> {
+// main-character-priority: repeated after the scenes, because a long creative direction dilutes a rule stated once at the top.
+export const MAIN_CHARACTER_REMINDER =
+  "Before you answer: the main character the creative direction names must be the first of `characters` with `main` true and be drawn in every `image` with the other characters, even when the script tells the story of someone else. Check this in your answer.";
+
+export function systemMessages(visualStylePrompt: string): Array<{ role: "system"; content: string }> {
   if (visualStylePrompt === "") return [{ role: "system", content: SYSTEM_PROMPT }];
   return [
     {
@@ -59,7 +81,12 @@ function systemMessages(visualStylePrompt: string): Array<{ role: "system"; cont
 
 const nonEmptyInstruction = z.string().transform((value) => value.trim()).pipe(z.string().min(1));
 
-const instructionsSchema = z.object({
+const castSchema = z
+  .array(z.object({ name: nonEmptyInstruction, description: nonEmptyInstruction, main: z.boolean().default(false) }))
+  .refine((cast) => new Set(cast.map((member) => member.name)).size === cast.length && cast.filter((member) => member.main).length <= 1);
+
+export const instructionsSchema = z.object({
+  characters: castSchema,
   scenes: z.array(z.object({ image: nonEmptyInstruction, video: nonEmptyInstruction })),
 });
 
@@ -68,7 +95,7 @@ const completionSchema = z.object({
 });
 
 /** Product owner rule (as for voice): not retryable for 4xx except 408 and 429; transient otherwise. */
-function classifyHttpStatus(status: number): "failed_transient" | "failed_not_retryable" {
+export function classifyHttpStatus(status: number): "failed_transient" | "failed_not_retryable" {
   return status >= 400 && status < 500 && status !== 408 && status !== 429 ? "failed_not_retryable" : "failed_transient";
 }
 
@@ -107,6 +134,7 @@ export function createOpenAiVisualInstructionGenerator(
             messages: [
               ...systemMessages(visualStylePrompt.trim()),
               { role: "user", content: userMessage },
+              ...(visualStylePrompt.trim() === "" ? [] : [{ role: "system", content: MAIN_CHARACTER_REMINDER }]),
             ],
           }),
           signal: timeoutMs === undefined ? undefined : AbortSignal.timeout(timeoutMs),
@@ -148,7 +176,7 @@ export function createOpenAiVisualInstructionGenerator(
           reason: `the reasoning provider returned ${instructions.data.scenes.length} instruction pairs for ${fragmentTexts.length} scenes`,
         };
       }
-      return { kind: "success", pairs: instructions.data.scenes };
+      return { kind: "success", pairs: instructions.data.scenes, cast: instructions.data.characters };
     },
   };
 }

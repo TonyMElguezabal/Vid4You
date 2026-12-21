@@ -274,6 +274,30 @@ export function imageRequestBoundMs(): number | undefined {
 /** Moderation runs while the User waits (JOS-187). Provisional: observed 0.12-2.2 s (report: step 1). */
 export const MODERATION_MAX_TIME_SECONDS = 10;
 
+// ---- Script writer (script-brief-draft, JOS-285) ----
+
+/** The vendor and model that write a draft from a brief. The key is `ANTHROPIC_KEY`, loaded by `loadCredential`, never from here. */
+export const SCRIPT_WRITER = { name: "Anthropic", model: "claude-sonnet-5-5", credential: "ANTHROPIC_KEY" } as const;
+
+/** A draft is written while the User waits: a 20-minute script is about 3,000 words (design Decision 4). */
+export const SCRIPT_WRITER_MAX_TIME_SECONDS = 300;
+
+/** The one narration pace; the frontend keeps the same value in `scriptEstimate.ts` (a test keeps them equal). */
+export const NARRATION_WORDS_PER_MINUTE = 150;
+
+export const SCRIPT_DRAFT_MIN_MINUTES = 2;
+export const SCRIPT_DRAFT_MAX_MINUTES = 20;
+export const SCRIPT_DRAFT_MAX_TONES = 3;
+
+/** The tones a brief can mix (up to three); the label is what the writer reads. */
+export const SCRIPT_DRAFT_TONES = [
+  { id: "calm-teacher", label: "calm teacher" },
+  { id: "storyteller", label: "storyteller" },
+  { id: "urgent-direct", label: "urgent and direct" },
+  { id: "humorous", label: "humorous" },
+  { id: "motivational", label: "motivational" },
+] as const;
+
 // ---- Speed-factor limit (§7.2, §7.3) ----
 // define-media-assembly (JOS-182, ADR 0005 Decision 5, PR #3, Accepted
 // 2026-09-26) measured a sharply asymmetric *mechanism* on the signed

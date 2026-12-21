@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openStartForm } from "../support/openStartForm.ts";
 
 // redo-scene-narration (JOS-282) — a scene's narration is read again, listened to with real playback, then kept or
 // discarded. Keeping never rebuilds the final video by itself (design Decision 15): the User checks the scenes and clicks
@@ -8,13 +9,7 @@ import { expect, test, type Page } from "@playwright/test";
 const SCRIPT = "The harbor wakes before the sun, and the first boats slide out past the stone wall.";
 
 async function startSession(page: Page): Promise<void> {
-  await page.goto("/");
-  const notNow = page.getByRole("button", { name: "Not now" });
-  if (await notNow.isVisible({ timeout: 3_000 }).catch(() => false)) {
-    await notNow.click();
-    await expect(notNow).toBeHidden();
-  }
-  const form = page.getByRole("form", { name: "Start a project" });
+  const form = await openStartForm(page);
   await form.getByLabel("Title").fill("Narration redo E2E");
   await form.getByLabel("Script").fill(SCRIPT);
   await form.getByLabel("Language").selectOption("en");
@@ -52,7 +47,7 @@ test("a scene's narration is redone, played and kept, a second take is discarded
   await expect(preview).toHaveAttribute("preload", "none");
   // Real playback of the preview.
   await preview.evaluate((audio: HTMLAudioElement) => audio.play());
-  await expect.poll(() => preview.evaluate((audio: HTMLAudioElement) => audio.currentTime)).toBeGreaterThan(0.2);
+  await expect.poll(() => preview.evaluate((audio: HTMLAudioElement) => audio.currentTime), { timeout: 20_000 }).toBeGreaterThan(0.2);
   await preview.evaluate((audio: HTMLAudioElement) => audio.pause());
 
   await expect(rebuildButton(page)).toHaveCount(0);

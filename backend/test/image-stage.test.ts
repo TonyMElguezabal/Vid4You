@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { TEXT_SENTENCE } from "../src/promptComposition.ts";
 import { existsSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
 import * as concurrency from "../src/concurrency.ts";
@@ -166,7 +167,7 @@ describe("Launch (AC1)", () => {
 
     launchImageStage(sceneId);
 
-    expect(stub.calls).toEqual(["image instruction 1"]);
+    expect(stub.calls).toEqual([`image instruction 1\n\n${TEXT_SENTENCE}`]);
   });
 
   it("sends no request and stays submitted while the session is paused", async () => {
@@ -613,7 +614,7 @@ describe("Pause gate scenarios (JOS-152, task 3.1)", () => {
 
   // retry-or-correct-image (JOS-157), design Decision 6 — AC1/AC4: a retry sends the stored
   // IMAGE, byte for byte, to the provider the scene was already bound to.
-  it("a retry sends the stored image_instruction to the provider unchanged, byte for byte", async () => {
+  it("a retry sends the stored image_instruction byte for byte, followed by the text sentence", async () => {
     const { runId, sceneId } = await registeredScene();
     useStubAdapter(createStubImageProvider("not-retryable-failure"));
     launchImageStage(sceneId);
@@ -627,7 +628,7 @@ describe("Pause gate scenarios (JOS-152, task 3.1)", () => {
     expect(manualRetry(runId, sceneId).ok).toBe(true);
     await waitForSettled(sceneId);
 
-    expect(successAdapter.calls).toEqual([storedInstruction]);
+    expect(successAdapter.calls).toEqual([`${storedInstruction}\n\n${TEXT_SENTENCE}`]);
   });
 
   it("a retry stays bound to the provider from the first attempt, even if the registry default changes", async () => {
