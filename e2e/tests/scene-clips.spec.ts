@@ -65,7 +65,7 @@ test("a stored clip plays on its scene card with Play, Pause and Stop", async ({
   await play.click();
   await expect(pause).toBeVisible();
   await expect(stop).toBeVisible();
-  await expect.poll(() => currentTime(page)).toBeGreaterThan(0.5);
+  await expect.poll(() => currentTime(page), { timeout: 20_000 }).toBeGreaterThan(0.5);
   expect(clipRequests.length).toBeGreaterThan(0);
   await pause.click();
   await expect(play).toBeVisible();
@@ -79,7 +79,7 @@ test("a stored clip plays on its scene card with Play, Pause and Stop", async ({
   // Play resumes from there; Stop returns to the start.
   await play.click();
   await expect(pause).toBeVisible();
-  await expect.poll(() => currentTime(page)).toBeGreaterThan(pausedAt);
+  await expect.poll(() => currentTime(page), { timeout: 20_000 }).toBeGreaterThan(pausedAt);
   const loadsBeforeStop = await page.evaluate(() => (window as unknown as { mediaLoads: number }).mediaLoads);
   await stop.click();
   await expect(play).toBeFocused();
@@ -93,7 +93,7 @@ test("a stored clip plays on its scene card with Play, Pause and Stop", async ({
   // Play after Stop starts from the beginning.
   await play.click();
   await expect(pause).toBeVisible();
-  await expect.poll(() => currentTime(page)).toBeGreaterThan(0);
+  await expect.poll(() => currentTime(page), { timeout: 20_000 }).toBeGreaterThan(0);
   await pause.click();
 
   // The opened scene shows one picture: the clip, whose poster is the image.

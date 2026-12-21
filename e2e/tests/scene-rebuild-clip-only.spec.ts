@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openStartForm } from "../support/openStartForm.ts";
 
 // rebuild-scene-clip-only — the Rebuild scene form can rebuild only the clip and keep the current image. On the stubbed
 // backend (playwright.config.ts), whose session has one scene.
@@ -6,13 +7,7 @@ import { expect, test, type Page } from "@playwright/test";
 const SCRIPT = "The harbor wakes before the sun, and the first boats slide out past the stone wall.";
 
 async function startSession(page: Page): Promise<void> {
-  await page.goto("/");
-  const notNow = page.getByRole("button", { name: "Not now" });
-  if (await notNow.isVisible({ timeout: 3_000 }).catch(() => false)) {
-    await notNow.click();
-    await expect(notNow).toBeHidden();
-  }
-  const form = page.getByRole("form", { name: "Start a project" });
+  const form = await openStartForm(page);
   await form.getByLabel("Title").fill("Clip-only rebuild E2E");
   await form.getByLabel("Script").fill(SCRIPT);
   await form.getByLabel("Language").selectOption("en");
