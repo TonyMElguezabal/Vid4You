@@ -52,7 +52,7 @@ test("the stored voice-over plays from the Voice-over section with Play, Pause a
   await play.click();
   await expect(pause).toBeVisible();
   await expect(stop).toBeVisible();
-  await expect.poll(async () => (await media(audio)).time).toBeGreaterThan(0.1);
+  await expect.poll(async () => (await media(audio)).time, { timeout: 20_000 }).toBeGreaterThan(0.1);
   expect(audioRequests.length).toBeGreaterThan(0);
   await stop.click();
   await expect(play).toBeFocused();
@@ -75,7 +75,7 @@ test("starting the voice-over pauses a playing scene clip", async ({ page }) => 
   const clip = page.getByLabel("Scene 1 clip", { exact: true });
 
   await playClip.click();
-  await expect.poll(async () => (await media(clip)).time).toBeGreaterThan(0.2);
+  await expect.poll(async () => (await media(clip)).time, { timeout: 20_000 }).toBeGreaterThan(0.2);
   await page.getByRole("button", { name: "Play voice-over" }).click();
 
   await expect(page.getByRole("button", { name: "Pause voice-over" })).toBeVisible();

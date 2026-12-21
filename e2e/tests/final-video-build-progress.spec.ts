@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openStartForm } from "../support/openStartForm.ts";
 
 // final-video-build-progress — while a new version of the final video is built, the Final video section shows a progress
 // bar and the download is disabled; at the end the new version can be downloaded. The stubbed assembly reports its
@@ -8,13 +9,7 @@ const SCRIPT = "The harbor wakes before the sun, and the first boats slide out p
 const finalVideo = (page: Page) => page.getByRole("region", { name: "Final video phase" });
 
 async function startSession(page: Page): Promise<void> {
-  await page.goto("/");
-  const notNow = page.getByRole("button", { name: "Not now" });
-  if (await notNow.isVisible({ timeout: 3_000 }).catch(() => false)) {
-    await notNow.click();
-    await expect(notNow).toBeHidden();
-  }
-  const form = page.getByRole("form", { name: "Start a project" });
+  const form = await openStartForm(page);
   await expect(async () => {
     await form.getByLabel("Title").fill("Build progress E2E");
     await form.getByLabel("Script").fill(SCRIPT);

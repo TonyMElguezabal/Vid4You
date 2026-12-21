@@ -1,4 +1,5 @@
 import { statSync } from "node:fs";
+import { openStartForm } from "../support/openStartForm.ts";
 import { expect, test } from "@playwright/test";
 import { folderFingerprint, DEVELOPER_DATA_DIR, WORKFLOW_SCRIPT } from "../../backend/test/workflowServer.ts";
 
@@ -8,15 +9,7 @@ import { folderFingerprint, DEVELOPER_DATA_DIR, WORKFLOW_SCRIPT } from "../../ba
 test("a session runs from the page to its downloaded final video", async ({ page }) => {
   const dataBefore = folderFingerprint(DEVELOPER_DATA_DIR);
 
-  await page.goto("/");
-  // First visit: the telemetry question. "Not now" answers it without enabling anything.
-  const notNow = page.getByRole("button", { name: "Not now" });
-  if (await notNow.isVisible({ timeout: 3_000 }).catch(() => false)) {
-    await notNow.click();
-    await expect(notNow).toBeHidden();
-  }
-
-  const form = page.getByRole("form", { name: "Start a project" });
+  const form = await openStartForm(page);
   await form.getByLabel("Title").fill("Browser E2E");
   await form.getByLabel("Script").fill(WORKFLOW_SCRIPT);
   await form.getByLabel("Language").selectOption("en");
