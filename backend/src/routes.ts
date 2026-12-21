@@ -8,6 +8,7 @@ import { createReadStream, existsSync, statSync } from "node:fs";
 import { extname } from "node:path";
 import { getMediaToolsCheck } from "./mediaToolsCheck.ts";
 import { getScriptModerator } from "./scriptModeration.ts";
+import { scriptDraftRoutes } from "./scriptDraftRoutes.ts";
 import { launchVoiceOverFor } from "./voiceOverPhase.ts";
 import { retryDecomposition } from "./decompositionRetry.ts";
 import { adminSettingsImageRoutes } from "./adminSettingsRoutes.ts";
@@ -504,6 +505,8 @@ function sendFileWithRanges(reply: FastifyReply, fullPath: string, contentType: 
 
 export const routes: FastifyPluginAsync = async (app) => {
   const typed = app.withTypeProvider<ZodTypeProvider>();
+
+  await app.register(scriptDraftRoutes);
 
   // eslint-disable-next-line @typescript-eslint/require-await -- a Fastify handler is async by contract, so a throw becomes a rejected reply
   typed.get("/health", { schema: { response: { 200: z.object({ ok: z.boolean() }) } } }, async () => ({

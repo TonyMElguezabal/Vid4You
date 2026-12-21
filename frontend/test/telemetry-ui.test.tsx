@@ -98,6 +98,7 @@ describe("App consent flow", () => {
       vi.fn(async (url: string) => {
         if (String(url).endsWith("/telemetry/consent")) return jsonResponse(consent);
         if (String(url).endsWith("/languages")) return jsonResponse([{ code: "en", label: "English" }]);
+        if (String(url).endsWith("/script-drafts/options")) return jsonResponse({ ok: false }, 503);
         return jsonResponse({ available: false });
       }),
     );
@@ -130,6 +131,7 @@ describe("App consent flow", () => {
         if (init?.method === "PUT") return jsonResponse({ ok: false }, 500);
         if (String(url).endsWith("/telemetry/consent")) return jsonResponse({ ...OFF, answered: false });
         if (String(url).endsWith("/languages")) return jsonResponse([{ code: "en", label: "English" }]);
+        if (String(url).endsWith("/script-drafts/options")) return jsonResponse({ ok: false }, 503);
         return jsonResponse({ available: false });
       }),
     );

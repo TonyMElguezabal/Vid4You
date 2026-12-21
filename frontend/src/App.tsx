@@ -13,6 +13,8 @@ import {
   createSession,
   continueSession,
   fetchLanguages,
+  fetchScriptDraftOptions,
+  writeScriptDraft,
   getAppVersion,
   getTelemetryConsent,
   saveTelemetryConsent,
@@ -60,6 +62,9 @@ export default function App() {
   }
   return <RegularApp appVersion={appVersion} />;
 }
+
+/** script-brief-draft (JOS-285) — the real writer behind the start form's brief. */
+const SCRIPT_DRAFT_API = { loadOptions: fetchScriptDraftOptions, write: writeScriptDraft };
 
 function RegularApp({ appVersion }: { appVersion: AppVersion | undefined }) {
   const [sessionId, setSessionId] = useState<string | undefined>(sessionIdFromUrl);
@@ -148,7 +153,7 @@ function RegularApp({ appVersion }: { appVersion: AppVersion | undefined }) {
         {privacy}
         <main className="app-main">
           {/* eslint-disable-next-line @typescript-eslint/no-misused-promises -- handleStart catches its own failure */}
-          <StartProjectForm onStart={handleStart} languages={languages} submitting={starting} error={startError} />
+          <StartProjectForm onStart={handleStart} languages={languages} submitting={starting} error={startError} scriptDraft={SCRIPT_DRAFT_API} />
         </main>
       </>
     );

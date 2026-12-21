@@ -22,6 +22,7 @@ import type { AssemblyTool } from "./assemblyTool.ts";
 import { setAlignmentProviderRegistry, setDecompositionDependencies, setReasoningProviderRegistry } from "./decompositionDependencies.ts";
 import { createStubAlignmentProvider, createStubInstructionGenerator } from "./decompositionStubs.ts";
 import { setScriptModerator } from "./scriptModeration.ts";
+import { setScriptWriter } from "./scriptWriter.ts";
 
 export const PORT = Number(process.env.PORT ?? 3100);
 
@@ -222,8 +223,21 @@ export function configureProviderStubs(env: Record<string, string | undefined> =
   } else if (moderation) {
     warnings.push(`USE_STUB_SCRIPT_MODERATION='${moderation}' is not a stub mode (clean): the real script moderation is used`);
   }
+  // script-brief-draft (JOS-285): `USE_STUB_SCRIPT_WRITER=success` answers a fixed draft with no provider request.
+  const writer = env.USE_STUB_SCRIPT_WRITER;
+  if (writer === "success") {
+    setScriptWriter({ write: () => Promise.resolve({ kind: "draft" as const, text: STUB_SCRIPT_DRAFT }) });
+  } else if (writer) {
+    warnings.push(`USE_STUB_SCRIPT_WRITER='${writer}' is not a stub mode (success): the real script writer is used`);
+  }
   return warnings;
 }
+
+const STUB_SCRIPT_DRAFT = [
+  "What if the day you finally retire is the day you lose the thing that kept you going?",
+  "Maria stopped working at fifty-two, with plenty saved and a long list of plans. By the second month she had stopped making the list.",
+  "That is the first mistake, and we will come back to the second one soon.",
+].join("\n\n");
 
 // Bootstrap only when this file is run directly (`node src/server.ts`), not when imported by tests or bundled
 // (argv[1] is absent or unrelated inside the packaged executable, where `import.meta.url` is empty).
