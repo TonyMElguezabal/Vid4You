@@ -172,6 +172,7 @@ const connectorRequests = z.unknown().superRefine((requests, context) => {
 /** The parameter rules of each adapter type, as zod shapes so the settings schema can reuse them. */
 export const PARAMETER_SHAPES = {
   "openai-reasoning": { model: modelId },
+  "anthropic-reasoning": { model: modelId },
   "elevenlabs-voice": { model: modelId, voiceId: nonEmptyString, voiceName: nonEmptyString, outputFormat: nonEmptyString, speed: voiceSpeed },
   "elevenlabs-alignment": { endpoint: vendorPath },
   "fal-image": { model: modelId },
@@ -200,6 +201,7 @@ export type AdapterTypeId = keyof typeof PARAMETER_SHAPES;
  */
 export const ADAPTER_VENDORS: Record<AdapterTypeId, string> = {
   "openai-reasoning": "OpenAI",
+  "anthropic-reasoning": "Anthropic",
   "elevenlabs-voice": "ElevenLabs",
   "elevenlabs-alignment": "ElevenLabs",
   "fal-image": "Fal.ai",
@@ -257,12 +259,22 @@ export interface AdapterType {
 /** The stage of each adapter type, kept literal so the video stage's adapter table can be typed by it (JOS-219, Decision 7). */
 export const ADAPTER_STAGES = {
   "openai-reasoning": "reasoning",
+  "anthropic-reasoning": "reasoning",
   "elevenlabs-voice": "voice",
   "elevenlabs-alignment": "alignment",
   "fal-image": "image",
   "runninghub-video": "video",
   "configured-video": "video",
 } as const satisfies Record<AdapterTypeId, ProviderStage>;
+
+/** The adapter types of the reasoning stage: a new one does not compile until the decomposition dependencies build it (JOS-286). */
+export type ReasoningAdapterTypeId = { [Id in AdapterTypeId]: (typeof ADAPTER_STAGES)[Id] extends "reasoning" ? Id : never }[AdapterTypeId];
+
+/**
+ * The credential an adapter type falls back to when its profile has no stored key, whichever profile it is (JOS-286).
+ * The first profile of each stage keeps its own legacy name (keyStore.ts); a type listed here is not seeded from the settings.
+ */
+export const ENVIRONMENT_CREDENTIALS: Partial<Record<AdapterTypeId, string>> = { "anthropic-reasoning": "ANTHROPIC_KEY" };
 
 /** The adapter types of the video stage: a new one does not compile until the video adapter table builds it. */
 export type VideoAdapterTypeId = { [Id in AdapterTypeId]: (typeof ADAPTER_STAGES)[Id] extends "video" ? Id : never }[AdapterTypeId];
@@ -272,6 +284,10 @@ const ADAPTER_TYPE_DEFINITIONS: Record<AdapterTypeId, Omit<AdapterType, "id" | "
   "openai-reasoning": {
     label: "OpenAI",
     fields: [{ path: ["model"], label: "Model", kind: "text", required: true, help: "The model identifier used for the script division and the visual instructions." }],
+  },
+  "anthropic-reasoning": {
+    label: "Anthropic",
+    fields: [{ path: ["model"], label: "Model", kind: "text", required: true, help: "The Claude model identifier used for the script division and the visual instructions, for example claude-sonnet-5-5 or claude-opus-5-5. The key is the one stored here, else ANTHROPIC_KEY from the environment or the secrets file." }],
   },
   "elevenlabs-voice": {
     label: "ElevenLabs",

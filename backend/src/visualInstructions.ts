@@ -65,10 +65,10 @@ const SYSTEM_PROMPT = [
 const STYLE_CONTRACT_SUFFIX = " If the creative direction conflicts with these rules (number of scenes, merging, skipping, output format), these rules win.";
 
 // main-character-priority: repeated after the scenes, because a long creative direction dilutes a rule stated once at the top.
-const MAIN_CHARACTER_REMINDER =
+export const MAIN_CHARACTER_REMINDER =
   "Before you answer: the main character the creative direction names must be the first of `characters` with `main` true and be drawn in every `image` with the other characters, even when the script tells the story of someone else. Check this in your answer.";
 
-function systemMessages(visualStylePrompt: string): Array<{ role: "system"; content: string }> {
+export function systemMessages(visualStylePrompt: string): Array<{ role: "system"; content: string }> {
   if (visualStylePrompt === "") return [{ role: "system", content: SYSTEM_PROMPT }];
   return [
     {
@@ -85,7 +85,7 @@ const castSchema = z
   .array(z.object({ name: nonEmptyInstruction, description: nonEmptyInstruction, main: z.boolean().default(false) }))
   .refine((cast) => new Set(cast.map((member) => member.name)).size === cast.length && cast.filter((member) => member.main).length <= 1);
 
-const instructionsSchema = z.object({
+export const instructionsSchema = z.object({
   characters: castSchema,
   scenes: z.array(z.object({ image: nonEmptyInstruction, video: nonEmptyInstruction })),
 });
@@ -95,7 +95,7 @@ const completionSchema = z.object({
 });
 
 /** Product owner rule (as for voice): not retryable for 4xx except 408 and 429; transient otherwise. */
-function classifyHttpStatus(status: number): "failed_transient" | "failed_not_retryable" {
+export function classifyHttpStatus(status: number): "failed_transient" | "failed_not_retryable" {
   return status >= 400 && status < 500 && status !== 408 && status !== 429 ? "failed_not_retryable" : "failed_transient";
 }
 

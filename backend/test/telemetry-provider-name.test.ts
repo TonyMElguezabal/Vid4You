@@ -76,6 +76,7 @@ describe("ADAPTER_VENDORS", () => {
   it("names the vendor of every adapter type and nothing else", () => {
     expect(ADAPTER_VENDORS).toEqual({
       "openai-reasoning": "OpenAI",
+      "anthropic-reasoning": "Anthropic",
       "elevenlabs-voice": "ElevenLabs",
       "elevenlabs-alignment": "ElevenLabs",
       "fal-image": "Fal.ai",
@@ -88,6 +89,12 @@ describe("ADAPTER_VENDORS", () => {
 describe("the provider label of a stage attempt", () => {
   it("is the vendor of each seeded provider (AC1)", async () => {
     expect(await attemptProvider("decomposition", SEEDED_PROFILES.reasoning.id)).toBe("OpenAI");
+  });
+
+  it("is Anthropic for a decomposition attempt of an Anthropic reasoning profile (JOS-286)", async () => {
+    ensureProfiles();
+    insertProfile({ id: "claude-sonnet", stage: "reasoning", adapterType: "anthropic-reasoning", label: "Claude Sonnet", parameters: { model: "claude-sonnet-5-5" } }, "2026-12-17T10:00:00.000Z");
+    expect(await attemptProvider("decomposition", "claude-sonnet")).toBe("Anthropic");
   });
 
   it("is the same ElevenLabs for voice-over and for timestamps, apart by stage (AC2)", async () => {

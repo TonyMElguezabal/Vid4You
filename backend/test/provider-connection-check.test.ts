@@ -37,6 +37,18 @@ const CASES: Case[] = [
     notFound: { status: 404, body: { error: { code: "model_not_found" } } },
   },
   {
+    // anthropic-reasoning-provider (JOS-286), design Decision 8 — a free model lookup on the vendor's own host.
+    type: "anthropic-reasoning",
+    parameters: { model: "claude-sonnet-5-5" },
+    host: "api.anthropic.com",
+    url: "https://api.anthropic.com/v1/models/claude-sonnet-5-5",
+    method: "GET",
+    keyIn: header("x-api-key", KEY),
+    connected: { status: 200, body: { id: "claude-sonnet-5-5" } },
+    rejected: { status: 401, body: { type: "error", error: { type: "authentication_error" } } },
+    notFound: { status: 404, body: { type: "error", error: { type: "not_found_error" } } },
+  },
+  {
     type: "elevenlabs-voice",
     parameters: { model: "eleven_multilingual_v2", voiceId: "voice123", voiceName: "Ana", outputFormat: "mp3_44100_128", speed: "default" },
     host: "api.elevenlabs.io",
@@ -169,5 +181,17 @@ describe("the checks that cannot look up a model or voice", () => {
   it("treat a RunningHub 200 with another non-zero code as unexpected", async () => {
     const testCase = CASES.find((candidate) => candidate.type === "runninghub-video")!;
     expect(await run(testCase, stubFetch(200, { code: 999 }))).toEqual({ outcome: "unexpected", httpStatus: 200 });
+  });
+});
+
+describe("the Anthropic check", () => {
+  it("sends the API version, is not charged, and looks the model up by its identifier", async () => {
+    const testCase = CASES.find((candidate) => candidate.type === "anthropic-reasoning")!;
+    const fetchFn = stubFetch(200, {});
+    await run({ ...testCase, parameters: { model: "claude-opus-5-5" } }, fetchFn);
+    const [url, init] = fetchFn.mock.calls[0]!;
+    expect(url).toBe("https://api.anthropic.com/v1/models/claude-opus-5-5");
+    expect((init as RequestInit).headers).toMatchObject({ "anthropic-version": "2026-10-21" });
+    expect(CONNECTION_CHECKS["anthropic-reasoning"].charged).toBe(false);
   });
 });

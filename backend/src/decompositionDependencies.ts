@@ -5,6 +5,8 @@ import type { DecompositionDependencies } from "./decompositionPhase.ts";
 import { keyFor } from "./keyStore.ts";
 import { buildProfileRegistry } from "./profileRegistry.ts";
 import { ensureProfiles, getProfile } from "./providerProfiles.ts";
+import { createAnthropicVisualInstructionGenerator } from "./anthropicVisualInstructions.ts";
+import type { ReasoningAdapterTypeId } from "./providerTypes.ts";
 import { createOpenAiVisualInstructionGenerator } from "./visualInstructions.ts";
 import type { VisualInstructionGenerator } from "./visualInstructions.ts";
 
@@ -22,8 +24,18 @@ function parametersOf<Parameters>(profileId: string): Parameters | undefined {
   return getProfile(profileId)?.parameters as Parameters | undefined;
 }
 
+/** The reasoning generator of each adapter type (JOS-286): a new type does not compile until it has a builder. */
+const REASONING_ADAPTERS: Record<ReasoningAdapterTypeId, (profileId: string) => VisualInstructionGenerator> = {
+  "openai-reasoning": (profileId) =>
+    createOpenAiVisualInstructionGenerator({ parameters: parametersOf<{ model: string }>(profileId), loadKey: () => keyFor(profileId) }),
+  "anthropic-reasoning": (profileId) =>
+    createAnthropicVisualInstructionGenerator({ parameters: parametersOf<{ model: string }>(profileId) ?? { model: "" }, loadKey: () => keyFor(profileId) }),
+};
+
 function reasoningFor(profileId: string): VisualInstructionGenerator {
-  return createOpenAiVisualInstructionGenerator({ parameters: parametersOf<{ model: string }>(profileId), loadKey: () => keyFor(profileId) });
+  ensureProfiles();
+  const adapterType = (getProfile(profileId)?.adapterType ?? "openai-reasoning") as ReasoningAdapterTypeId;
+  return (REASONING_ADAPTERS[adapterType] ?? REASONING_ADAPTERS["openai-reasoning"])(profileId);
 }
 
 function alignmentFor(profileId: string): AlignmentProvider {

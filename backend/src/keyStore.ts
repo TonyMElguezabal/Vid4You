@@ -5,7 +5,7 @@ import { LEGACY_IMAGE_PROVIDER_IDENTIFIER, LEGACY_VIDEO_PROVIDER_IDENTIFIER } fr
 import { loadCredential } from "./config/credentials.ts";
 import { db, onStoreReset } from "./db.ts";
 import { activeProfileIdOf, ensureProfiles, getProfile } from "./providerProfiles.ts";
-import { SEEDED_PROFILES, type ProviderStage } from "./providerTypes.ts";
+import { ENVIRONMENT_CREDENTIALS, SEEDED_PROFILES, type AdapterTypeId, type ProviderStage } from "./providerTypes.ts";
 
 // manage-providers-from-admin (JOS-218), design Decision 5 — an API key entered on /admin is stored encrypted in the
 // database (AES-256-GCM, a new IV on every write); the 32-byte master key is a separate file with mode 0600 and is
@@ -109,15 +109,21 @@ export function resolveProfileId(stage: ProviderStage, id: string): string {
   return id;
 }
 
-function missingKeyError(stage: ProviderStage): Error {
+function missingKeyError(stage: ProviderStage, adapterType?: string): Error {
+  const credential = ENVIRONMENT_CREDENTIALS[adapterType as AdapterTypeId];
+  if (credential) return new Error(`missing API key for the ${stage} role (${credential}): enter it on /admin, or set ${credential} in the local environment or the local secrets file`);
   return new Error(`missing API key for the ${stage} role (${ROLE_NAMES[stage]}): enter it on /admin, or set it in the local environment or the local secrets file for the provider created from the settings`);
 }
 
-/** The legacy value, only for the profile created from the first settings of its stage; `undefined` when there is none. */
-function legacyKey(profileId: string, stage: ProviderStage): string | undefined {
-  if (SEEDED_PROFILES[stage].id !== profileId) return undefined;
+/**
+ * The legacy value: for the profile created from the first settings of its stage, the stage's vendor variable; for a profile of
+ * an adapter type that names its own credential (`ENVIRONMENT_CREDENTIALS`), that variable. `undefined` when there is none.
+ */
+function legacyKey(profileId: string, stage: ProviderStage, adapterType: string): string | undefined {
+  const name = SEEDED_PROFILES[stage].id === profileId ? LEGACY_CREDENTIAL_NAMES[stage] : ENVIRONMENT_CREDENTIALS[adapterType as AdapterTypeId];
+  if (name === undefined) return undefined;
   try {
-    return legacyCredentialLoader(LEGACY_CREDENTIAL_NAMES[stage]);
+    return legacyCredentialLoader(name);
   } catch {
     return undefined;
   }
@@ -130,9 +136,9 @@ export function keyFor(profileId: string): string {
   if (!profile) throw new Error(`unknown provider profile "${profileId}"`);
   const blob = storedBlob(profileId);
   if (blob !== null) return decrypt(blob);
-  const legacy = legacyKey(profileId, profile.stage);
+  const legacy = legacyKey(profileId, profile.stage, profile.adapterType);
   if (legacy !== undefined) return legacy;
-  throw missingKeyError(profile.stage);
+  throw missingKeyError(profile.stage, profile.adapterType);
 }
 
 /** The one entry point the application uses: the key of the profile the stage instance is bound to, else of the active one. */
@@ -155,5 +161,5 @@ export function keyStatusOf(profileId: string): KeyStatus {
     const key = decrypt(blob);
     return { keyStatus: "stored", keyHint: key.length >= 12 ? key.slice(-4) : null };
   }
-  return legacyKey(profileId, profile.stage) !== undefined ? { keyStatus: "environment", keyHint: null } : { keyStatus: "missing", keyHint: null };
+  return legacyKey(profileId, profile.stage, profile.adapterType) !== undefined ? { keyStatus: "environment", keyHint: null } : { keyStatus: "missing", keyHint: null };
 }
